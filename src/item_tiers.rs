@@ -15,7 +15,7 @@
 
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU8, Ordering};
 
-use mod_api_stable::StableClient;
+use mod_api_stable::{SaveNamespaceStatus, StableClient};
 
 use crate::item_catalog::GAME_RADIANTS;
 
@@ -154,6 +154,14 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
         absent_for(1);
         return;
     }
+    // ABI 12+: nothing is read or written while the host reports the save's
+    // snapshot as pending; once it is ready, a missing setting is believed at
+    // once rather than after [`ABSENT_GRACE`]. Older hosts say `Unsupported`.
+    let status = ctx.save_namespace_ready();
+    if status == SaveNamespaceStatus::Pending {
+        return;
+    }
+    let definitive = matches!(status, SaveNamespaceStatus::Ready { .. });
 
     // The player's click, handed to the save until it takes it.
     let choice = CHOICE.load(Ordering::Relaxed);
@@ -191,7 +199,7 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
             RULE.store(Rule::from_saved(&saved).code(), Ordering::Relaxed);
             ABSENT.store(0, Ordering::Relaxed);
         }
-        None => absent_for(READ_EVERY),
+        None => absent_for(if definitive { ABSENT_GRACE } else { READ_EVERY }),
     }
 }
 

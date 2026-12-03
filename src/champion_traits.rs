@@ -769,6 +769,12 @@ fn vanilla(champion: &str) -> Option<ChampionTraits> {
 // once the first match has recorded it, plus any champion a build path has
 // queued. Cheap when there is nothing new, so it runs every client frame.
 pub(crate) fn learn(ctx: &StableClient<'_>) {
+    // Each champion is asked about once, so not before the host (ABI 12+) has
+    // bound the snapshot's roster: a mod champion asked about early would
+    // answer nothing and keep its fallback for good. `None` is an older host.
+    if ctx.champion_roster_ready() == Some(false) {
+        return;
+    }
     // The roster only grows, and copying it every frame to find nothing new
     // is the common case, so its length decides whether it is read at all.
     static ROSTER_SEEN: AtomicUsize = AtomicUsize::new(0);

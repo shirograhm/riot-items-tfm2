@@ -32,6 +32,11 @@ const STOLEN_LEN: usize = PROLOGUE_PUSHES.len();
 
 const ABSOLUTE_JUMP_LEN: usize = 12;
 
+// 0.8.0-beta rewrote this function: the beam search's only caller is now `0x1a8de70` (5956 bytes,
+// frame 0x368), which reads two stack arguments where `detour` expects four, so its signature
+// differs and it was NOT migrated. The bytes below match nothing on 0.8.0-beta, so the hook stays
+// off there (fail-closed) until the new argument list is worked out.
+//
 // Signature for game 0.7.4, where the target is `0x2bd1200` (2709 bytes; the beam search's only
 // caller, frame 0x238): the same 48 bytes as 0.7.0 (`0x267e2f0`), the shape of 0.6.2, 0.6.4, 0.6.5 and
 // 0.7.0-beta. 0.7.1 through 0.7.3 used the other shape (`0x305a6b0` / `0x25bdbd0` / `0x271a680`, 2628
