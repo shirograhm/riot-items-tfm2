@@ -16,6 +16,7 @@ items! {
     mirage_blade,
     mortal_reminder,
     navori_flickerblade,
+    phantom_dancer,
     rapid_firecannon,
     runaans_hurricane,
     statikk_shiv,

@@ -1,7 +1,7 @@
 //! Shared Riches: gold at a steady rate for whoever holds World Atlas or
 //! anything it grows into; each item owns its amount and interval.
 //!
-//! Paid from the match hook ([`crate::sunfire::MatchHooks`]), since an item's
+//! Paid from the match hook ([`crate::hooks::match_hook::MatchHooks`]), since an item's
 //! `update` does not run for a dead carrier, and by the match clock: each
 //! holder is paid whenever the clock reaches another interval, so the first
 //! payment can come early and an upgrade does not restart the wait.

@@ -46,6 +46,13 @@ pub(crate) fn can_lift() -> bool {
     !inert()
 }
 
+// Whether the mod's own copies stand in for the game's items, the game's being
+// taken out of every catalog (`vanilla_removal`). The balance patches then
+// reach those copies as the mod's items and leave the game's settings alone.
+pub(crate) fn game_items_replaced() -> bool {
+    !inert() && super::vanilla_removal::ENABLED
+}
+
 // Was `ModServerExtension::on_server_start`.
 pub fn on_server_start() {
     if inert() {

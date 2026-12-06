@@ -82,7 +82,7 @@
         },
         "wind_dagger": {
             "name": "Recurve Bow",
-            "option": ""
+            "option": "\n<#ff7a3eff>Sting<>: Basic attacks deal <#ff9028ff>15 bonus physical damage<> <#ffff99ff>on-hit<>."
         },
         "twin_stormblade": {
             "name": "Zeal",
@@ -106,7 +106,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Bramble Vest",
-            "option": "<#ff7a3eff>Plating<>: Reduce damage taken from basic attacks by <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Plating<>: Reduce damage taken from basic attacks by <#e8a800ff>5%<>.\n\n<#ff7a3eff>Grievous Wounds<>: Being struck by a basic attack from an enemy champion <#d94c49ff>reduces their healing by 40%<> for <#e8a800ff>3 seconds<>."
         },
         "eternal_iron_plate": {
             "name": "Shield of Molten Stone",
@@ -166,7 +166,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Giant's Belt",
-            "option": "\n<#ff7a3eff>Mending<>: Recover <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> health<> every second."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Warmog's Armor",
@@ -178,11 +178,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: Recover <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> health<> every second.\n\n<#ff7a3eff>Immolate<>: Deal <#60e84dff>10<> + <#60e84dff>1%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> as <#a974ffff>magic damage<> to all enemies within <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<>. This effect deals <#e8a800ff>150% more damage<> to minions and monsters."
+            "option": "\n<#ff7a3eff>Immolate<>: Deal <#60e84dff>10<> + <#60e84dff>1%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> as <#a974ffff>magic damage<> to all enemies within <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<>. This effect deals <#e8a800ff>150% more damage<> to minions and monsters."
         },
         "giants_horn_shard": {
             "name": "Radiant Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: Recover <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> health<> every second.\n\n<#ff7a3eff>Immolate<>: Deal <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> as <#a974ffff>magic damage<> to all enemies within <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<>. This effect deals <#e8a800ff>150% more damage<> to minions and monsters."
+            "option": "\n<#ff7a3eff>Immolate<>: Deal <#60e84dff>10<> + <#60e84dff>1%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> as <#a974ffff>magic damage<> to all enemies within <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<>. This effect deals <#e8a800ff>150% more damage<> to minions and monsters."
         },
         "bf_sword": {
             "name": "B.F. Sword",
@@ -1218,11 +1218,11 @@
         },
         "shurelyas_battlesong": {
             "name": "Shurelya's Battlesong",
-            "option": "\n<#ff7a3eff>Inspiring Speech<>: Damaging an enemy champion <#d94c49ff>at or under 50% health<> grants you and allies within <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<> for <#e8a800ff>4 seconds<> (<#e8a800ff>55 second<> cooldown)."
+            "option": "\n<#ff7a3eff>Inspiring Speech<>: Damaging an enemy champion <#d94c49ff>at or below 50% health<> grants you and allies within <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<> for <#e8a800ff>4 seconds<> (<#e8a800ff>55 second<> cooldown)."
         },
         "radiant_shurelyas_battlesong": {
             "name": "Radiant Shurelya's Battlesong",
-            "option": "\n<#ff7a3eff>Inspiring Speech<>: Damaging an enemy champion <#d94c49ff>at or under 50% health<> grants you and allies within <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<> for <#e8a800ff>4 seconds<> (<#e8a800ff>55 second<> cooldown)."
+            "option": "\n<#ff7a3eff>Inspiring Speech<>: Damaging an enemy champion <#d94c49ff>at or below 50% health<> grants you and allies within <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<> for <#e8a800ff>4 seconds<> (<#e8a800ff>55 second<> cooldown)."
         }
     },
     "vi": {
@@ -1308,7 +1308,7 @@
         },
         "wind_dagger": {
             "name": "Cung Gỗ",
-            "option": ""
+            "option": "\n<#ff7a3eff>Đau Nhói<>: Đòn đánh thường gây <#ff9028ff>15 sát thương vật lí cộng thêm<> <#ffff99ff>khi đánh trúng<>."
         },
         "twin_stormblade": {
             "name": "Song Kiếm",
@@ -1332,7 +1332,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Áo Choàng Gai",
-            "option": "<#ff7a3eff>Giáp Cứng<>: Giảm <#e8a800ff>5%<> sát thương nhận vào từ đòn đánh thường."
+            "option": "<#ff7a3eff>Giáp Cứng<>: Giảm <#e8a800ff>5%<> sát thương nhận vào từ đòn đánh thường.\n\n<#ff7a3eff>Vết thương chí mạng<>: Khi bị tướng địch tấn công bằng đòn đánh thường, <#d94c49ff>giảm hồi máu của chúng 40%<> trong <#e8a800ff>3 giây<>."
         },
         "eternal_iron_plate": {
             "name": "Lá Chắn Đá Dung Nham",
@@ -1392,7 +1392,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Đai Khổng Lồ",
-            "option": "\n<#ff7a3eff>Sửa chữa<>: Hồi <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Máu<> Tối Đa mỗi giây."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Giáp Máu Warmog",
@@ -1404,11 +1404,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Áo Choàng Lửa Mặt Trời",
-            "option": "\n<#ff7a3eff>Sửa chữa<>: Hồi <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Máu<> Tối Đa mỗi giây.\n\n<#ff7a3eff>Hiến Tế<>: Gây <#60e84dff>10<> + <#60e84dff>1%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn thành <#a974ffff>sát thương phép<> lên tất cả kẻ địch trong phạm vi <#ff86c2ff>30<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> . Hiệu ứng này gây thêm <#e8a800ff>150% sát thương<> lên lính và quái."
+            "option": "\n<#ff7a3eff>Hiến Tế<>: Gây <#60e84dff>10<> + <#60e84dff>1%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn thành <#a974ffff>sát thương phép<> lên tất cả kẻ địch trong phạm vi <#ff86c2ff>30<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> . Hiệu ứng này gây thêm <#e8a800ff>150% sát thương<> lên lính và quái."
         },
         "giants_horn_shard": {
             "name": "Áo Choàng Lửa Mặt Trời Ánh Sáng",
-            "option": "\n<#ff7a3eff>Sửa chữa<>: Hồi <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Máu<> Tối Đa mỗi giây.\n\n<#ff7a3eff>Hiến Tế<>: Gây <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn thành <#a974ffff>sát thương phép<> lên tất cả kẻ địch trong phạm vi <#ff86c2ff>{Range}<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> . Hiệu ứng này gây thêm <#e8a800ff>150% sát thương<> lên lính và quái."
+            "option": "\n<#ff7a3eff>Hiến Tế<>: Gây <#60e84dff>10<> + <#60e84dff>1%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn thành <#a974ffff>sát thương phép<> lên tất cả kẻ địch trong phạm vi <#ff86c2ff>30<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> . Hiệu ứng này gây thêm <#e8a800ff>150% sát thương<> lên lính và quái."
         },
         "bf_sword": {
             "name": "Kiếm B.F.",
@@ -2534,7 +2534,7 @@
         },
         "wind_dagger": {
             "name": "反曲之弓",
-            "option": ""
+            "option": "\n<#ff7a3eff>叮刺<>：普通攻击<#ffff99ff>命中时<>额外造成 <#ff9028ff>15 点物理伤害<>。"
         },
         "twin_stormblade": {
             "name": "狂热",
@@ -2558,7 +2558,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "棘刺背心",
-            "option": "<#ff7a3eff>镀层<>：受到的普通攻击伤害降低 <#e8a800ff>5%<>。"
+            "option": "<#ff7a3eff>镀层<>：受到的普通攻击伤害降低 <#e8a800ff>5%<>。\n\n<#ff7a3eff>重伤<>：受到敌方英雄的普通攻击时，会使其<#d94c49ff>治疗效果降低40%<>，持续 <#e8a800ff>3秒<>。"
         },
         "eternal_iron_plate": {
             "name": "熔石之盾",
@@ -2618,7 +2618,7 @@
         },
         "ring_of_reincarnation": {
             "name": "巨人腰带",
-            "option": "\n<#ff7a3eff>愈合<>：每秒回复 <#60e84dff>{Flat}点 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 生命值<>。"
+            "option": ""
         },
         "warmogs_armor": {
             "name": "狂徒铠甲",
@@ -2630,11 +2630,11 @@
         },
         "hourglass_of_eternity": {
             "name": "日炎斗篷",
-            "option": "\n<#ff7a3eff>愈合<>：每秒回复 <#60e84dff>{Flat}点 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 生命值<>。\n\n<#ff7a3eff>献祭<>：对 <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内的所有敌人造成 <#60e84dff>10<> + 你的 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<>的 <#60e84dff>1%<> 的<#a974ffff>魔法伤害<>。该效果对小兵和野怪造成的伤害提高 <#e8a800ff>150%<>。"
+            "option": "\n<#ff7a3eff>献祭<>：对 <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内的所有敌人造成 <#60e84dff>10<> + 你的 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<>的 <#60e84dff>1%<> 的<#a974ffff>魔法伤害<>。该效果对小兵和野怪造成的伤害提高 <#e8a800ff>150%<>。"
         },
         "giants_horn_shard": {
             "name": "光明版日炎斗篷",
-            "option": "\n<#ff7a3eff>愈合<>：每秒回复 <#60e84dff>{RegenFlat}点 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 生命值<>。\n\n<#ff7a3eff>献祭<>：对 <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内的所有敌人造成 <#60e84dff>{DmgFlat}<> + 你的 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<>的 <#60e84dff>{DmgRatio}%<> 的<#a974ffff>魔法伤害<>。该效果对小兵和野怪造成的伤害提高 <#e8a800ff>150%<>。"
+            "option": "\n<#ff7a3eff>献祭<>：对 <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内的所有敌人造成 <#60e84dff>10<> + 你的 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<>的 <#60e84dff>1%<> 的<#a974ffff>魔法伤害<>。该效果对小兵和野怪造成的伤害提高 <#e8a800ff>150%<>。"
         },
         "bf_sword": {
             "name": "暴风之剑",
@@ -3760,7 +3760,7 @@
         },
         "wind_dagger": {
             "name": "Arco Recurvo",
-            "option": ""
+            "option": "\n<#ff7a3eff>Ferroada<>: Ataques básicos causam <#ff9028ff>15 de dano físico bônus<> <#ffff99ff>ao contato<>."
         },
         "twin_stormblade": {
             "name": "Zelo",
@@ -3784,7 +3784,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Colete Espinhoso",
-            "option": "<#ff7a3eff>Revestimento<>: Reduz o dano recebido de ataques básicos em <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Revestimento<>: Reduz o dano recebido de ataques básicos em <#e8a800ff>5%<>.\n\n<#ff7a3eff>Ferimentos Graves<>: Ser atingido por um ataque básico de um campeão inimigo <#d94c49ff>reduz a cura dele em 40%<> por <#e8a800ff>3 segundos<>."
         },
         "eternal_iron_plate": {
             "name": "Escudo de Rocha Fundida",
@@ -3844,7 +3844,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Cinto do Gigante",
-            "option": "\n<#ff7a3eff>Coração<>: Restaura <#60e84dff>{Flat} de <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Vida<> por segundo."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Armadura de Warmog",
@@ -3856,11 +3856,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Capa do Sol Nascente",
-            "option": "\n<#ff7a3eff>Coração<>: Restaura <#60e84dff>{Flat} de <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Vida<> por segundo.\n\n<#ff7a3eff>Imolar<>: Causa <#60e84dff>10<> + <#60e84dff>1%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<> como <#a974ffff>dano mágico<> por segundo a inimigos dentro de <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<>. Este efeito causa <#e8a800ff>150% mais dano<> a tropas e monstros."
+            "option": "\n<#ff7a3eff>Imolar<>: Causa <#60e84dff>10<> + <#60e84dff>1%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<> como <#a974ffff>dano mágico<> por segundo a inimigos dentro de <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<>. Este efeito causa <#e8a800ff>150% mais dano<> a tropas e monstros."
         },
         "giants_horn_shard": {
             "name": "Capa do Sol Nascente Radiante",
-            "option": "\n<#ff7a3eff>Coração<>: Restaura <#60e84dff>{RegenFlat} de <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Vida<> por segundo.\n\n<#ff7a3eff>Imolar<>: Causa <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<> como <#a974ffff>dano mágico<> por segundo a inimigos dentro de <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<>. Este efeito causa <#e8a800ff>150% mais dano<> a tropas e monstros."
+            "option": "\n<#ff7a3eff>Imolar<>: Causa <#60e84dff>10<> + <#60e84dff>1%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<> como <#a974ffff>dano mágico<> por segundo a inimigos dentro de <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<>. Este efeito causa <#e8a800ff>150% mais dano<> a tropas e monstros."
         },
         "bf_sword": {
             "name": "Espada G. p. C.",
@@ -4986,7 +4986,7 @@
         },
         "wind_dagger": {
             "name": "Изогнутый Лук",
-            "option": ""
+            "option": "\n<#ff7a3eff>Жало<>: Автоатаки наносят <#ffff99ff>при попадании<> <#ff9028ff>15 дополнительного физического урона<>."
         },
         "twin_stormblade": {
             "name": "Рвение",
@@ -5010,7 +5010,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Терновый Жилет",
-            "option": "<#ff7a3eff>Обшивка<>: Уменьшает получаемый от базовых атак урон на <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Обшивка<>: Уменьшает получаемый от базовых атак урон на <#e8a800ff>5%<>.\n\n<#ff7a3eff>Тяжёлые раны<>: Когда вражеский чемпион поражает вас базовой атакой, <#d94c49ff>его лечение снижается на 40%<> на <#e8a800ff>3 секунды<>."
         },
         "eternal_iron_plate": {
             "name": "Щит из расплавленного камня",
@@ -5070,7 +5070,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Пояс Великана",
-            "option": "\n<#ff7a3eff>Восстановление<>: Восстанавливает <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> здоровья<> каждую секунду."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Доспех Вармога",
@@ -5082,11 +5082,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Плащ солнечного пламени",
-            "option": "\n<#ff7a3eff>Восстановление<>: Восстанавливает <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> здоровья<> каждую секунду.\n\n<#ff7a3eff>Изничтожение<>: Наносит <#60e84dff>10<> + <#60e84dff>1%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<> как <#a974ffff>магический урон<> всем врагам в радиусе <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<>. Против миньонов и монстров эффект наносит на <#e8a800ff>150% больше урона<>."
+            "option": "\n<#ff7a3eff>Изничтожение<>: Наносит <#60e84dff>10<> + <#60e84dff>1%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<> как <#a974ffff>магический урон<> всем врагам в радиусе <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<>. Против миньонов и монстров эффект наносит на <#e8a800ff>150% больше урона<>."
         },
         "giants_horn_shard": {
             "name": "Светоносный плащ солнечного пламени",
-            "option": "\n<#ff7a3eff>Восстановление<>: Восстанавливает <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> здоровья<> каждую секунду.\n\n<#ff7a3eff>Изничтожение<>: Наносит <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<> как <#a974ffff>магический урон<> всем врагам в радиусе <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<>. Против миньонов и монстров эффект наносит на <#e8a800ff>150% больше урона<>."
+            "option": "\n<#ff7a3eff>Изничтожение<>: Наносит <#60e84dff>10<> + <#60e84dff>1%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<> как <#a974ffff>магический урон<> всем врагам в радиусе <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<>. Против миньонов и монстров эффект наносит на <#e8a800ff>150% больше урона<>."
         },
         "bf_sword": {
             "name": "Самый Лучший Меч",
@@ -6212,7 +6212,7 @@
         },
         "wind_dagger": {
             "name": "곡궁",
-            "option": ""
+            "option": "\n<#ff7a3eff>독침<>: 기본 공격이 <#ffff99ff>적중 시<> <#ff9028ff>15의 추가 물리 피해<>를 입힙니다."
         },
         "twin_stormblade": {
             "name": "열정의 검",
@@ -6236,7 +6236,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "덤불 조끼",
-            "option": "<#ff7a3eff>장갑<>: 기본 공격으로 받는 피해가 <#e8a800ff>5%<> 감소합니다."
+            "option": "<#ff7a3eff>장갑<>: 기본 공격으로 받는 피해가 <#e8a800ff>5%<> 감소합니다.\n\n<#ff7a3eff>고통스러운 상처<>: 적 챔피언에게 기본 공격을 받으면 <#e8a800ff>3초<> 동안 대상의 <#d94c49ff>회복량이 40% 감소<>합니다."
         },
         "eternal_iron_plate": {
             "name": "용암의 방패",
@@ -6296,7 +6296,7 @@
         },
         "ring_of_reincarnation": {
             "name": "거인의 허리띠",
-            "option": "\n<#ff7a3eff>회복<>: 매초 <#60e84dff>{Flat}의 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 체력<>을 회복합니다."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "워모그의 갑옷",
@@ -6308,11 +6308,11 @@
         },
         "hourglass_of_eternity": {
             "name": "태양불꽃 망토",
-            "option": "\n<#ff7a3eff>회복<>: 매초 <#60e84dff>{Flat}의 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 체력<>을 회복합니다.\n\n<#ff7a3eff>불사르기<>: <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 사거리<> 안의 모든 적에게 <#60e84dff>10<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>1%<>만큼 <#a974ffff>마법 피해<>를 입힙니다. 미니언과 몬스터에게는 피해량이 <#e8a800ff>150%<> 증가합니다."
+            "option": "\n<#ff7a3eff>불사르기<>: <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 사거리<> 안의 모든 적에게 <#60e84dff>10<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>1%<>만큼 <#a974ffff>마법 피해<>를 입힙니다. 미니언과 몬스터에게는 피해량이 <#e8a800ff>150%<> 증가합니다."
         },
         "giants_horn_shard": {
             "name": "찬란한 태양불꽃 망토",
-            "option": "\n<#ff7a3eff>회복<>: 매초 <#60e84dff>{RegenFlat}의 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 체력<>을 회복합니다.\n\n<#ff7a3eff>불사르기<>: <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> 사거리<> 안의 모든 적에게 <#60e84dff>{DmgFlat}<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>{DmgRatio}%<>만큼 <#a974ffff>마법 피해<>를 입힙니다. 미니언과 몬스터에게는 피해량이 <#e8a800ff>150%<> 증가합니다."
+            "option": "\n<#ff7a3eff>불사르기<>: <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 사거리<> 안의 모든 적에게 <#60e84dff>10<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>1%<>만큼 <#a974ffff>마법 피해<>를 입힙니다. 미니언과 몬스터에게는 피해량이 <#e8a800ff>150%<> 증가합니다."
         },
         "bf_sword": {
             "name": "B.F. 대검",
@@ -7438,7 +7438,7 @@
         },
         "wind_dagger": {
             "name": "リカーブ ボウ",
-            "option": ""
+            "option": "\n<#ff7a3eff>刺傷<>: 通常攻撃が<#ffff99ff>通常攻撃時効果<>として<#ff9028ff>15の追加物理ダメージ<>を与える。"
         },
         "twin_stormblade": {
             "name": "ジール",
@@ -7462,7 +7462,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "ブランブル ベスト",
-            "option": "<#ff7a3eff>プレート<>: 通常攻撃から受けるダメージを<#e8a800ff>5%<>軽減する。"
+            "option": "<#ff7a3eff>プレート<>: 通常攻撃から受けるダメージを<#e8a800ff>5%<>軽減する。\n\n<#ff7a3eff>重傷<>: 敵チャンピオンから通常攻撃を受けると、<#e8a800ff>3秒間<><#d94c49ff>対象の回復量を40%低下させる<>。"
         },
         "eternal_iron_plate": {
             "name": "モルテンストーン シールド",
@@ -7522,7 +7522,7 @@
         },
         "ring_of_reincarnation": {
             "name": "ジャイアント ベルト",
-            "option": "\n<#ff7a3eff>修復<>: 毎秒<#60e84dff>{Flat}の<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 体力<>を回復する。"
+            "option": ""
         },
         "warmogs_armor": {
             "name": "ワーモグ アーマー",
@@ -7534,11 +7534,11 @@
         },
         "hourglass_of_eternity": {
             "name": "サンファイア ケープ",
-            "option": "\n<#ff7a3eff>修復<>: 毎秒<#60e84dff>{Flat}の<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 体力<>を回復する。\n\n<#ff7a3eff>猛火<>: <#ff86c2ff>30の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内にいるすべての敵に<#60e84dff>10<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>1%<>の<#a974ffff>魔法ダメージ<>を与える。この効果はミニオンとモンスターに<#e8a800ff>150%多くのダメージ<>を与える。"
+            "option": "\n<#ff7a3eff>猛火<>: <#ff86c2ff>30の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内にいるすべての敵に<#60e84dff>10<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>1%<>の<#a974ffff>魔法ダメージ<>を与える。この効果はミニオンとモンスターに<#e8a800ff>150%多くのダメージ<>を与える。"
         },
         "giants_horn_shard": {
             "name": "レディアント サンファイア ケープ",
-            "option": "\n<#ff7a3eff>修復<>: 毎秒<#60e84dff>{RegenFlat}の<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 体力<>を回復する。\n\n<#ff7a3eff>猛火<>: <#ff86c2ff>{Range}の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内にいるすべての敵に<#60e84dff>{DmgFlat}<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>{DmgRatio}%<>の<#a974ffff>魔法ダメージ<>を与える。この効果はミニオンとモンスターに<#e8a800ff>150%多くのダメージ<>を与える。"
+            "option": "\n<#ff7a3eff>猛火<>: <#ff86c2ff>30の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内にいるすべての敵に<#60e84dff>10<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>1%<>の<#a974ffff>魔法ダメージ<>を与える。この効果はミニオンとモンスターに<#e8a800ff>150%多くのダメージ<>を与える。"
         },
         "bf_sword": {
             "name": "B. F. ソード",
@@ -8664,7 +8664,7 @@
         },
         "wind_dagger": {
             "name": "Rekursivbogen",
-            "option": ""
+            "option": "\n<#ff7a3eff>Stechen<>: Normalangriffe verursachen <#ffff99ff>bei Treffern<> <#ff9028ff>15 zusätzlichen physischen Schaden<>."
         },
         "twin_stormblade": {
             "name": "Eifer",
@@ -8688,7 +8688,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Dornenweste",
-            "option": "<#ff7a3eff>Panzerung<>: Verringert den Schaden durch Normalangriffe um <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Panzerung<>: Verringert den Schaden durch Normalangriffe um <#e8a800ff>5%<>.\n\n<#ff7a3eff>Klaffende Wunden<>: Wenn dich ein gegnerischer Champion mit einem Normalangriff trifft, wird seine Heilung <#e8a800ff>3 Sekunden<> lang <#d94c49ff>um 40% verringert<>."
         },
         "eternal_iron_plate": {
             "name": "Schild aus Vulkangestein",
@@ -8748,7 +8748,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Gürtel des Riesen",
-            "option": "\n<#ff7a3eff>Ausbessern<>: Stellt jede Sekunde <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Leben<> wieder her."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Warmogs Rüstung",
@@ -8760,11 +8760,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Sonnenfeuer-Umhang",
-            "option": "\n<#ff7a3eff>Ausbessern<>: Stellt jede Sekunde <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Leben<> wieder her.\n\n<#ff7a3eff>Brennen<>: Fügt allen Gegnern innerhalb von <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> <#60e84dff>10<> + <#60e84dff>1%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<> als <#a974ffff>magischen Schaden<> zu. Dieser Effekt verursacht an Vasallen und Monstern <#e8a800ff>150% mehr Schaden<>."
+            "option": "\n<#ff7a3eff>Brennen<>: Fügt allen Gegnern innerhalb von <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> <#60e84dff>10<> + <#60e84dff>1%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<> als <#a974ffff>magischen Schaden<> zu. Dieser Effekt verursacht an Vasallen und Monstern <#e8a800ff>150% mehr Schaden<>."
         },
         "giants_horn_shard": {
             "name": "Lichtversion von Sonnenfeuer-Umhang",
-            "option": "\n<#ff7a3eff>Ausbessern<>: Stellt jede Sekunde <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> Leben<> wieder her.\n\n<#ff7a3eff>Brennen<>: Fügt allen Gegnern innerhalb von <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<> als <#a974ffff>magischen Schaden<> zu. Dieser Effekt verursacht an Vasallen und Monstern <#e8a800ff>150% mehr Schaden<>."
+            "option": "\n<#ff7a3eff>Brennen<>: Fügt allen Gegnern innerhalb von <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> <#60e84dff>10<> + <#60e84dff>1%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<> als <#a974ffff>magischen Schaden<> zu. Dieser Effekt verursacht an Vasallen und Monstern <#e8a800ff>150% mehr Schaden<>."
         },
         "bf_sword": {
             "name": "Riesenschwert",
@@ -9890,7 +9890,7 @@
         },
         "wind_dagger": {
             "name": "Nişancı Yayı",
-            "option": ""
+            "option": "\n<#ff7a3eff>İğne<>: Temel saldırılar <#ffff99ff>isabet halinde<> <#ff9028ff>15 ilave fiziksel hasar<> verir."
         },
         "twin_stormblade": {
             "name": "Coşku",
@@ -9914,7 +9914,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Dikenli Yelek",
-            "option": "<#ff7a3eff>Kaplama<>: Temel saldırılardan alınan hasarı <#e8a800ff>5%<> azaltır."
+            "option": "<#ff7a3eff>Kaplama<>: Temel saldırılardan alınan hasarı <#e8a800ff>5%<> azaltır.\n\n<#ff7a3eff>Ağır Yara<>: Bir rakip şampiyonun temel saldırısına maruz kalmak, <#e8a800ff>3 saniye<> boyunca <#d94c49ff>saldıranın iyileşmesini 40% azaltır<>."
         },
         "eternal_iron_plate": {
             "name": "Magma Kalkanı",
@@ -9974,7 +9974,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Dev Kemeri",
-            "option": "\n<#ff7a3eff>Onarım<>: Her saniye <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> can<> yenilersin."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Warmog'un Zırhı",
@@ -9986,11 +9986,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Günateşi Pelerini",
-            "option": "\n<#ff7a3eff>Onarım<>: Her saniye <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> can<> yenilersin.\n\n<#ff7a3eff>Alev Kusan<>: <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki tüm düşmanlara <#60e84dff>10<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>1%<> kadar <#a974ffff>büyü hasarı<> verirsin. Bu etki minyonlara ve canavarlara <#e8a800ff>150% daha fazla hasar<> verir."
+            "option": "\n<#ff7a3eff>Alev Kusan<>: <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki tüm düşmanlara <#60e84dff>10<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>1%<> kadar <#a974ffff>büyü hasarı<> verirsin. Bu etki minyonlara ve canavarlara <#e8a800ff>150% daha fazla hasar<> verir."
         },
         "giants_horn_shard": {
             "name": "Işıltılı Günateşi Pelerini",
-            "option": "\n<#ff7a3eff>Onarım<>: Her saniye <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> can<> yenilersin.\n\n<#ff7a3eff>Alev Kusan<>: <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki tüm düşmanlara <#60e84dff>{DmgFlat}<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>{DmgRatio}%<> kadar <#a974ffff>büyü hasarı<> verirsin. Bu etki minyonlara ve canavarlara <#e8a800ff>150% daha fazla hasar<> verir."
+            "option": "\n<#ff7a3eff>Alev Kusan<>: <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki tüm düşmanlara <#60e84dff>10<> + <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>1%<> kadar <#a974ffff>büyü hasarı<> verirsin. Bu etki minyonlara ve canavarlara <#e8a800ff>150% daha fazla hasar<> verir."
         },
         "bf_sword": {
             "name": "TEK Kılıcı",
@@ -11116,7 +11116,7 @@
         },
         "wind_dagger": {
             "name": "Arco curvo",
-            "option": ""
+            "option": "\n<#ff7a3eff>Picadura<>: Los ataques básicos infligen <#ffff99ff>al golpear<> <#ff9028ff>15 de daño físico adicional<>."
         },
         "twin_stormblade": {
             "name": "Fervor",
@@ -11140,7 +11140,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Chaleco de zarzas",
-            "option": "<#ff7a3eff>Placas<>: Reduce el daño recibido de ataques básicos un <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Placas<>: Reduce el daño recibido de ataques básicos un <#e8a800ff>5%<>.\n\n<#ff7a3eff>Heridas graves<>: Recibir un ataque básico de un campeón enemigo <#d94c49ff>reduce su curación un 40%<> durante <#e8a800ff>3 segundos<>."
         },
         "eternal_iron_plate": {
             "name": "Escudo de roca fundida",
@@ -11200,7 +11200,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Cinturón de gigante",
-            "option": "\n<#ff7a3eff>Reparación<>: Recuperas <#60e84dff>{Flat} de <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> salud<> cada segundo."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Armadura de Warmog",
@@ -11212,11 +11212,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Capa de fuego solar",
-            "option": "\n<#ff7a3eff>Reparación<>: Recuperas <#60e84dff>{Flat} de <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> salud<> cada segundo.\n\n<#ff7a3eff>Inmolar<>: Inflige <#60e84dff>10<> + <#60e84dff>1%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<> como <#a974ffff>daño mágico<> a todos los enemigos en un <#ff86c2ff>alcance de 30 <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Este efecto inflige un <#e8a800ff>150% más de daño<> a súbditos y monstruos."
+            "option": "\n<#ff7a3eff>Inmolar<>: Inflige <#60e84dff>10<> + <#60e84dff>1%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<> como <#a974ffff>daño mágico<> a todos los enemigos en un <#ff86c2ff>alcance de 30 <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Este efecto inflige un <#e8a800ff>150% más de daño<> a súbditos y monstruos."
         },
         "giants_horn_shard": {
             "name": "Capa de fuego solar radiante",
-            "option": "\n<#ff7a3eff>Reparación<>: Recuperas <#60e84dff>{RegenFlat} de <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> salud<> cada segundo.\n\n<#ff7a3eff>Inmolar<>: Inflige <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<> como <#a974ffff>daño mágico<> a todos los enemigos en un <#ff86c2ff>alcance de {Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Este efecto inflige un <#e8a800ff>150% más de daño<> a súbditos y monstruos."
+            "option": "\n<#ff7a3eff>Inmolar<>: Inflige <#60e84dff>10<> + <#60e84dff>1%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<> como <#a974ffff>daño mágico<> a todos los enemigos en un <#ff86c2ff>alcance de 30 <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Este efecto inflige un <#e8a800ff>150% más de daño<> a súbditos y monstruos."
         },
         "bf_sword": {
             "name": "Espadón",
@@ -12342,7 +12342,7 @@
         },
         "wind_dagger": {
             "name": "Arc courbe",
-            "option": ""
+            "option": "\n<#ff7a3eff>Dard<>: Les attaques de base infligent <#ffff99ff>à l'impact<> <#ff9028ff>15 pts de dégâts physiques bonus<>."
         },
         "twin_stormblade": {
             "name": "Zèle",
@@ -12366,7 +12366,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Armure roncière",
-            "option": "<#ff7a3eff>Placage<>: Réduit les dégâts subis des attaques de base de <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Placage<>: Réduit les dégâts subis des attaques de base de <#e8a800ff>5%<>.\n\n<#ff7a3eff>Hémorragie<>: Subir une attaque de base d'un champion ennemi <#d94c49ff>réduit ses soins de 40%<> pendant <#e8a800ff>3 secondes<>."
         },
         "eternal_iron_plate": {
             "name": "Bouclier de roche en fusion",
@@ -12426,7 +12426,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Ceinture du géant",
-            "option": "\n<#ff7a3eff>Réparation<>: Vous récupérez <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> PV<> chaque seconde."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Armure de Warmog",
@@ -12438,11 +12438,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Cape solaire",
-            "option": "\n<#ff7a3eff>Réparation<>: Vous récupérez <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> PV<> chaque seconde.\n\n<#ff7a3eff>Immolation<>: Inflige <#60e84dff>10<> + <#60e84dff>1%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<> sous forme de <#a974ffff>dégâts magiques<> à tous les ennemis dans un rayon de <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<>. Cet effet inflige <#e8a800ff>150% de dégâts en plus<> aux sbires et aux monstres."
+            "option": "\n<#ff7a3eff>Immolation<>: Inflige <#60e84dff>10<> + <#60e84dff>1%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<> sous forme de <#a974ffff>dégâts magiques<> à tous les ennemis dans un rayon de <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<>. Cet effet inflige <#e8a800ff>150% de dégâts en plus<> aux sbires et aux monstres."
         },
         "giants_horn_shard": {
             "name": "Cape solaire de la lumière",
-            "option": "\n<#ff7a3eff>Réparation<>: Vous récupérez <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> PV<> chaque seconde.\n\n<#ff7a3eff>Immolation<>: Inflige <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<> sous forme de <#a974ffff>dégâts magiques<> à tous les ennemis dans un rayon de <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<>. Cet effet inflige <#e8a800ff>150% de dégâts en plus<> aux sbires et aux monstres."
+            "option": "\n<#ff7a3eff>Immolation<>: Inflige <#60e84dff>10<> + <#60e84dff>1%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<> sous forme de <#a974ffff>dégâts magiques<> à tous les ennemis dans un rayon de <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<>. Cet effet inflige <#e8a800ff>150% de dégâts en plus<> aux sbires et aux monstres."
         },
         "bf_sword": {
             "name": "BF Glaive",
@@ -13568,7 +13568,7 @@
         },
         "wind_dagger": {
             "name": "Arco ricurvo",
-            "option": ""
+            "option": "\n<#ff7a3eff>Aculeo<>: Gli attacchi base infliggono <#ffff99ff>sul colpo<> <#ff9028ff>15 danni fisici bonus<>."
         },
         "twin_stormblade": {
             "name": "Fervore",
@@ -13592,7 +13592,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Corpetto di rovi",
-            "option": "<#ff7a3eff>Corazza<>: Riduce i danni subiti dagli attacchi base del <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Corazza<>: Riduce i danni subiti dagli attacchi base del <#e8a800ff>5%<>.\n\n<#ff7a3eff>Ferita grave<>: Subire un attacco base da un campione nemico <#d94c49ff>ne riduce le cure del 40%<> per <#e8a800ff>3 secondi<>."
         },
         "eternal_iron_plate": {
             "name": "Scudo di roccia fusa",
@@ -13652,7 +13652,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Cintura del gigante",
-            "option": "\n<#ff7a3eff>Riparazione<>: Recuperi <#60e84dff>{Flat} di <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> salute<> ogni secondo."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Armatura di Warmog",
@@ -13664,11 +13664,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Mantello del Sole",
-            "option": "\n<#ff7a3eff>Riparazione<>: Recuperi <#60e84dff>{Flat} di <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> salute<> ogni secondo.\n\n<#ff7a3eff>Immolazione<>: Infliggi <#60e84dff>10<> + <#60e84dff>1%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<> come <#a974ffff>danni magici<> a tutti i nemici entro <#ff86c2ff>30 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<>. Questo effetto infligge il <#e8a800ff>150% di danni in più<> a minion e mostri."
+            "option": "\n<#ff7a3eff>Immolazione<>: Infliggi <#60e84dff>10<> + <#60e84dff>1%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<> come <#a974ffff>danni magici<> a tutti i nemici entro <#ff86c2ff>30 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<>. Questo effetto infligge il <#e8a800ff>150% di danni in più<> a minion e mostri."
         },
         "giants_horn_shard": {
             "name": "Mantello del Sole Radioso",
-            "option": "\n<#ff7a3eff>Riparazione<>: Recuperi <#60e84dff>{RegenFlat} di <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> salute<> ogni secondo.\n\n<#ff7a3eff>Immolazione<>: Infliggi <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<> come <#a974ffff>danni magici<> a tutti i nemici entro <#ff86c2ff>{Range} di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<>. Questo effetto infligge il <#e8a800ff>150% di danni in più<> a minion e mostri."
+            "option": "\n<#ff7a3eff>Immolazione<>: Infliggi <#60e84dff>10<> + <#60e84dff>1%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<> come <#a974ffff>danni magici<> a tutti i nemici entro <#ff86c2ff>30 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<>. Questo effetto infligge il <#e8a800ff>150% di danni in più<> a minion e mostri."
         },
         "bf_sword": {
             "name": "M.C. Spada",
@@ -14794,7 +14794,7 @@
         },
         "wind_dagger": {
             "name": "反曲弓",
-            "option": ""
+            "option": "\n<#ff7a3eff>刺針<>：普通攻擊附帶<#ffff99ff>命中效果<>，造成<#ff9028ff>15額外物理傷害<>。"
         },
         "twin_stormblade": {
             "name": "狂熱雙刀",
@@ -14818,7 +14818,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "刺藤胸甲",
-            "option": "<#ff7a3eff>護甲<>：受到普通攻擊的傷害降低<#e8a800ff>5%<>。"
+            "option": "<#ff7a3eff>護甲<>：受到普通攻擊的傷害降低<#e8a800ff>5%<>。\n\n<#ff7a3eff>重創效果<>：受到敵方英雄的普通攻擊時，<#d94c49ff>使其受到的治療效果降低40%<>，持續<#e8a800ff>3秒<>。"
         },
         "eternal_iron_plate": {
             "name": "熔岩護盾",
@@ -14878,7 +14878,7 @@
         },
         "ring_of_reincarnation": {
             "name": "巨人腰帶",
-            "option": "\n<#ff7a3eff>修復<>：每秒回復<#60e84dff>{Flat}<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 生命值<>。"
+            "option": ""
         },
         "warmogs_armor": {
             "name": "好戰者鎧甲",
@@ -14890,11 +14890,11 @@
         },
         "hourglass_of_eternity": {
             "name": "日炎斗篷",
-            "option": "\n<#ff7a3eff>修復<>：每秒回復<#60e84dff>{Flat}<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 生命值<>。\n\n<#ff7a3eff>獻祭<>：對<#ff86c2ff>30<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內的所有敵人造成<#60e84dff>10<> + 自身<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>1%<>的<#a974ffff>魔法傷害<>。此效果對小兵與野怪造成的傷害<#e8a800ff>提高150%<>。"
+            "option": "\n<#ff7a3eff>獻祭<>：對<#ff86c2ff>30<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內的所有敵人造成<#60e84dff>10<> + 自身<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>1%<>的<#a974ffff>魔法傷害<>。此效果對小兵與野怪造成的傷害<#e8a800ff>提高150%<>。"
         },
         "giants_horn_shard": {
             "name": "聖光日炎斗篷",
-            "option": "\n<#ff7a3eff>修復<>：每秒回復<#60e84dff>{RegenFlat}<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> 生命值<>。\n\n<#ff7a3eff>獻祭<>：對<#ff86c2ff>{Range}<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內的所有敵人造成<#60e84dff>{DmgFlat}<> + 自身<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>{DmgRatio}%<>的<#a974ffff>魔法傷害<>。此效果對小兵與野怪造成的傷害<#e8a800ff>提高150%<>。"
+            "option": "\n<#ff7a3eff>獻祭<>：對<#ff86c2ff>30<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內的所有敵人造成<#60e84dff>10<> + 自身<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>1%<>的<#a974ffff>魔法傷害<>。此效果對小兵與野怪造成的傷害<#e8a800ff>提高150%<>。"
         },
         "bf_sword": {
             "name": "暴風之劍",
@@ -16020,7 +16020,7 @@
         },
         "wind_dagger": {
             "name": "Wygięty Łuk",
-            "option": ""
+            "option": "\n<#ff7a3eff>Żądełko<>: Podstawowe ataki zadają <#ffff99ff>przy trafieniu<> <#ff9028ff>15 pkt dodatkowych obrażeń fizycznych<>."
         },
         "twin_stormblade": {
             "name": "Zapał",
@@ -16044,7 +16044,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Kamizelka Cierniowa",
-            "option": "<#ff7a3eff>Opancerzenie<>: Zmniejsza obrażenia otrzymywane od podstawowych ataków o <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Opancerzenie<>: Zmniejsza obrażenia otrzymywane od podstawowych ataków o <#e8a800ff>5%<>.\n\n<#ff7a3eff>Głębokie Rany<>: Otrzymanie podstawowego ataku od wrogiego bohatera <#d94c49ff>zmniejsza jego leczenie o 40%<> na <#e8a800ff>3 sek.<>"
         },
         "eternal_iron_plate": {
             "name": "Tarcza Płynnego Kamienia",
@@ -16104,7 +16104,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Pas Giganta",
-            "option": "\n<#ff7a3eff>Naprawa<>: Co sekundę odzyskujesz <#60e84dff>{Flat} pkt <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> zdrowia<>."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Plemienna Zbroja",
@@ -16116,11 +16116,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Słoneczna Peleryna",
-            "option": "\n<#ff7a3eff>Naprawa<>: Co sekundę odzyskujesz <#60e84dff>{Flat} pkt <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> zdrowia<>.\n\n<#ff7a3eff>Pożoga<>: Zadajesz <#60e84dff>10<> + <#60e84dff>1%<> swojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<> jako <#a974ffff>obrażenia magiczne<> wszystkim wrogom w <#ff86c2ff>zasięgu 30 <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Ten efekt zadaje stworom i potworom <#e8a800ff>150% więcej obrażeń<>."
+            "option": "\n<#ff7a3eff>Pożoga<>: Zadajesz <#60e84dff>10<> + <#60e84dff>1%<> swojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<> jako <#a974ffff>obrażenia magiczne<> wszystkim wrogom w <#ff86c2ff>zasięgu 30 <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Ten efekt zadaje stworom i potworom <#e8a800ff>150% więcej obrażeń<>."
         },
         "giants_horn_shard": {
             "name": "Świetlista Słoneczna Peleryna",
-            "option": "\n<#ff7a3eff>Naprawa<>: Co sekundę odzyskujesz <#60e84dff>{RegenFlat} pkt <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> zdrowia<>.\n\n<#ff7a3eff>Pożoga<>: Zadajesz <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> swojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<> jako <#a974ffff>obrażenia magiczne<> wszystkim wrogom w <#ff86c2ff>zasięgu {Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Ten efekt zadaje stworom i potworom <#e8a800ff>150% więcej obrażeń<>."
+            "option": "\n<#ff7a3eff>Pożoga<>: Zadajesz <#60e84dff>10<> + <#60e84dff>1%<> swojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<> jako <#a974ffff>obrażenia magiczne<> wszystkim wrogom w <#ff86c2ff>zasięgu 30 <i#asset/base/ui/banpick/champion_stat_icon:range_0><>. Ten efekt zadaje stworom i potworom <#e8a800ff>150% więcej obrażeń<>."
         },
         "bf_sword": {
             "name": "K. W. Miecz",
@@ -17246,7 +17246,7 @@
         },
         "wind_dagger": {
             "name": "Recurve Bow",
-            "option": ""
+            "option": "\n<#ff7a3eff>Sting<>: การโจมตีปกติจะสร้าง<#ff9028ff>โบนัสดาเมจกายภาพ 15<> <#ffff99ff>On-Hit<>"
         },
         "twin_stormblade": {
             "name": "Zeal",
@@ -17270,7 +17270,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Bramble Vest",
-            "option": "<#ff7a3eff>Plating<>: ลดดาเมจที่ได้รับจากการโจมตีปกติลง <#e8a800ff>5%<>"
+            "option": "<#ff7a3eff>Plating<>: ลดดาเมจที่ได้รับจากการโจมตีปกติลง <#e8a800ff>5%<>\n\n<#ff7a3eff>Grievous Wounds<>: เมื่อถูกแชมเปี้ยนศัตรูโจมตีปกติ <#d94c49ff>จะลดการฟื้นฟูของผู้โจมตีลง 40%<> เป็นเวลา <#e8a800ff>3 วินาที<>"
         },
         "eternal_iron_plate": {
             "name": "Shield of Molten Stone",
@@ -17330,7 +17330,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Giant's Belt",
-            "option": "\n<#ff7a3eff>Mending<>: ฟื้นฟู<#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> พลังชีวิต<>ทุกวินาที"
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Warmog's Armor",
@@ -17342,11 +17342,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: ฟื้นฟู<#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> พลังชีวิต<>ทุกวินาที\n\n<#ff7a3eff>Immolate<>: สร้างดาเมจ <#60e84dff>10<> + <#60e84dff>1%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณเป็น<#a974ffff>ดาเมจเวท<>ใส่ศัตรูทั้งหมดในระยะ <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> เอฟเฟกต์นี้สร้าง<#e8a800ff>ดาเมจมากขึ้น 150%<> ใส่มินเนี่ยนและมอนสเตอร์"
+            "option": "\n<#ff7a3eff>Immolate<>: สร้างดาเมจ <#60e84dff>10<> + <#60e84dff>1%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณเป็น<#a974ffff>ดาเมจเวท<>ใส่ศัตรูทั้งหมดในระยะ <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> เอฟเฟกต์นี้สร้าง<#e8a800ff>ดาเมจมากขึ้น 150%<> ใส่มินเนี่ยนและมอนสเตอร์"
         },
         "giants_horn_shard": {
             "name": "Radiant Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: ฟื้นฟู<#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> พลังชีวิต<>ทุกวินาที\n\n<#ff7a3eff>Immolate<>: สร้างดาเมจ <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณเป็น<#a974ffff>ดาเมจเวท<>ใส่ศัตรูทั้งหมดในระยะ <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> เอฟเฟกต์นี้สร้าง<#e8a800ff>ดาเมจมากขึ้น 150%<> ใส่มินเนี่ยนและมอนสเตอร์"
+            "option": "\n<#ff7a3eff>Immolate<>: สร้างดาเมจ <#60e84dff>10<> + <#60e84dff>1%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณเป็น<#a974ffff>ดาเมจเวท<>ใส่ศัตรูทั้งหมดในระยะ <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> เอฟเฟกต์นี้สร้าง<#e8a800ff>ดาเมจมากขึ้น 150%<> ใส่มินเนี่ยนและมอนสเตอร์"
         },
         "bf_sword": {
             "name": "B.F. Sword",
@@ -18472,7 +18472,7 @@
         },
         "wind_dagger": {
             "name": "Recurve Bow",
-            "option": ""
+            "option": "\n<#ff7a3eff>Sting<>: Basisaanvallen brengen <#ffff99ff>bij treffer<> <#ff9028ff>15 extra fysieke schade<> toe."
         },
         "twin_stormblade": {
             "name": "Zeal",
@@ -18496,7 +18496,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Bramble Vest",
-            "option": "<#ff7a3eff>Plating<>: Vermindert de schade van basisaanvallen met <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Plating<>: Vermindert de schade van basisaanvallen met <#e8a800ff>5%<>.\n\n<#ff7a3eff>Grievous Wounds<>: Getroffen worden door een basisaanval van een vijandelijke kampioen <#d94c49ff>vermindert diens genezing met 40%<> gedurende <#e8a800ff>3 seconden<>."
         },
         "eternal_iron_plate": {
             "name": "Shield of Molten Stone",
@@ -18556,7 +18556,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Giant's Belt",
-            "option": "\n<#ff7a3eff>Mending<>: Herstelt elke seconde <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> gezondheid<>."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Warmog's Armor",
@@ -18568,11 +18568,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: Herstelt elke seconde <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> gezondheid<>.\n\n<#ff7a3eff>Immolate<>: Brengt alle vijanden binnen <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> <#60e84dff>10<> + <#60e84dff>1%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale gezondheid<> toe als <#a974ffff>magische schade<>. Dit effect brengt minions en monsters <#e8a800ff>150% meer schade<> toe."
+            "option": "\n<#ff7a3eff>Immolate<>: Brengt alle vijanden binnen <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> <#60e84dff>10<> + <#60e84dff>1%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale gezondheid<> toe als <#a974ffff>magische schade<>. Dit effect brengt minions en monsters <#e8a800ff>150% meer schade<> toe."
         },
         "giants_horn_shard": {
             "name": "Radiant Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: Herstelt elke seconde <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> gezondheid<>.\n\n<#ff7a3eff>Immolate<>: Brengt alle vijanden binnen <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale gezondheid<> toe als <#a974ffff>magische schade<>. Dit effect brengt minions en monsters <#e8a800ff>150% meer schade<> toe."
+            "option": "\n<#ff7a3eff>Immolate<>: Brengt alle vijanden binnen <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> <#60e84dff>10<> + <#60e84dff>1%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale gezondheid<> toe als <#a974ffff>magische schade<>. Dit effect brengt minions en monsters <#e8a800ff>150% meer schade<> toe."
         },
         "bf_sword": {
             "name": "B.F. Sword",
@@ -19698,7 +19698,7 @@
         },
         "wind_dagger": {
             "name": "Recurve Bow",
-            "option": ""
+            "option": "\n<#ff7a3eff>Sting<>: Hana nā hoʻouka kumu i <#ff9028ff>15 pōʻino kino hou<> <#ffff99ff>ke pā<>."
         },
         "twin_stormblade": {
             "name": "Zeal",
@@ -19722,7 +19722,7 @@
         },
         "black_knights_heavy_plate": {
             "name": "Bramble Vest",
-            "option": "<#ff7a3eff>Plating<>: Hoʻēmi i ka pōʻino mai nā hoʻouka kumu ma <#e8a800ff>5%<>."
+            "option": "<#ff7a3eff>Plating<>: Hoʻēmi i ka pōʻino mai nā hoʻouka kumu ma <#e8a800ff>5%<>.\n\n<#ff7a3eff>Grievous Wounds<>: Ke hoʻouka kekahi koa ʻenemi iā ʻoe me ka hoʻouka kumu, <#d94c49ff>hoʻēmi i kona hoʻōla ʻia ma 40%<> no <#e8a800ff>3 kekona<>."
         },
         "eternal_iron_plate": {
             "name": "Shield of Molten Stone",
@@ -19782,7 +19782,7 @@
         },
         "ring_of_reincarnation": {
             "name": "Giant's Belt",
-            "option": "\n<#ff7a3eff>Mending<>: Hoʻōla i <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> ola<> i kēlā me kēia kekona."
+            "option": ""
         },
         "warmogs_armor": {
             "name": "Warmog's Armor",
@@ -19794,11 +19794,11 @@
         },
         "hourglass_of_eternity": {
             "name": "Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: Hoʻōla i <#60e84dff>{Flat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> ola<> i kēlā me kēia kekona.\n\n<#ff7a3eff>Immolate<>: Hana i ka <#a974ffff>pōʻino kilokilo<> he <#60e84dff>10<> + <#60e84dff>1%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<> i nā ʻenemi a pau ma loko o <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<>. Hana kēia hopena i <#e8a800ff>150% pōʻino hou aku<> i nā kauā a me nā moʻo."
+            "option": "\n<#ff7a3eff>Immolate<>: Hana i ka <#a974ffff>pōʻino kilokilo<> he <#60e84dff>10<> + <#60e84dff>1%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<> i nā ʻenemi a pau ma loko o <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<>. Hana kēia hopena i <#e8a800ff>150% pōʻino hou aku<> i nā kauā a me nā moʻo."
         },
         "giants_horn_shard": {
             "name": "Radiant Sunfire Cape",
-            "option": "\n<#ff7a3eff>Mending<>: Hoʻōla i <#60e84dff>{RegenFlat} <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> ola<> i kēlā me kēia kekona.\n\n<#ff7a3eff>Immolate<>: Hana i ka <#a974ffff>pōʻino kilokilo<> he <#60e84dff>{DmgFlat}<> + <#60e84dff>{DmgRatio}%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<> i nā ʻenemi a pau ma loko o <#ff86c2ff>{Range} <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<>. Hana kēia hopena i <#e8a800ff>150% pōʻino hou aku<> i nā kauā a me nā moʻo."
+            "option": "\n<#ff7a3eff>Immolate<>: Hana i ka <#a974ffff>pōʻino kilokilo<> he <#60e84dff>10<> + <#60e84dff>1%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<> i nā ʻenemi a pau ma loko o <#ff86c2ff>30 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<>. Hana kēia hopena i <#e8a800ff>150% pōʻino hou aku<> i nā kauā a me nā moʻo."
         },
         "bf_sword": {
             "name": "B.F. Sword",

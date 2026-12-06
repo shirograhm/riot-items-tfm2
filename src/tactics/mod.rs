@@ -21,6 +21,7 @@ use std::sync::Mutex;
 
 pub mod driver;
 mod heal_shield;
+mod vanilla_removal;
 
 const TRACE_FILES: bool = false;
 
@@ -1351,6 +1352,7 @@ fn tactics_post_update(client: &mut StableClient<'_>, in_game: bool) {
         install_spawn_hook();
         install_route_hook();
         heal_shield::install();
+        vanilla_removal::install();
         // The player's team id, for team scoping.
         if let (true, Some(pid)) = (in_game, client.player_team_id()) {
             // `player_team_id()` reads 0 or -1 at times, 0 throughout comp
@@ -1432,6 +1434,7 @@ fn tactics_on_server_start() {
     install_spawn_hook();
     install_route_hook();
     heal_shield::install();
+    vanilla_removal::install();
 }
 
 fn tactics_before_management_tick() {

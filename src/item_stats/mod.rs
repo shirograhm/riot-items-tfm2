@@ -776,10 +776,7 @@ pub(crate) fn prime_item_traits(ctx: &StableClient<'_>) {
 // Passive numbers the engine keeps outside the stat block: config entry,
 // config field, the settings field, and what one of the config's is of the
 // setting's (a range is written in thousandths of a distance unit).
-const GAME_PASSIVE_FIELDS: [(&str, &str, &str, i64); 8] = [
-    ("giants_belt", "effect_bonus_hp_regen", "flat_regen", 1),
-    ("sunfire_cape", "effect_bonus_hp_regen", "flat_regen", 1),
-    ("radiant_sunfire_cape", "effect_bonus_hp_regen", "flat_regen", 1),
+const GAME_PASSIVE_FIELDS: [(&str, &str, &str, i64); 5] = [
     ("radiant_sunfire_cape", "effect_bonus_flat_damage", "flat_aoe_damage", 1),
     ("radiant_sunfire_cape", "effect_caster_hp_percent_damage", "max_hp_aoe_ratio", 1),
     ("radiant_sunfire_cape", "effect_max_distance", "aoe_range", 1000),
