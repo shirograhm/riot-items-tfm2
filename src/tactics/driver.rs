@@ -53,6 +53,23 @@ pub(crate) fn game_items_replaced() -> bool {
     !inert() && super::vanilla_removal::ENABLED
 }
 
+// Whether a build naming `key` names an item `vanilla_removal` takes out of
+// every catalog: one of the game's data items. The classic keys stay, the
+// mod's copies holding them.
+pub(crate) fn is_removed_game_item(key: &str) -> bool {
+    game_items_replaced() && super::vanilla_removal::is_data_item(key)
+}
+
+// The key of the mod's item that stands in for a removed game item in an AI
+// build (`vanilla_removal::stand_in`); `None` when the removal is off or the
+// item has no counterpart.
+pub(crate) fn removed_item_stand_in(key: &str) -> Option<&'static str> {
+    if !game_items_replaced() {
+        return None;
+    }
+    super::vanilla_removal::stand_in(key)
+}
+
 // Was `ModServerExtension::on_server_start`.
 pub fn on_server_start() {
     if inert() {

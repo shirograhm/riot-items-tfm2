@@ -55,6 +55,35 @@ const DATA_ITEMS: [&str; 12] = [
     "sanctuary_lantern",
 ];
 
+// The six tier-4 data items, each with the classic legendary it upgrades from
+// (its `previous_tier` in the 0.8.0 bundle). Each one's stand-in is the
+// Radiant over that legendary ([`stand_in`]).
+const DATA_ITEM_LEGENDARIES: [(&str, &str); 6] = [
+    ("brand_of_condemnation", "conquerors_greatsword"),
+    ("plague_codex", "angels_fang"),
+    ("shattering_glaive", "thunderclaw"),
+    ("frostbound_plate", "eternal_iron_plate"),
+    ("lifeward_mantle", "souls_edge"),
+    ("guardians_oath", "hourglass_of_eternity"),
+];
+
+// Whether `key` is one of the game's data items, which no catalog keeps.
+pub(super) fn is_data_item(key: &str) -> bool {
+    DATA_ITEMS.contains(&key)
+}
+
+// What a build that still names a removed data item gets instead: the mod's
+// Radiant (under the game's key, which the mod's copy keeps) over the
+// legendary that item upgrades from. `None` for the support line, which has no
+// counterpart; such a slot takes a fresh pick.
+pub(super) fn stand_in(key: &str) -> Option<&'static str> {
+    let &(_, legendary) = DATA_ITEM_LEGENDARIES.iter().find(|&&(item, _)| item == key)?;
+    crate::item_catalog::GAME_RADIANTS
+        .iter()
+        .find(|&&(_, _, under)| under == legendary)
+        .map(|&(_, radiant, _)| radiant)
+}
+
 // The builder boxes the 30 classic `ItemSetting` fields before any
 // `mod_items` entry, so the game's classic items are the catalog's first 30.
 const CLASSIC_SLOTS: u64 = 30;
