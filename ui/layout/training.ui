@@ -2972,4 +2972,116 @@ training:training_ui {
     }
   }
 
+  #delegate_overlay:color {
+    visible: false;
+    x: 0px;
+    y: 0px;
+    width: 1920px;
+    height: 1080px;
+    color: #60708540;
+  }
+
+  #delegate_popup:color {
+    width: 680px;
+    height: 226px;
+
+    anchor_x: 0.5;
+    pivot_x: 0.5;
+    y: 225px;
+
+    visible: false;
+
+    color: #161721ff;
+
+    rounding: Uniform {
+      rounding: 12;
+    }
+
+    #header:label {
+      @"asset/base/style/main#bold_label";
+
+      width: 550px;
+      height: 36px;
+
+      size: 20;
+
+      align_y: Center;
+      text: "#asset/base/text/ui?training.delegate_title";
+
+      x: 24px;
+      y: 24px;
+    }
+
+    #cancel:button {
+      width: 16px;
+      height: 16px;
+
+      anchor_x: 1;
+      pivot_x: 1;
+
+      x: -24px;
+      y: 24px;
+
+      source: "asset/base/ui/icons/cross";
+
+      color: #c2c6ceff;
+
+      hover: {
+        color: #ffffffff;
+      }
+
+      active: {
+        color: #ffffffff;
+      }
+    }
+
+    #desc:label {
+      @"asset/base/style/main#label";
+      x: 24px;
+      y: 66px;
+
+      width: 632px;
+      height: 76px;
+
+      text: "#asset/base/text/ui?training.delegate_desc";
+      size: 20;
+      line_height: 34;
+    }
+
+    #no:color_icon_button {
+      @"asset/base/style/main#tertiary_button";
+
+      x: 24px;
+      y: 162px;
+
+      width: 173.5px;
+      height: 40px;
+      text: {
+        text: "#asset/base/text/ui?common.cancel";
+        font: "asset/base/font/set/bold";
+        size: 20;
+        align_x: Center;
+        align_y: Center;
+      }
+    }
+
+    #ok:color_icon_button {
+      @"asset/base/style/main#tertiary_button";
+
+      x: -24px;
+      y: 162px;
+      anchor_x: 1;
+      pivot_x: 1;
+
+      width: 173.5px;
+      height: 40px;
+      text: {
+        text: "#asset/base/text/ui?common.ok";
+        font: "asset/base/font/set/bold";
+        size: 20;
+        align_x: Center;
+        align_y: Center;
+      }
+    }
+  }
 }

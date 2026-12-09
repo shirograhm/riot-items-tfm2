@@ -20,7 +20,7 @@ const ENABLED: bool = true;
 
 // The heal: (game, world, counted, healer, target, amount, ..). It applies the
 // target's healing reduction to `amount`, caps it at missing health and adds it.
-const HEAL_RVA: usize = 0x1c98280; // 0.8.0-beta (0.7.4: 0x1bd3fc0, 0.7.3: 0x1e901a0): regen_unit's +0xb5 call; frame 0x98 (was 0x88), the stack arguments where they were
+const HEAL_RVA: usize = 0x1f3c360; // 0.8.0 (0.8.0-beta: 0x1c98280, 0.7.4: 0x1bd3fc0): regen_unit's +0xb5 call; exe2exe strict, 920 bytes both, frame 0x98 as on the beta
 const HEAL_ORIG_LEN: usize = 12;
 // push rbp, r15, r14, r13, r12, rsi, rdi, rbx
 const HEAL_PROLOGUE: [u8; 12] = [
@@ -30,7 +30,7 @@ const HEAL_PROLOGUE: [u8; 12] = [
 // The add-shield: (unit, &shield). It drops a zero shield or one on a unit
 // with `shield_gain_blocked` or `gladiator_duel`, else pushes the record onto
 // the unit's layers.
-const SHIELD_RVA: usize = 0x1c96cd0; // 0.8.0-beta (0.7.4: 0x1bd26d0, 0.7.3: 0x1e8e8b0)
+const SHIELD_RVA: usize = 0x1f3adb0; // 0.8.0 (0.8.0-beta: 0x1c96cd0, 0.7.4: 0x1bd26d0)
 const SHIELD_ORIG_LEN: usize = 13;
 // push rbp, rsi, rdi, rbx; sub rsp,0x48; lea rbp,[rsp+0x40]
 const SHIELD_PROLOGUE: [u8; 13] = [
@@ -56,12 +56,14 @@ const SAVED_ARG7: usize = 17;
 // Lifesteal and omnivamp are the damage function's one heal, the attacker on
 // itself for its vamp share of the damage dealt; likewise by return address.
 const REGEN_FLAG: u8 = 1;
-const REGEN_RETURN_RVAS: [usize; 1] = [0x1a87e0c]; // 0.8.0-beta: 0x1a87d00 +0x107 (0.7.4: 0x163c979, 0.7.3: 0x15c2389)
-const VAMP_RETURN_RVA: usize = 0x1b67fcc; // 0.8.0-beta: the damage fn 0x1b66ac0 +0x1507 (0.7.4: 0x19e57d7, 0.7.3: 0x167cb67)
+const REGEN_RETURN_RVAS: [usize; 1] = [0x1ff01cc]; // 0.8.0: 0x1ff00c0 +0x10c (0.8.0-beta: 0x1a87e0c, 0.7.4: 0x163c979)
+const VAMP_RETURN_RVA: usize = 0x1bcd19c; // 0.8.0: the damage fn 0x1bcbc90 +0x150c (0.8.0-beta: 0x1b67fcc, 0.7.4: 0x19e57d7)
 
 // The game object (0.8.0-beta: every field below +0xd0 from 0.7.0-beta2..0.7.4,
 // read off the world vtable's owner fn 0x1ba2830 and unit fn 0x1bc1c30 / twin
-// 0x1b9c090; the unit grew 0x6b8 -> 0x788).
+// 0x1b9c090; the unit grew 0x6b8 -> 0x788). 0.8.0: unchanged (unit fn 0x1c2bb30 and
+// twin 0x1c07110 byte-identical; owner fn 0x1c0d810 differs only in the player's
+// champion, below, which moved with the athlete).
 // Units, `ENTITY_SIZE` bytes each, and their count.
 const O_GAME_ENTITIES: usize = 0x800;
 const O_GAME_ENTITY_COUNT: usize = 0x808;
@@ -74,8 +76,8 @@ const O_GAME_PLAYER_COUNT: usize = 0x928;
 const O_GAME_SHIELD_OWNERS: usize = 0x950;
 const O_GAME_SHIELD_OWNER_COUNT: usize = 0x958;
 // A player's champion: `Option<unit id>`.
-const O_PLAYER_HAS_CHAMPION: usize = 0x918;
-const O_PLAYER_CHAMPION: usize = 0x920;
+const O_PLAYER_HAS_CHAMPION: usize = 0x9d8; // 0.8.0 (0.8.0-beta: 0x918)
+const O_PLAYER_CHAMPION: usize = 0x9e0; // 0.8.0 (0.8.0-beta: 0x920)
 // A shield record: `Option<owner>` at 0 / 8, then the amount.
 const O_SHIELD_HAS_OWNER: usize = 0x0;
 const O_SHIELD_OWNER: usize = 0x8;

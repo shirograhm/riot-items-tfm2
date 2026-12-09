@@ -324,6 +324,24 @@ const EDITOR_RECT_STRATEGY: &str = "x: 47px; y: 182px;";
 // matching the 10px the vanilla block leaves under its own header.
 const COMP_SLOT_GAP: f32 = 10.0;
 
+// The least height the editor gets in the composition test: its chrome and
+// five rows. The 0.8.0 dark and light designs size the dialog to the game's own
+// build rows (two on a lane test), which left the editor room for about two of
+// its rows; the classic design's dialog is taller and is left alone.
+const COMP_SLOT_MIN_H: f32 = CHROME_H as f32 + 5.0 * (ROW_HEIGHT as f32 + ROW_SPACING as f32);
+
+// The dialog's bottom buttons, which the game places under its own rows and
+// which are moved down together when the editor needs the room.
+const COMP_BOTTOM_BUTTONS: [&str; 3] = ["back", "open_champion_select", "run"];
+
+// The dialog's padding under those buttons, as the game leaves it (24px, the
+// dialog's padding on every side).
+const COMP_DIALOG_BOTTOM: i32 = 24;
+
+// What [`ensure_comp_slot_height`] last set: the buttons' y in the tactics
+// panel and the dialog's height. `None` while the game's own layout stands.
+static COMP_GROWN: Mutex<Option<(i32, i32)>> = Mutex::new(None);
+
 // The Team tab's fourth column, left showing (the panel is narrowed to 1364px
 // for it) so the Matchup card, which only game code can populate, stays on
 // screen.
@@ -2707,6 +2725,7 @@ fn comp_test_host(ctx: &mut StableClient<'_>, tactics: &str) {
     let builds = format!("{tactics}.builds");
 
     shrink_team_tactics(ctx, tactics);
+    ensure_comp_slot_height(ctx, tactics);
 
     // Measured against the header and the Back button, which stay visible, not
     // the hidden block it replaces. The dialog is resized at runtime and the
@@ -2821,6 +2840,61 @@ fn shrink_team_tactics(ctx: &mut StableClient<'_>, tactics: &str) {
         &format!("{tactics}.build_header"),
         &format!("y: {top}px;"),
     );
+}
+
+// Gives the editor at least `COMP_SLOT_MIN_H` above the bottom buttons: where
+// the game left less, the buttons move down and the dialog grows by as much,
+// keeping its margin under them. Every value is absolute and re-asserted each
+// frame, like the rest of this host, so it cannot creep. The dialog is centred
+// on screen, so it grows both ways; everything here is read relative to the
+// tactics panel and does not mind.
+fn ensure_comp_slot_height(ctx: &mut StableClient<'_>, tactics: &str) {
+    let Some(dialog) = tactics.strip_suffix(".tactics") else {
+        return;
+    };
+    let (Some(panel), Some(header), Some(back), Some(popup)) = (
+        ctx.ui_node_rect(tactics),
+        ctx.ui_node_rect(&format!("{tactics}.build_header")),
+        ctx.ui_node_rect(&format!("{tactics}.back")),
+        ctx.ui_node_rect(dialog),
+    ) else {
+        return;
+    };
+    if header.3 <= 0.0 {
+        return;
+    }
+    let back_y = (back.1 - panel.1).round() as i32;
+    let mut grown = COMP_GROWN.lock().unwrap_or_else(|e| e.into_inner());
+
+    // The buttons still where this last put them: keep the dialog at that
+    // height too, in case the game set its own since.
+    let target = match *grown {
+        Some((y, height)) if y == back_y => Some((y, height)),
+        _ => {
+            let needed =
+                (header.1 + header.3 - panel.1 + 2.0 * COMP_SLOT_GAP + COMP_SLOT_MIN_H).round()
+                    as i32;
+            if back_y >= needed {
+                None // the game's own layout has the room (the classic design)
+            } else {
+                // From the buttons' new bottom, never from the dialog's current
+                // height, which may be this function's own from a frame ago.
+                let height = (panel.1 - popup.1).round() as i32
+                    + needed
+                    + back.3.round() as i32
+                    + COMP_DIALOG_BOTTOM;
+                Some((needed, height))
+            }
+        }
+    };
+    *grown = target;
+    let Some((y, height)) = target else {
+        return;
+    };
+    for button in COMP_BOTTOM_BUTTONS {
+        ctx.ui_set_properties(&format!("{tactics}.{button}"), &format!("y: {y}px;"));
+    }
+    ctx.ui_set_properties(dialog, &format!("height: {height}px;"));
 }
 
 // The rectangle for the editor inside the composition test, `(x, y, w, h)` in

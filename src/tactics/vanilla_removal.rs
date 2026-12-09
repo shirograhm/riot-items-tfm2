@@ -26,8 +26,8 @@ use super::{catalog_name_in, install_post_hook, safe_read_u64};
 // Off switch for the whole test.
 pub(super) const ENABLED: bool = true;
 
-// The catalog builder: rcx = the `Vec` out, rdx = the item settings. 0.8.0-beta.
-const CATALOG_BUILDER_RVA: usize = 0x212f580;
+// The catalog builder: rcx = the `Vec` out, rdx = the item settings.
+const CATALOG_BUILDER_RVA: usize = 0x20fa140; // 0.8.0 (0.8.0-beta: 0x212f580); exe2exe strict, 16773 bytes both, same SIG
 // The 8 pushes, an instruction boundary.
 const CATALOG_BUILDER_ORIG_LEN: usize = 12;
 // Its first 48 bytes, unique in .text: the pushes, `sub rsp,0x378`, the frame
@@ -38,7 +38,7 @@ const CATALOG_BUILDER_SIG: [u8; 48] = [
     0x02, 0x00, 0x00, 0x0f, 0x29, 0xbd, 0xd0, 0x02, 0x00, 0x00, 0x0f, 0x29, 0xb5, 0xc0, 0x02, 0x00,
 ];
 
-// The game's data items (0.8.0-beta), by their game keys. The 30 classic items
+// The game's data items (0.8.0-beta; the same 12 in 0.8.0), by their game keys. The 30 classic items
 // come from `crate::item_catalog::GAME_ITEM_NAMES`.
 const DATA_ITEMS: [&str; 12] = [
     "brand_of_condemnation",
