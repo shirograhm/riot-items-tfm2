@@ -1,6 +1,6 @@
 # Riot Games Item Expansion Pack - Teamfight Manager 2
 
-![TFM2](https://img.shields.io/badge/TFM2-v0.7.4-orange) ![Mod Type](https://img.shields.io/badge/Mod%20Type-Native%20Rust%20%2B%20Data-blue) [![Version](https://img.shields.io/github/v/tag/shirograhm/riot-items-tfm2?sort=semver&filter=!*b&label=Version&color=brightgreen)](https://github.com/shirograhm/riot-items-tfm2/releases/latest) [![Author](https://img.shields.io/badge/Author-shirograhm-crimson)](https://github.com/shirograhm)
+![TFM2](https://img.shields.io/badge/TFM2-v0.8.0-orange) ![Mod Type](https://img.shields.io/badge/Mod%20Type-Native%20Rust%20%2B%20Data-blue) [![Version](https://img.shields.io/github/v/tag/shirograhm/riot-items-tfm2?sort=semver&filter=!*b&label=Version&color=brightgreen)](https://github.com/shirograhm/riot-items-tfm2/releases/latest) [![Author](https://img.shields.io/badge/Author-shirograhm-crimson)](https://github.com/shirograhm)
 
 An expansion pack that adds items from Riot Games (LoL, TFT, Arena, etc.) to Teamfight Manager 2.  
 
@@ -268,7 +268,7 @@ Ability Haste works like in League: cooldown = base × 100 / (100 + Ability Hast
 | **Serpent's Fang** | 600G | +45 AD | Gain 15 Lethality.<br>Shield Reaver: Landing a basic attack or an Ability on an enemy champion with a shield deals 50 + 10% of your Attack Damage as bonus physical damage. |
 | **Serylda's Grudge** | 700G | +25 AD<br>+10 Ability Haste<br>+25% Armor Pen | Bitter Cold: Dealing Ability damage to an enemy at or below 50% maximum health applies a 30% slow for 1.5 seconds. |
 | **Shadowflame** | 700G | +60 AP<br>+15% Magic Pen | Cinderbloom: Your magic and true damage is 20% stronger against enemies below 40% maximum health. |
-| **Shurelya's Battlesong** | 750G | +1 HP Regen<br>+30 AP<br>+15 Ability Haste<br>+4% MS | Inspiring Speech: Damaging an enemy champion at or under 50% health grants you and allies within 100 range 20% bonus movement speed for 4 seconds (55 second cooldown). |
+| **Shurelya's Battlesong** | 750G | +1 HP Regen<br>+30 AP<br>+15 Ability Haste<br>+4% MS | Inspiring Speech: Damaging an enemy champion at or below 50% health grants you and allies within 100 range 20% bonus movement speed for 4 seconds (55 second cooldown). |
 | **Solstice Sleigh** | 550G | +200 HP<br>+4 HP Regen | Shared Riches: Gain 4 gold every 5 seconds.<br>Going Sledding: Immobilizing an enemy champion grants you and the most wounded allied champion within 100 range 20% bonus movement speed and 50 - 215 (based on level) bonus health for 2 seconds. |
 | **Spear of Shojin** | 700G | +300 HP<br>+20 AD<br>+10 Ability Haste | Focused Will: Landing an Ability on an enemy champion grants 3% Attack Damage for 5 seconds, up to once per cast instance (max 4 stacks). |
 | **Spirit Visage** | 700G | +350 HP<br>+50 MR | Vitality: Increase all healing received by 20%. |
@@ -382,7 +382,7 @@ Ability Haste works like in League: cooldown = base × 100 / (100 + Ability Hast
 | **Radiant Serpent's Fang** | 900G | +70 AD | Gain 15 Lethality.<br>Shield Reaver: Landing a basic attack or an Ability on an enemy champion with a shield deals 85 + 15% of your Attack Damage as bonus physical damage. |
 | **Radiant Serylda's Grudge** | 1050G | +45 AD<br>+15 Ability Haste<br>+35% Armor Pen | Bitter Cold: Dealing Ability damage to an enemy at or below 50% maximum health applies a 30% slow for 1.5 seconds. |
 | **Radiant Shadowflame** | 900G | +105 AP<br>+15% Magic Pen | Cinderbloom: Your magic and true damage is 20% stronger against enemies below 40% maximum health. |
-| **Radiant Shurelya's Battlesong** | 750G | +2 HP Regen<br>+45 AP<br>+20 Ability Haste<br>+6% MS | Inspiring Speech: Damaging an enemy champion at or under 50% health grants you and allies within 100 range 30% bonus movement speed for 4 seconds (55 second cooldown). |
+| **Radiant Shurelya's Battlesong** | 750G | +2 HP Regen<br>+45 AP<br>+20 Ability Haste<br>+6% MS | Inspiring Speech: Damaging an enemy champion at or below 50% health grants you and allies within 100 range 30% bonus movement speed for 4 seconds (55 second cooldown). |
 | **Radiant Solstice Sleigh** | 550G | +300 HP<br>+5 HP Regen | Shared Riches: Gain 4 gold every 5 seconds.<br>Going Sledding: Immobilizing an enemy champion grants you and the most wounded allied champion within 100 range 20% bonus movement speed and 50 - 215 (based on level) bonus health for 2 seconds. |
 | **Radiant Spear of Shojin** | 1100G | +400 HP<br>+30 AD<br>+20 Ability Haste | Focused Will: Landing an Ability on an enemy champion grants 3% Attack Damage for 5 seconds, up to once per cast instance (max 4 stacks). |
 | **Radiant Spirit Visage** | 950G | +550 HP<br>+75 MR | Vitality: Increase all healing received by 20%. |
@@ -409,9 +409,11 @@ Ability Haste works like in League: cooldown = base × 100 / (100 + Ability Hast
 | **Radiant Zeke's Convergence** | 750G | +350 HP<br>+30 Armor<br>+40 MR<br>+15 Ability Haste | Cryocombustion: Gain 15 Ultimate Ability Haste.<br>Frostfire Tempest: Upon casting your ultimate ability, summon a storm of flame and ice around you for 4 seconds. The storm deals 60 magic damage per second to nearby enemies and applies a 40% slow. |
 | **Radiant Zhonya's Hourglass** | 1050G | +80 AP<br>+50 Armor | Time Stop: Falling below 20% health puts you in stasis for 2.5 seconds. While in stasis, you are untargetable, invulnerable, and unable to act (120 second cooldown). |
 
-### Base Item Reskins
+### Base Items
 
-| Original Name | New Name |
+The game's 30 classic items are replaced with this mod's own versions, under their League names, with the same stats and build paths. The 12 items added in game version 0.8.0 are left out.
+
+| Game Name | Mod Name |
 | --- | --- |
 | Iron Sword | Long Sword |
 | Soldier's Longsword | Pickaxe |

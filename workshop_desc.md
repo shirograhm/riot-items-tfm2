@@ -1,5 +1,5 @@
-Adds 6 item slots & 262 new items (153 base + 109 Radiant) to Teamfight Manager 2.  
-Also re-skins the 30 existing items and adds custom icons for Armor Penetration, Magic Penetration, Ability Haste, Tenacity, Omnivamp, and Skill Damage Reduction.  
+Overhauls the item system by adding 6 item slots & 262 new items (153 base + 109 Radiant) to Teamfight Manager 2.  
+Also adds custom icons for Armor Penetration, Magic Penetration, Ability Haste, Tenacity, Omnivamp, and Skill Damage Reduction.  
 Champions start each match with 250 gold instead of 500.  
 
 [b]Supports custom item values, custom item builds, and Smart Builds for the AI. See below![/b]  
@@ -12,8 +12,9 @@ Saves played with this mod enabled will be corrupted if you play the save with t
 [h3][i] THIS MOD WILL CHANGE THE BALANCE OF YOUR GAME. USE WITH CAUTION. [/i][/h3]
 
 [h1] Versioning [/h1]
-Currently updated for game version 0.7.4. Older game versions need an older build of the mod:  
-Mod v1.0.13+ - 0.7.4  
+Currently updated for game version 0.8.0. Older game versions need an older build of the mod:  
+Mod v1.1.0+ - 0.8.0  
+Mod v1.0.13 - 0.7.4  
 Mod v1.0.11 - v1.0.12 - 0.7.3  
 Mod v1.0.10 - 0.7.2  
 Mod v1.0.8 - v1.0.9 - 0.7.1  
