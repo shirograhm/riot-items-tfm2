@@ -3036,7 +3036,8 @@
   },
   "recurve_bow": {
     "price": 250,
-    "attack_speed_mult": 15
+    "attack_speed_mult": 15,
+    "effect_bonus_flat_damage": 15
   },
   "zeal": {
     "price": 400,
@@ -3066,7 +3067,9 @@
   "bramble_vest": {
     "price": 400,
     "defence": 35,
-    "base_attack_damaged_reduce": 5
+    "base_attack_damaged_reduce": 5,
+    "effect_heal_reduce": 40,
+    "effect_duration_seconds": 3
   },
   "shield_of_molten_stone": {
     "price": 700,
@@ -3148,14 +3151,12 @@
   },
   "giants_belt": {
     "price": 400,
-    "hp": 300,
-    "effect_bonus_hp_regen": 5
+    "hp": 300
   },
   "sunfire_cape": {
     "price": 700,
     "hp": 350,
     "defence": 15,
-    "effect_bonus_hp_regen": 20,
     "effect_bonus_flat_damage": 10,
     "effect_caster_hp_percent_damage": 1.0,
     "effect_max_distance": 30,
@@ -3165,7 +3166,6 @@
     "price": 1000,
     "hp": 500,
     "defence": 25,
-    "effect_bonus_hp_regen": 40,
     "effect_bonus_flat_damage": 10,
     "effect_caster_hp_percent_damage": 1,
     "effect_max_distance": 30,

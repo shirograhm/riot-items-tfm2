@@ -33,7 +33,6 @@ pub(crate) use ui::{item_counts, item_spend, match_builds, options_row, solo_ran
 pub(crate) use utils::{
     config, extra_stats, game_text, heal_shield_power, own_team_log, perf, upgrade_carry,
 };
-pub(crate) use vfx::sunfire;
 pub(crate) use vfx::{
     add_stack, immolate_burn, immolate_wins, mark_immolate, note_immolate, refresh_buff, size_percent, sized_range, Annul,
     Energized, Eternity, Lifeline, Spellblade, SpellbladeBonus, Transmutation,
@@ -563,19 +562,31 @@ fn init(host: &StableHost) -> StableMod {
     }
 
     // Tier 1
+    reg.add_item(configured!("arcane_crystal" => AmplifyingTome));
     reg.add_item(configured!("boots" => Boots));
+    reg.add_item(configured!("dagger" => Dagger));
     reg.add_item(configured!("glowing_mote" => GlowingMote));
     reg.add_item(configured!("hunters_machete" => HuntersMachete));
     reg.add_item(configured!("hunters_talisman" => HuntersTalisman));
+    reg.add_item(configured!("ironsword" => LongSword));
+    reg.add_item(configured!("mystic_cloak" => NullMagicMantle));
     reg.add_item(configured!("rejuvenation_bead" => RejuvenationBead));
+    reg.add_item(configured!("steel_armor" => ClothArmor));
+    reg.add_item(configured!("vital_orb" => RubyCrystal));
     reg.add_item(configured!("world_atlas" => WorldAtlas, shared_riches));
 
     // Tier 2
     reg.add_item(configured!("executioners_calling" => ExecutionersCalling));
     reg.add_item(configured!("fated_ashes" => FatedAshes));
+    reg.add_item(configured!("gatekeepers_armor" => ChainVest));
+    reg.add_item(configured!("hardened_heart" => Kindlegem));
+    reg.add_item(configured!("night_hood" => NegatronCloak));
     reg.add_item(configured!("oblivion_orb" => OblivionOrb));
     reg.add_item(configured!("runic_compass" => RunicCompass, shared_riches));
     reg.add_item(configured!("sheen" => Sheen, spellblade));
+    reg.add_item(configured!("soldiers_longsword" => Pickaxe));
+    reg.add_item(configured!("spirit_crystal" => BlastingWand));
+    reg.add_item(configured!("wind_dagger" => RecurveBow));
 
     // Tier 3
     reg.add_item(configured!("aegis_of_the_legion" => AegisOfTheLegion));
@@ -583,10 +594,12 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("bandleglass_mirror" => BandleglassMirror));
     reg.add_item(configured!("berserkers_greaves" => BerserkersGreaves, boots));
     reg.add_item(configured!("bf_sword" => BFSword));
+    reg.add_item(configured!("black_knights_heavy_plate" => BrambleVest));
     reg.add_item(configured!("blighting_jewel" => BlightingJewel));
     reg.add_item(configured!("boots_of_swiftness" => BootsOfSwiftness, boots));
     reg.add_item(configured!("catalyst_of_aeons" => CatalystOfAeons));
     reg.add_item(configured!("caulfields_warhammer" => CaulfieldsWarhammer));
+    reg.add_item(configured!("dusk_raven" => SpectresCowl));
     reg.add_item(configured!("forbidden_idol" => ForbiddenIdol));
     reg.add_item(configured!("glacial_buckler" => GlacialBuckler));
     reg.add_item(configured!("gluttonous_greaves" => GluttonousGreaves, boots));
@@ -602,18 +615,23 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("phage" => Phage));
     reg.add_item(configured!("philosophers_medallion" => PhilosophersMedallion));
     reg.add_item(configured!("plated_steelcaps" => PlatedSteelcaps, boots));
+    reg.add_item(configured!("ring_of_reincarnation" => GiantsBelt));
+    reg.add_item(configured!("ruinous_blade" => VampiricScepter));
     reg.add_item(configured!("scouts_slingshot" => ScoutsSlingshot));
     reg.add_item(configured!("seekers_armguard" => SeekersArmguard));
     reg.add_item(configured!("serrated_dirk" => SerratedDirk));
     reg.add_item(configured!("sorcerers_shoes" => SorcerersShoes, boots));
     reg.add_item(configured!("spirit_stone" => SpiritStone));
+    reg.add_item(configured!("staff_of_rapture" => LostChapter));
     reg.add_item(configured!("steel_sigil" => SteelSigil));
     reg.add_item(configured!("tiamat" => Tiamat));
+    reg.add_item(configured!("twin_stormblade" => Zeal));
     reg.add_item(configured!("verdant_barrier" => VerdantBarrier));
     reg.add_item(configured!("winged_moonplate" => WingedMoonplate));
 
     // Tier 4
     reg.add_item(configured!("abyssal_mask" => AbyssalMask));
+    reg.add_item(configured!("angels_fang" => LudensTempest));
     reg.add_item(configured!("ardent_censer" => ArdentCenser));
     reg.add_item(configured!("atmas_reckoning" => AtmasReckoning, passive_crit));
     reg.add_item(configured!("axiom_arc" => AxiomArc));
@@ -630,6 +648,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("chemtech_putrifier" => ChemtechPutrifier));
     reg.add_item(configured!("cloak_of_starry_night" => CloakOfStarryNight));
     reg.add_item(configured!("collector" => Collector));
+    reg.add_item(configured!("conquerors_greatsword" => Bloodthirster));
     reg.add_item(configured!("cosmic_drive" => CosmicDrive));
     reg.add_item(configured!("dawncore" => Dawncore));
     reg.add_item(configured!("dead_mans_plate" => DeadMansPlate));
@@ -643,6 +662,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("edge_of_night" => EdgeOfNight));
     reg.add_item(configured!("endless_hunger" => EndlessHunger));
     reg.add_item(configured!("essence_reaver" => EssenceReaver, spellblade));
+    reg.add_item(configured!("eternal_iron_plate" => ShieldOfMoltenStone));
     reg.add_item(configured!("experimental_hexplate" => ExperimentalHexplate));
     reg.add_item(configured!("feral_flare" => FeralFlare));
     reg.add_item(configured!("fiendhunter_bolts" => FiendhunterBolts));
@@ -657,6 +677,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("hexoptics_c44" => HexopticsC44));
     reg.add_item(configured!("hextech_gunblade" => HextechGunblade));
     reg.add_item(configured!("hollow_radiance" => HollowRadiance, immolate));
+    reg.add_item(configured!("hourglass_of_eternity" => SunfireCape, immolate));
     reg.add_item(configured!("hubris" => Hubris));
     reg.add_item(configured!("hullbreaker" => Hullbreaker));
     reg.add_item(configured!("iceborn_gauntlet" => IcebornGauntlet, spellblade));
@@ -698,6 +719,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("shadowflame" => Shadowflame));
     reg.add_item(configured!("shurelyas_battlesong" => ShurelyasBattlesong));
     reg.add_item(configured!("solstice_sleigh" => SolsticeSleigh, shared_riches));
+    reg.add_item(configured!("souls_edge" => DragonsClaw));
     reg.add_item(configured!("spear_of_shojin" => SpearOfShojin));
     reg.add_item(configured!("spirit_visage" => SpiritVisage));
     reg.add_item(configured!("staff_of_flowing_water" => StaffOfFlowingWater));
@@ -710,6 +732,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("sword_of_blossoming_dawn" => SwordOfBlossomingDawn));
     reg.add_item(configured!("terminus" => Terminus));
     reg.add_item(configured!("thornmail" => Thornmail));
+    reg.add_item(configured!("thunderclaw" => PhantomDancer));
     reg.add_item(configured!("titanic_hydra" => TitanicHydra));
     reg.add_item(configured!("trinity_force" => TrinityForce, spellblade));
     reg.add_item(configured!("unending_despair" => UnendingDespair));
@@ -724,6 +747,9 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("zhonyas_hourglass" => ZhonyasHourglass));
 
     // Tier 5
+    reg.add_item(configured_radiant!("giants_horn_shard" => SunfireCape, immolate));
+    reg.add_item(configured_radiant!("impregnable_fortress" => ShieldOfMoltenStone));
+    reg.add_item(configured_radiant!("prophet_of_the_abyss" => LudensTempest));
     reg.add_item(configured_radiant!("radiant_abyssal_mask" => AbyssalMask));
     reg.add_item(configured_radiant!("radiant_ardent_censer" => ArdentCenser));
     reg.add_item(configured_radiant!("radiant_atmas_reckoning" => AtmasReckoning, passive_crit));
@@ -839,6 +865,9 @@ fn init(host: &StableHost) -> StableMod {
     );
     reg.add_item(configured_radiant!("radiant_zekes_herald" => ZekesHerald));
     reg.add_item(configured_radiant!("radiant_zhonyas_hourglass" => ZhonyasHourglass));
+    reg.add_item(configured_radiant!("storm_sovereign" => PhantomDancer));
+    reg.add_item(configured_radiant!("veil_of_annihilation" => DragonsClaw));
+    reg.add_item(configured_radiant!("warlords_final_judgement" => Bloodthirster));
 
     // What item projectiles run when they land. Runaan's Hurricane and Statikk
     // Shiv register one per tier, so each tier's projectiles carry that tier's
@@ -893,37 +922,9 @@ fn init(host: &StableHost) -> StableMod {
     // `item-builds.json` hook
     reg.add_item_build_hook(item_build_hook::ConfiguredBuilds);
 
-    // The match hook: end-of-match item capture, Immolate for the vanilla
-    // Sunfire Cape (and Radiant Sunfire Cape's minion bonus), and Shared
-    // Riches, which an item's own `update` cannot pay to a dead carrier.
-    let immolate = configs
-        .get("sunfire_cape")
-        .map(sunfire::Immolate::with_config)
-        .unwrap_or_default();
-    let radiant_immolate = configs
-        .get("radiant_sunfire_cape")
-        .map(sunfire::Immolate::with_config)
-        .unwrap_or_default();
-    // Both capes' burns, for the strongest-Immolate-wins check.
-    immolate.note_as(sunfire::SUNFIRE_KEY);
-    radiant_immolate.note_as(sunfire::RADIANT_SUNFIRE_KEY);
-    // Shield of Molten Stone's Immovable as the Earth % armor, a buff on every
-    // holder (the game's item cannot run code).
-    let immovable = configs
-        .get("shield_of_molten_stone")
-        .map(utils::molten_stone::Immovable::with_config)
-        .unwrap_or_default();
-    let radiant_immovable = configs
-        .get("radiant_shield_of_molten_stone")
-        .map(utils::molten_stone::Immovable::with_config)
-        .unwrap_or_default();
-    reg.set_match_hook(sunfire::MatchHooks {
-        immolate,
-        radiant_immolate,
-        immovable,
-        radiant_immovable,
-        riches,
-    });
+    // The match hook: end-of-match item capture and Shared Riches, which an
+    // item's own `update` cannot pay to a dead carrier.
+    reg.set_match_hook(hooks::match_hook::MatchHooks { riches });
     reg.set_server_extension(NativeTapExtension);
 
     // in-game build picker

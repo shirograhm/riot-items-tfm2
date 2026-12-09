@@ -54,6 +54,8 @@
 //!     changes how an item is built, never which.
 //! 19. **One Immolate item** of [`IMMOLATE_ITEMS`]: only the strongest burn
 //!     held lands, so a second would be wasted.
+//! 20. **One Fatality item** of [`FATALITY_ITEMS`], League's "Limited to 1
+//!     Fatality item" group.
 //!
 //! The rules only replace AI picks: a pinned slot is kept and counts toward the
 //! budgets like any other item, and an earlier slot wins over a later one.
@@ -295,6 +297,8 @@ pub(crate) enum Reason {
     SecondSpellblade,
     // An Immolate item in a build that already holds one (rule 19).
     SecondImmolate,
+    // A Fatality item in a build that already holds one (rule 20).
+    SecondFatality,
     MandateWithoutCc,
     // An item that answers to healing, shielding or buffing an ally, on a
     // support whose kit does none of that.
@@ -917,6 +921,20 @@ fn is_immolate_item(key: &str) -> bool {
     IMMOLATE_ITEMS.contains(&crate::build_config::base_slug(key))
 }
 
+// Rule 20: League's Fatality items ("Limited to 1 Fatality item"), by base
+// slug, so each radiant counts with its legendary.
+const FATALITY_ITEMS: [&str; 5] = [
+    "black_cleaver",
+    "lord_dominiks_regards",
+    "mortal_reminder",
+    "seryldas_grudge",
+    "terminus",
+];
+
+fn is_fatality_item(key: &str) -> bool {
+    FATALITY_ITEMS.contains(&crate::build_config::base_slug(key))
+}
+
 // What a build's items have spent of the rules' budgets, plus its [`Fit`].
 // Holds the trait table so a catalog scan is hash lookups, not lock
 // acquisitions.
@@ -932,6 +950,8 @@ pub(crate) struct Budget {
     spellblade_item: bool,
     // Rule 19: whether the build already holds an Immolate item.
     immolate_item: bool,
+    // Rule 20: whether the build already holds a Fatality item.
+    fatality_item: bool,
     fit: Fit,
 }
 
@@ -945,6 +965,7 @@ impl Budget {
             atlas_item: false,
             spellblade_item: false,
             immolate_item: false,
+            fatality_item: false,
             fit,
         }
     }
@@ -1002,6 +1023,9 @@ impl Budget {
         } else if self.immolate_item && is_immolate_item(key) {
             // Rule 19
             Some(Reason::SecondImmolate)
+        } else if self.fatality_item && is_fatality_item(key) {
+            // Rule 20
+            Some(Reason::SecondFatality)
         } else if self.cuts_healing && traits.cuts_healing {
             Some(Reason::Grievous)
         } else if self.crit_chance + traits.crit_chance > CRIT_CAP {
@@ -1045,6 +1069,7 @@ impl Budget {
         self.atlas_item |= is_atlas_item(key);
         self.spellblade_item |= is_spellblade_item(key);
         self.immolate_item |= is_immolate_item(key);
+        self.fatality_item |= is_fatality_item(key);
     }
 }
 

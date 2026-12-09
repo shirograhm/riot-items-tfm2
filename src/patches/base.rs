@@ -366,7 +366,9 @@ impl Base {
         // difference from the settings file, which holds only where the native
         // half can write the server's numbers
         // (`item_stats::sync_server_items`); otherwise these are left out.
-        if crate::tactics::driver::can_lift() {
+        // Also left out where the mod's own copies replace them: those are
+        // patched as the mod's items above, under the same keys.
+        if crate::tactics::driver::can_lift() && !crate::tactics::driver::game_items_replaced() {
             let file = crate::item_stats::game_item_file();
             let key_of = |name: &String, object: &serde_json::Map<String, Value>| {
                 object

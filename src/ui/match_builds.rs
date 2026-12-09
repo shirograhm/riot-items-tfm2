@@ -136,11 +136,15 @@ const PINNED_FILL: &str = "#1a6557ff";
 
 // Wide enough for an effect's sentence to run about fifty characters a line.
 // The game's own is 274, which reads cramped.
-const TIP_W: usize = 420;
+pub(super) const TIP_W: usize = 420;
 const TIP_PAD: usize = 12;
 // Top of the stat lines, under the icon, name, price and rule.
 const TIP_BODY_Y: usize = 64;
-const LINE_H: usize = 20;
+// A line of the stats and the description. Game 0.8.0 lays size-16 text out
+// about 22.6 px a line whatever `line_height` says (20 before), so the height
+// worked out at 20 fell a line short of long descriptions and cut their last
+// line off. The label's `line_height` is this too, so the two agree.
+const LINE_H: usize = 23;
 // The description label's box while its text is measured: taller than any
 // description, so what comes back is the text's height and not the box's.
 const DESC_BOX: usize = 600;
@@ -2273,7 +2277,7 @@ fn text_ref(ctx: &StableClient<'_>, key: &str) -> Option<(String, String)> {
 // Lines a description is taken to wrap into: its own line breaks, and one
 // more for every [`DESC_LINE_CHARS`] of text between them. Markup takes no
 // room, bar an inline icon's two characters' worth.
-fn estimate_lines(text: &str) -> usize {
+pub(super) fn estimate_lines(text: &str) -> usize {
     text.split('\n')
         .map(|line| {
             let mut chars = 0usize;

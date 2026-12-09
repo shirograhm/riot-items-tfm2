@@ -10,6 +10,7 @@ items! {
     hextech_gunblade,
     lich_bane,
     liandrys_torment,
+    ludens_tempest,
     malignance,
     morellonomicon,
     nashors_tooth,

@@ -776,10 +776,7 @@ pub(crate) fn prime_item_traits(ctx: &StableClient<'_>) {
 // Passive numbers the engine keeps outside the stat block: config entry,
 // config field, the settings field, and what one of the config's is of the
 // setting's (a range is written in thousandths of a distance unit).
-const GAME_PASSIVE_FIELDS: [(&str, &str, &str, i64); 8] = [
-    ("giants_belt", "effect_bonus_hp_regen", "flat_regen", 1),
-    ("sunfire_cape", "effect_bonus_hp_regen", "flat_regen", 1),
-    ("radiant_sunfire_cape", "effect_bonus_hp_regen", "flat_regen", 1),
+const GAME_PASSIVE_FIELDS: [(&str, &str, &str, i64); 5] = [
     ("radiant_sunfire_cape", "effect_bonus_flat_damage", "flat_aoe_damage", 1),
     ("radiant_sunfire_cape", "effect_caster_hp_percent_damage", "max_hp_aoe_ratio", 1),
     ("radiant_sunfire_cape", "effect_max_distance", "aoe_range", 1000),
@@ -917,6 +914,30 @@ pub(crate) fn server_started() {
 // namespace having answered at all (see [`LOAD_GRACE`]).
 pub(crate) fn loaded() -> bool {
     with_agg(|agg| agg.loaded).unwrap_or(false)
+}
+
+// The host's connection generation the table was read under: 0 before it is
+// read, and always on a host without `save_namespace_ready` (ABI < 12).
+static LOADED_GENERATION: AtomicU64 = AtomicU64::new(0);
+
+// The generation [`save_ready`] vouches for, so a module that read its own
+// state from the save can tell when a new one has started under it.
+pub(crate) fn save_generation() -> u64 {
+    LOADED_GENERATION.load(Ordering::Relaxed)
+}
+
+// Whether every module that keeps state in this mod's save namespace may read
+// and write it now, asked of the host on the caller's own frame: the table has
+// been read ([`loaded`]), and the host (ABI 12+) does not report the snapshot
+// as pending or as a newer generation than the one it was read under. A host
+// without the query is left to [`LOAD_GRACE`].
+pub(crate) fn save_ready(ctx: &StableClient<'_>) -> bool {
+    loaded()
+        && match ctx.save_namespace_ready() {
+            SaveNamespaceStatus::Unsupported => true,
+            SaveNamespaceStatus::Pending => false,
+            SaveNamespaceStatus::Ready { generation, .. } => generation == save_generation(),
+        }
 }
 
 // Whether two settings values say the same thing, a number being the same
@@ -1256,19 +1277,21 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
     if !ctx.save_can_write() {
         // Back at the menu or between saves: drop everything so the next save
         // loads its own table.
-        if with_agg(|agg| agg.loaded).unwrap_or(false) {
-            let _ = with_agg(|agg| *agg = Aggregate::default());
-            crate::item_stats::sim::forget();
-            win_rates::forget();
-        }
-        if let Ok(mut waited) = WAITED.lock() {
-            *waited = 0;
-        }
-        DIRTY.store(false, Ordering::Relaxed);
+        forget_save();
         return;
     }
 
-    if !with_agg(|agg| agg.loaded).unwrap_or(false) && !load_from_save(ctx) {
+    // ABI 12+: the host says when the save's snapshot is there. Nothing is
+    // read or written while it is pending, and a new generation (a save
+    // switch or a reconnect) starts over as a save switch does.
+    let status = ctx.save_namespace_ready();
+    match status {
+        SaveNamespaceStatus::Pending => return,
+        SaveNamespaceStatus::Ready { generation, .. } if generation != save_generation() => forget_save(),
+        _ => {}
+    }
+
+    if !with_agg(|agg| agg.loaded).unwrap_or(false) && !load_from_save(ctx, status) {
         return;
     }
 
@@ -1287,11 +1310,41 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
     flush(ctx);
 }
 
+// Drops the loaded save's table and everything derived from it, so the next
+// save (or the next generation of this one) reads its own.
+fn forget_save() {
+    if with_agg(|agg| agg.loaded).unwrap_or(false) {
+        let _ = with_agg(|agg| *agg = Aggregate::default());
+        crate::item_stats::sim::forget();
+        win_rates::forget();
+    }
+    if let Ok(mut waited) = WAITED.lock() {
+        *waited = 0;
+    }
+    LOADED_GENERATION.store(0, Ordering::Relaxed);
+    DIRTY.store(false, Ordering::Relaxed);
+}
+
 // Reads the save's table into the aggregate, or decides it has none; returns
-// whether it may be folded into (see [`LOAD_GRACE`]).
-fn load_from_save(ctx: &StableClient<'_>) -> bool {
+// whether it may be folded into (see [`LOAD_GRACE`]). `status` is never
+// `Pending` here.
+fn load_from_save(ctx: &StableClient<'_>, status: SaveNamespaceStatus) -> bool {
+    // A host that reports readiness (ABI 12+) also says whether this mod has a
+    // namespace in the save at all, so an absent table is believed at once.
+    let (generation, definitive) = match status {
+        SaveNamespaceStatus::Ready { generation, has_namespace } => {
+            if !has_namespace {
+                LOADED_GENERATION.store(generation, Ordering::Relaxed);
+                let _ = with_agg(|agg| agg.loaded = true);
+                return true;
+            }
+            (generation, true)
+        }
+        _ => (0, false),
+    };
     if ctx.save_version() as u32 == FORMAT {
         if let Some(text) = ctx.save_get_string(KEY) {
+            LOADED_GENERATION.store(generation, Ordering::Relaxed);
             let _ = with_agg(|agg| {
                 agg.loaded = true;
                 load_into(agg, &text);
@@ -1302,10 +1355,19 @@ fn load_from_save(ctx: &StableClient<'_>) -> bool {
     } else if ctx.save_contains_key(KEY) {
         // A table this build cannot read: left in place so a downgrade still
         // finds it.
+        LOADED_GENERATION.store(generation, Ordering::Relaxed);
+        let _ = with_agg(|agg| agg.loaded = true);
+        return true;
+    }
+    if definitive {
+        // The namespace is there and ready, and holds no table.
+        LOADED_GENERATION.store(generation, Ordering::Relaxed);
         let _ = with_agg(|agg| agg.loaded = true);
         return true;
     }
 
+    // An older host: the namespace can read empty for a while (see
+    // [`LOAD_GRACE`]).
     let waited = WAITED
         .lock()
         .map(|mut frames| {
@@ -1328,8 +1390,9 @@ pub(crate) fn flush(ctx: &mut StableClient<'_>) {
         return;
     }
     // Never before the save's table is read, or this would write an empty one
-    // over it.
-    if !with_agg(|agg| agg.loaded).unwrap_or(false) {
+    // over it, nor into a snapshot the host has not finished.
+    if !save_ready(ctx) {
+        DIRTY.store(true, Ordering::Relaxed);
         return;
     }
     let Some(text) = with_agg(serialise) else {

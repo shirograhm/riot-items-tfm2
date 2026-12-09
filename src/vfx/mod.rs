@@ -4,7 +4,6 @@ mod eternity;
 mod lifeline;
 pub(crate) mod reach_ring;
 mod spellblade;
-pub(crate) mod sunfire;
 mod transmutation;
 
 use std::cell::Cell;
@@ -57,8 +56,7 @@ pub(crate) fn note_immolate(key: &'static str, flat: usize, hp_percent: f64) {
 
 // Whether `key`'s Immolate is the one a champion of maximum health `max_hp`
 // holding `keys` burns with: the strongest of the Immolate items held. Ties go
-// to Radiant Sunfire Cape, whose burn the game deals itself and which cannot
-// be held back, then to the earliest slot.
+// to the earliest slot.
 fn immolate_strongest(keys: &[String], key: &str, max_hp: usize) -> bool {
     let Ok(burns) = IMMOLATE_BURNS.lock() else {
         return true;
@@ -69,10 +67,7 @@ fn immolate_strongest(keys: &[String], key: &str, max_hp: usize) -> bool {
             continue;
         };
         let damage = flat + crate::percent_of(max_hp, hp_percent);
-        let wins = best.is_none_or(|(_, top)| {
-            damage > top || (damage == top && held == sunfire::RADIANT_SUNFIRE_KEY)
-        });
-        if wins {
+        if best.is_none_or(|(_, top)| damage > top) {
             best = Some((held.as_str(), damage));
         }
     }

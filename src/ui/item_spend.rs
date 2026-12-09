@@ -376,6 +376,8 @@ pub(super) fn planned(
 const TOOLTIP: &str = "ingame.item_tooltip";
 const NAME: &str = "ingame.item_tooltip.data.name";
 const PRICE: &str = "ingame.item_tooltip.data.price";
+// The in-match layout's root, which the tooltip's own position is relative to.
+const INGAME: &str = "ingame";
 
 // Where the two views put their player rows: the node that is shown while
 // the view is up, and the one game code spawns the rows into, one a lane,
@@ -449,6 +451,59 @@ fn hovered(ctx: &StableClient<'_>) -> Option<(usize, Option<usize>, usize)> {
     None
 }
 
+// The game's tooltip grows as wide as its description's longest line, unwrapped
+// (game 0.8.0, seen in the full-screen view): an effect sentence made it 920 px
+// wide. One wider than the Check Tactics tooltip ([`match_builds::TIP_W`]) is
+// narrowed to that and laid out again, from what the game does at any width
+// (read off it at 294, 305 and 920 px, 2026-12-09):
+// - the name runs to 182 px short of the right edge, the tier is right-aligned
+//   129 px from it in `data`, the price runs to 72 px short of it;
+// - `data`, the bar and the description are 10 px narrower than the tooltip,
+//   `bg` 2 px;
+// - the tooltip is 65 px taller than its description, `data` 11 px less than
+//   the tooltip and `bg` 2 px less; the description sits at the bottom
+//   (`anchor_y: 1`), and the tooltip's bottom edge stays put as it grows.
+const TIP_NAME_SHORT: f32 = 182.0;
+const TIP_TIER_FROM_RIGHT: f32 = 129.0;
+const TIP_PRICE_SHORT: f32 = 72.0;
+const TIP_INNER_SHORT: f32 = 10.0;
+const TIP_CHROME_H: f32 = 65.0;
+// The description's lines, at game 0.8.0's real line pitch (the game sizes
+// them at 20, short of what it draws), and the room the game leaves under one.
+const TIP_LINE: f32 = 23.0;
+const TIP_DESC_PAD: f32 = 26.0;
+const DESC: &str = "ingame.item_tooltip.data.desc";
+
+fn fit_tooltip(ctx: &mut StableClient<'_>) {
+    let width = match_builds::TIP_W as f32;
+    let Some((_, y, w, h)) = ctx.ui_node_rect(TOOLTIP) else {
+        return;
+    };
+    if w <= width + 0.5 {
+        return;
+    }
+    let (Some(text), Some((_, root_y, _, _))) = (ctx.ui_text(DESC), ctx.ui_node_rect(INGAME)) else {
+        return;
+    };
+    let lines = match_builds::estimate_lines(&text) as f32;
+    let desc_h = (lines * TIP_LINE + TIP_DESC_PAD).ceil();
+    let height = desc_h + TIP_CHROME_H;
+    // The node's own y is relative to the layout's root; the rects are not.
+    let top = (y + h - height - root_y).round();
+    let inner = width - TIP_INNER_SHORT;
+    fn set(ctx: &mut StableClient<'_>, path: &str, props: String) {
+        ctx.ui_set_properties(&format!("{TOOLTIP}{path}"), &props);
+    }
+    set(ctx, "", format!("y: {top}px; width: {width}px; height: {height}px;"));
+    set(ctx, ".bg", format!("width: {}px; height: {}px;", width - 2.0, height - 2.0));
+    set(ctx, ".data", format!("width: {inner}px; height: {}px;", height - 11.0));
+    set(ctx, ".data.name", format!("width: {}px;", width - TIP_NAME_SHORT));
+    set(ctx, ".data.tier", format!("x: {}px;", width - TIP_TIER_FROM_RIGHT));
+    set(ctx, ".data.price", format!("width: {}px;", width - TIP_PRICE_SHORT));
+    set(ctx, ".data.bar", format!("width: {inner}px;"));
+    set(ctx, ".data.desc", format!("width: {inner}px; height: {desc_h}px;"));
+}
+
 // Writes what the hovered item cost its athlete into the game's tooltip, in
 // place of its price; every frame, one lookup outside a match. Written whenever
 // it differs, so it holds whether game code fills the label once or every
@@ -457,6 +512,7 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
     if ctx.ui_visible(TOOLTIP) != Some(true) {
         return;
     }
+    fit_tooltip(ctx);
     let Some(key) = ctx
         .ui_text(NAME)
         .and_then(|name| crate::patches::text::texts().key_of_name(&name))

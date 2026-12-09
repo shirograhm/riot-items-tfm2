@@ -2,6 +2,7 @@
 
 items! {
     black_cleaver,
+    bloodthirster,
     chempunk_chainsword,
     deaths_dance,
     eclipse,
