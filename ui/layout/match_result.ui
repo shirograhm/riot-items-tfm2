@@ -1078,6 +1078,119 @@ main:match_result_ui {
     }
   }
 
+  #coach_feedback:color {
+    x: 28px;
+    y: 906px;
+    width: 1864px;
+    height: 56px;
+    visible: false;
+    ignore_event: true;
+
+    color: #161721ff;
+    rounding: Uniform {
+      rounding: 12;
+    }
+
+    #header:label {
+      @"asset/base/style/main#bold_label";
+      x: 24px;
+      y: 0px;
+      width: 400px;
+      height: 56px;
+
+      align_y: Center;
+      color: #e8e8e8ff;
+      size: 20;
+      text: "#asset/base/text/ui?set_feedback.coach_summary_title";
+    }
+
+    #divider:color {
+      x: 0px;
+      y: 16px;
+      width: 1px;
+      height: 24px;
+
+      ignore_event: true;
+
+      color: #4a4c56ff;
+    }
+
+    #pos0:image {
+      x: 0px;
+      y: 16px;
+      width: 24px;
+      height: 24px;
+
+      visible: false;
+      ignore_event: true;
+
+      source: "asset/base/ui/icons/top";
+      color: #a3a9b6ff;
+    }
+
+    #line0:label {
+      @"asset/base/style/main#label";
+      x: 0px;
+      y: 0px;
+      width: 400px;
+      height: 56px;
+
+      align_y: Center;
+      color: #a3a9b6ff;
+      size: 20;
+    }
+
+    #pos1:image {
+      x: 0px;
+      y: 16px;
+      width: 24px;
+      height: 24px;
+
+      visible: false;
+      ignore_event: true;
+
+      source: "asset/base/ui/icons/top";
+      color: #a3a9b6ff;
+    }
+
+    #line1:label {
+      @"asset/base/style/main#label";
+      x: 0px;
+      y: 0px;
+      width: 400px;
+      height: 56px;
+
+      align_y: Center;
+      color: #a3a9b6ff;
+      size: 20;
+    }
+
+    #pos2:image {
+      x: 0px;
+      y: 16px;
+      width: 24px;
+      height: 24px;
+
+      visible: false;
+      ignore_event: true;
+
+      source: "asset/base/ui/icons/top";
+      color: #a3a9b6ff;
+    }
+
+    #line2:label {
+      @"asset/base/style/main#label";
+      x: 0px;
+      y: 0px;
+      width: 400px;
+      height: 56px;
+
+      align_y: Center;
+      color: #a3a9b6ff;
+      size: 20;
+    }
+  }
+
   #next:color_icon_button {
     @"asset/base/style/main#primary_button";
     width: 379px;
@@ -1261,6 +1374,403 @@ main:match_result_ui {
     }
   }
 
+  #rating_popup:color {
+    width: 648px;
+    height: 312px;
+    x: 60px;
+    y: 60px;
+    visible: false;
+    ignore_event: true;
+
+    rounding: Uniform { rounding: 12; }
+    color: #4a4c56ff;
+
+    #bg:color {
+      anchor_x: 0.5;
+      pivot_x: 0.5;
+      anchor_y: 0.5;
+      pivot_y: 0.5;
+      width: 646px;
+      height: 310px;
+      ignore_event: true;
+      rounding: Uniform { rounding: 12; }
+      color: #161721ff;
+    }
+
+    #name:label {
+      @"asset/base/style/main#bold_label";
+      x: 14px;
+      y: 12px;
+      width: 300px;
+      height: 26px;
+      size: 20;
+      align_y: Center;
+      text: "";
+    }
+
+    #score:label {
+      @"asset/base/style/main#bold_label";
+      anchor_x: 1;
+      pivot_x: 1;
+      x: -14px;
+      y: 12px;
+      width: 200px;
+      height: 26px;
+      size: 20;
+      align_x: Right;
+      align_y: Center;
+      text: "#asset/base/text/ui?ingame.rating";
+    }
+
+    #caption:label {
+      @"asset/base/style/main#label";
+      x: 14px;
+      y: 42px;
+      width: 620px;
+      height: 24px;
+      size: 18;
+      color: #a5a5abff;
+      align_y: Center;
+      text: "#asset/base/text/ui?rating_reason.caption";
+    }
+
+    #mvp:label {
+      @"asset/base/style/main#label";
+      x: 14px;
+      y: 70px;
+      width: 620px;
+      height: 24px;
+      size: 18;
+      color: #f5c542ff;
+      align_y: Center;
+      text: "#asset/base/text/ui?rating_reason.mvp";
+    }
+
+    #rows:empty {
+      x: 14px;
+      y: 100px;
+      width: 620px;
+      height: 170px;
+
+      #r0:empty {
+        y: 0px;
+        width: 620px;
+        height: 34px;
+
+        #mark:image {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          width: 16px;
+          height: 16px;
+          ignore_event: true;
+          source: "asset/base/ui/icons/up_patch";
+          color: #37d5b3ff;
+        }
+
+        #name:label {
+          @"asset/base/style/main#label";
+          x: 24px;
+          width: 304px;
+          height: 34px;
+          size: 18;
+          color: #e8e8e8ff;
+          align_y: Center;
+          text: "";
+        }
+
+        #value:label {
+          @"asset/base/style/main#label";
+          x: 332px;
+          width: 176px;
+          height: 34px;
+          size: 18;
+          color: #a5a5abff;
+          align_x: Right;
+          align_y: Center;
+          text: "";
+        }
+
+        #track:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #0f1016ff;
+          rounding: Uniform { rounding: 5; }
+        }
+
+        #fill:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #37d5b3ff;
+          rounding: Uniform { rounding: 5; }
+        }
+      }
+
+      #r1:empty {
+        y: 34px;
+        width: 620px;
+        height: 34px;
+
+        #mark:image {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          width: 16px;
+          height: 16px;
+          ignore_event: true;
+          source: "asset/base/ui/icons/up_patch";
+          color: #37d5b3ff;
+        }
+
+        #name:label {
+          @"asset/base/style/main#label";
+          x: 24px;
+          width: 304px;
+          height: 34px;
+          size: 18;
+          color: #e8e8e8ff;
+          align_y: Center;
+          text: "";
+        }
+
+        #value:label {
+          @"asset/base/style/main#label";
+          x: 332px;
+          width: 176px;
+          height: 34px;
+          size: 18;
+          color: #a5a5abff;
+          align_x: Right;
+          align_y: Center;
+          text: "";
+        }
+
+        #track:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #0f1016ff;
+          rounding: Uniform { rounding: 5; }
+        }
+
+        #fill:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #37d5b3ff;
+          rounding: Uniform { rounding: 5; }
+        }
+      }
+
+      #r2:empty {
+        y: 68px;
+        width: 620px;
+        height: 34px;
+
+        #mark:image {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          width: 16px;
+          height: 16px;
+          ignore_event: true;
+          source: "asset/base/ui/icons/up_patch";
+          color: #37d5b3ff;
+        }
+
+        #name:label {
+          @"asset/base/style/main#label";
+          x: 24px;
+          width: 304px;
+          height: 34px;
+          size: 18;
+          color: #e8e8e8ff;
+          align_y: Center;
+          text: "";
+        }
+
+        #value:label {
+          @"asset/base/style/main#label";
+          x: 332px;
+          width: 176px;
+          height: 34px;
+          size: 18;
+          color: #a5a5abff;
+          align_x: Right;
+          align_y: Center;
+          text: "";
+        }
+
+        #track:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #0f1016ff;
+          rounding: Uniform { rounding: 5; }
+        }
+
+        #fill:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #37d5b3ff;
+          rounding: Uniform { rounding: 5; }
+        }
+      }
+
+      #r3:empty {
+        y: 102px;
+        width: 620px;
+        height: 34px;
+
+        #mark:image {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          width: 16px;
+          height: 16px;
+          ignore_event: true;
+          source: "asset/base/ui/icons/up_patch";
+          color: #37d5b3ff;
+        }
+
+        #name:label {
+          @"asset/base/style/main#label";
+          x: 24px;
+          width: 304px;
+          height: 34px;
+          size: 18;
+          color: #e8e8e8ff;
+          align_y: Center;
+          text: "";
+        }
+
+        #value:label {
+          @"asset/base/style/main#label";
+          x: 332px;
+          width: 176px;
+          height: 34px;
+          size: 18;
+          color: #a5a5abff;
+          align_x: Right;
+          align_y: Center;
+          text: "";
+        }
+
+        #track:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #0f1016ff;
+          rounding: Uniform { rounding: 5; }
+        }
+
+        #fill:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #37d5b3ff;
+          rounding: Uniform { rounding: 5; }
+        }
+      }
+
+      #r4:empty {
+        y: 136px;
+        width: 620px;
+        height: 34px;
+
+        #mark:image {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          width: 16px;
+          height: 16px;
+          ignore_event: true;
+          source: "asset/base/ui/icons/up_patch";
+          color: #37d5b3ff;
+        }
+
+        #name:label {
+          @"asset/base/style/main#label";
+          x: 24px;
+          width: 304px;
+          height: 34px;
+          size: 18;
+          color: #e8e8e8ff;
+          align_y: Center;
+          text: "";
+        }
+
+        #value:label {
+          @"asset/base/style/main#label";
+          x: 332px;
+          width: 176px;
+          height: 34px;
+          size: 18;
+          color: #a5a5abff;
+          align_x: Right;
+          align_y: Center;
+          text: "";
+        }
+
+        #track:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #0f1016ff;
+          rounding: Uniform { rounding: 5; }
+        }
+
+        #fill:color {
+          anchor_y: 0.5;
+          pivot_y: 0.5;
+          x: 520px;
+          width: 100px;
+          height: 10px;
+          ignore_event: true;
+          color: #37d5b3ff;
+          rounding: Uniform { rounding: 5; }
+        }
+      }
+    }
+
+    #hint:label {
+      @"asset/base/style/main#label";
+      x: 14px;
+      y: 276px;
+      width: 620px;
+      height: 24px;
+      size: 18;
+      color: #667085ff;
+      align_y: Center;
+      text: "#asset/base/text/ui?rating_reason.hint";
+    }
+  }
+
   #item_tooltip:color {
     width: 274px;
     height: 250px;
@@ -1388,6 +1898,61 @@ main:match_result_ui {
         anchor_y: 1;
         pivot_y: 1;
         text: "";
+      }
+
+      #effect:empty {
+        visible: false;
+        width: 264px;
+        height: 44px;
+        anchor_y: 1;
+        pivot_y: 1;
+        ignore_event: true;
+
+        #bar:color {
+          width: 264px;
+          height: 1px;
+          ignore_event: true;
+          color: #2c2f3dff;
+        }
+
+        #chip:color {
+          y: 11px;
+          width: 84px;
+          height: 26px;
+          color: #3d7a6aff;
+          stroke: 1;
+          back_color: #1d3a33ff;
+          rounding: Uniform { rounding: 6; }
+          ignore_event: true;
+
+          #text:label { @"asset/base/style/main#bold_label"; width: 84px; height: 26px; size: 18; align_x: Center; align_y: Center; color: #7ee0c3ff; text: "#asset/base/text/item?effect_note.chip"; ignore_event: true; }
+        }
+
+        #value:label {
+          @"asset/base/style/main#bold_label";
+          x: 94px;
+          y: 8px;
+          width: 80px;
+          height: 32px;
+          size: 22;
+          align_y: Center;
+          color: #ffffffff;
+          text: "";
+          ignore_event: true;
+        }
+
+        #what:label {
+          @"asset/base/style/main#label";
+          x: 180px;
+          y: 8px;
+          width: 84px;
+          height: 32px;
+          size: 18;
+          align_y: Center;
+          color: #a5a5abff;
+          text: "";
+          ignore_event: true;
+        }
       }
     }
   }

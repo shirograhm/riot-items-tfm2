@@ -1,11 +1,14 @@
-//! Turns Bows' Drafter's Toolbox's Advanced Stats button into a fifth tab
+//! Turns Bows' Drafter's Toolbox's Advanced Stats button into a sixth tab
 //! beside Item Stats, so it stops sitting on the Item Stats dropdowns. A soft
-//! dependency: nothing happens unless [`enabled`].
+//! dependency: the merging happens only when [`enabled`].
 //!
 //! The Toolbox respawns its button every tenth frame and cannot set the
-//! engine's `selected` state, so this narrows the tabs to fit five, holds the
+//! engine's `selected` state, so this narrows the tabs to fit six, holds the
 //! bar's shape between respawns, paints the highlights and makes the button
 //! behave like a tab instead of a toggle.
+//!
+//! Without the Toolbox it only shrinks the tab labels that do not fit the
+//! five-tab bar the layout declares.
 
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
@@ -19,14 +22,15 @@ use crate::strategy_ui::tab_style;
 
 const SCREEN: &str = "main.top.right.statistics";
 const BAR: &str = "main.top.right.statistics.tabs";
-const GAME_TABS: [&str; 4] = [
+const GAME_TABS: [&str; 5] = [
     "main.top.right.statistics.tabs.champion",
     "main.top.right.statistics.tabs.athlete",
     "main.top.right.statistics.tabs.team",
+    "main.top.right.statistics.tabs.power",
     "main.top.right.statistics.tabs.item",
 ];
-// The game's own three tabs: the ones game code can consider selected.
-const VANILLA_TABS: [&str; 3] = [GAME_TABS[0], GAME_TABS[1], GAME_TABS[2]];
+// The game's own four tabs: the ones game code can consider selected.
+const VANILLA_TABS: [&str; 4] = [GAME_TABS[0], GAME_TABS[1], GAME_TABS[2], GAME_TABS[3]];
 const ITEM_TAB: &str = "main.top.right.statistics.tabs.item";
 const ITEM_PANEL: &str = "main.top.right.statistics.data.item_stats";
 const ADV_TAB: &str = "main.top.right.statistics.drafters_toolkit_adv_tab";
@@ -47,28 +51,35 @@ const ITEM_FILTERS: [&str; 9] = [
     "main.top.right.statistics.item_category_catch",
 ];
 
-// The game's own filters for its three tables, hidden as `super::ui` hides them
-// for Item Stats.
-const GAME_FILTERS: [&str; 4] = [
+// The game's own header controls for its four tables, hidden as `super::ui`
+// hides them for Item Stats.
+const GAME_FILTERS: [&str; 6] = [
     "main.top.right.statistics.position",
     "main.top.right.statistics.patch",
     "main.top.right.statistics.year_filter",
     "main.top.right.statistics.league_filter",
+    "main.top.right.statistics.view",
+    "main.top.right.statistics.power_region",
 ];
 
 // -- geometry -----------------------------------------------------------------
 
-// Champ, Player, Team, Item, Advanced.
-const TAB_COUNT: u32 = 5;
+// Champ, Player, Team, Power, Item, Advanced.
+const TAB_COUNT: u32 = 6;
 
-// Tab width, down from the authored 232px: five tabs then make a 942px bar,
-// which leaves room for the 646px of dropdowns.
-const TAB_W: u32 = 186;
+// Tab width, down from the layout's 185px: six tabs then make the 936px bar
+// vanilla 0.8.0 authors for its four, which ends before its `#view` box and
+// leaves room for the 646px of dropdowns.
+const TAB_W: u32 = 154;
+
+// The tab width `ui/layout/statistics.ui` declares for the five-tab bar that
+// stands without the Toolbox.
+const PLAIN_TAB_W: u32 = 185;
 
 // `#tabs` padding, which the Toolbox's own box copies.
 const BAR_PAD: u32 = 4;
 
-// Where the Toolbox's box goes: the end of the fourth tab. Its own 4px padding
+// Where the Toolbox's box goes: the end of the fifth tab. Its own 4px padding
 // leaves a small gap; closing it would lay the padding over the Item Stats tab
 // and swallow its clicks.
 const ADV_X: u32 = BAR_PAD + (TAB_COUNT - 1) * TAB_W;
@@ -81,6 +92,10 @@ const BAR_W: u32 = ADV_X + ADV_W;
 const SCREEN_W: u32 = 1600;
 const DROPDOWNS_W: u32 = 646;
 const _: () = assert!(BAR_W + 8 <= SCREEN_W - DROPDOWNS_W);
+// Vanilla's Basic/Metrics `#view` box starts here, 16px after its own bar.
+const VIEW_X: u32 = 952;
+const _: () = assert!(BAR_W + 16 <= VIEW_X);
+const _: () = assert!(2 * BAR_PAD + (TAB_COUNT - 1) * PLAIN_TAB_W + 16 <= VIEW_X);
 
 // -- is the Toolbox's tab coming? ---------------------------------------------
 
@@ -95,7 +110,7 @@ const STEAM_APP_ID: &str = "3009300";
 
 // -- the gap before the Toolbox's tab exists ----------------------------------
 
-// A label standing in for the fifth tab until the Toolbox respawns its button.
+// A label standing in for the sixth tab until the Toolbox respawns its button.
 // Not a node under the Toolbox's own name, which would stop the Toolbox
 // spawning its own and registering its click handler.
 const STUB: &str = "main.top.right.statistics.riot_tabs_stub";
@@ -117,10 +132,12 @@ const LABEL_MARGIN: f32 = 8.0;
 // reports the language, and Russian or Spanish labels may not fit at size 18.
 const PROBE: &str = "main.top.right.statistics.riot_tabs_probe";
 const PROBE_W: u32 = 900;
-const PROBE_TEXTS: [&str; 5] = [
+// The last is the Toolbox's, measured only when it is [`enabled`].
+const PROBE_TEXTS: [&str; 6] = [
     "#asset/base/text/ui?statistics.champion",
     "#asset/base/text/ui?statistics.athlete",
     "#asset/base/text/ui?statistics.team",
+    "#asset/base/text/ui?statistics.power",
     "#asset/base/text/ui?item_stats.tab",
     ADV_TEXT,
 ];
@@ -181,7 +198,7 @@ struct State {
     lit: bool,
     // Which of [`GAME_FILTERS`] were showing the last frame the Advanced panel
     // was closed: what to put back when it closes again.
-    filters: [bool; 4],
+    filters: [bool; GAME_FILTERS.len()],
 }
 
 impl State {
@@ -275,10 +292,29 @@ fn enabled() -> bool {
 
 // -- label size ---------------------------------------------------------------
 
+// The width every tab has: the six-tab bar's with the Toolbox, the layout's
+// five-tab bar's without.
+fn tab_w() -> u32 {
+    if enabled() {
+        TAB_W
+    } else {
+        PLAIN_TAB_W
+    }
+}
+
+// How many of [`PROBE_TEXTS`] are tab labels this session.
+fn probed() -> usize {
+    if enabled() {
+        PROBE_TEXTS.len()
+    } else {
+        PROBE_TEXTS.len() - 1
+    }
+}
+
 // The largest label size at which a label `widest` pixels wide at
 // [`LABEL_SIZE`] fits a tab.
 fn size_for(widest: f32) -> u32 {
-    let room = TAB_W as f32 - 2.0 * LABEL_MARGIN;
+    let room = tab_w() as f32 - 2.0 * LABEL_MARGIN;
     if widest <= room {
         return LABEL_SIZE;
     }
@@ -291,7 +327,7 @@ fn probe_source() -> String {
     let mut source = String::from(
         "riot_tabs_probe:empty {\nignore_event: true;\ny: -4000px;\nwidth: 10px;\nheight: 10px;\n",
     );
-    for (index, text) in PROBE_TEXTS.iter().enumerate() {
+    for (index, text) in PROBE_TEXTS.iter().take(probed()).enumerate() {
         // Much wider than any label, so the contents rect is the text's natural
         // width.
         source.push_str(&format!(
@@ -306,7 +342,7 @@ fn probe_source() -> String {
 // The widest tab label at [`LABEL_SIZE`], or `None` while there is no answer.
 fn widest_label(ctx: &StableClient<'_>) -> Option<f32> {
     let mut widest = 0f32;
-    for index in 0..PROBE_TEXTS.len() {
+    for index in 0..probed() {
         let (_, _, width, _) = ctx.ui_contents_rect(&format!("{PROBE}.t{index}"))?;
         // The box's own width back means the host measured the node, not the
         // text.
@@ -352,7 +388,7 @@ fn fit_labels(state: &mut State, ctx: &mut StableClient<'_>) -> bool {
     LAST_SIZE.swap(size, Ordering::Relaxed) != size
 }
 
-// -- the five-tab bar ---------------------------------------------------------
+// -- the six-tab bar ----------------------------------------------------------
 
 fn near(measured: f32, authored: u32) -> bool {
     (measured - authored as f32).abs() < 0.5
@@ -378,7 +414,7 @@ fn tab_props(size: u32) -> String {
     }
 }
 
-// The game's half of the five-tab bar: narrower tabs in a bar sized for five.
+// The game's half of the six-tab bar: narrower tabs in a bar sized for six.
 fn write_bar(ctx: &mut StableClient<'_>, size: u32) {
     let tab = tab_props(size);
     ctx.ui_set_properties(BAR, &format!("width: {BAR_W}px;"));
@@ -387,7 +423,7 @@ fn write_bar(ctx: &mut StableClient<'_>, size: u32) {
     }
 }
 
-// Writes the five-tab bar, with the Toolbox's box moved to the end of it and
+// Writes the six-tab bar, with the Toolbox's box moved to the end of it and
 // its border dropped.
 fn merge(ctx: &mut StableClient<'_>, size: u32) {
     write_bar(ctx, size);
@@ -412,7 +448,28 @@ fn stub_source(size: u32) -> String {
     )
 }
 
-// Holds the five-tab bar while the Toolbox's tab is missing (up to ten frames
+// Without the Toolbox: the layout's five-tab bar keeps its widths, and only the
+// label sizes are written, again after each rebuild resets them. Nothing at
+// all while every label fits at the authored size.
+fn keep_label_sizes(state: &mut State, ctx: &mut StableClient<'_>, resized: bool) {
+    if !SHRUNK.load(Ordering::Relaxed) {
+        return;
+    }
+    let marked = !state.markless && ctx.ui_exists(BAR_MARK);
+    if !resized && marked {
+        return;
+    }
+    let size = state.label_size();
+    let labels = format!("label: {{ size: {size}; }} selected_label: {{ size: {size}; }}");
+    for path in GAME_TABS {
+        ctx.ui_set_properties(path, &labels);
+    }
+    if !state.markless && !marked && !ctx.ui_spawn_source(BAR, MARK_SOURCE) {
+        state.markless = true;
+    }
+}
+
+// Holds the six-tab bar while the Toolbox's tab is missing (up to ten frames
 // after a rebuild), with a label where the tab will be, so the bar does not
 // visibly break and fix itself.
 fn hold_place(state: &mut State, ctx: &mut StableClient<'_>, resized: bool) {
@@ -586,9 +643,6 @@ fn on_game_tab(ctx: &mut StableClient<'_>) {
 // Per-frame entry, called right after [`super::ui::sync`], which [`keep_clear`]
 // relies on.
 pub fn sync(ctx: &mut StableClient<'_>) {
-    if !enabled() {
-        return;
-    }
     let Ok(mut guard) = STATE.lock() else {
         return;
     };
@@ -601,8 +655,14 @@ pub fn sync(ctx: &mut StableClient<'_>) {
     let state = guard.get_or_insert_with(State::default);
     state.frame = state.frame.wrapping_add(1);
 
+    if !enabled() {
+        let resized = fit_labels(state, ctx);
+        keep_label_sizes(state, ctx, resized);
+        return;
+    }
+
     if !state.wired {
-        // All four exist by now: the Item Stats tab is the last one declared.
+        // All five exist by now: the Item Stats tab is the last one declared.
         let mut wired = true;
         for path in GAME_TABS {
             wired &= ctx.ui_register_path_events(path, on_game_tab);

@@ -85,7 +85,7 @@ Smart Builds cleans up the AI's picks using the following rules:
 
 Within those rules, the AI also leans toward items a champion has won with in your save and away from ones it has lost with (from the same results as [b]Item Stats[/b]). An item needs at least 10 games on a champion before it counts. In multiplayer, the host's save decides.  
 
-Items you pin are never overridden, and the AI works around them. Switch the Build Editor's toggle to [b]Smart Builds (No Boots)[/b] to keep boots out of AI builds.  
+Items you pin are never overridden, and the AI works around them. Switch the Build Editor's toggle to [b]No Boots[/b] to keep boots out of AI builds.  
 
 [h1] Item Stats [/h1]
 The Statistics screen's [b]Item Stats[/b] tab shows each item's games, wins, losses, win rate, pick rate and first-item rate for your save. Sort by any column, and filter by class, tier or lane.  

@@ -60,15 +60,26 @@ const COL_PLAY: u32 = 150;
 const COL_FIRST: u32 = 160;
 const COL_CHAMPS: u32 = 160;
 
-// The three vanilla tabs and their panels, relative to the screen root.
-const VANILLA: [(&str, &str); 3] = [
+// The four vanilla tabs and their panels, relative to the screen root. Power
+// came with game 0.8.0.
+const VANILLA: [(&str, &str); 4] = [
     ("tabs.champion", "data.champion"),
     ("tabs.athlete", "data.athlete"),
     ("tabs.team", "data.team"),
+    ("tabs.power", "data.power"),
 ];
 
-// The header controls that filter the vanilla tables and not this one.
-const FILTERS: [&str; 4] = ["position", "patch", "year_filter", "league_filter"];
+// The header controls that belong to the vanilla tables and not this one.
+// `view` (Basic/Metrics) and `power_region` came with game 0.8.0, and each
+// vanilla tab shows its own subset.
+const FILTERS: [&str; 6] = [
+    "position",
+    "patch",
+    "year_filter",
+    "league_filter",
+    "view",
+    "power_region",
+];
 
 // Fills the patch list from the patches seen in the records. Unused rows are
 // hidden rather than removed, since the list is declared in the layout.
@@ -284,6 +295,11 @@ struct State {
     folds: u64,
     // The last event acted on, as `(path, frame)`. See [`already_handled`].
     last_event: Option<(String, u32)>,
+    // The vanilla panel that was up when this tab opened, as an index into
+    // [`VANILLA`], and which of [`FILTERS`] it was showing: put back when the
+    // player returns to that same tab.
+    came_from: Option<usize>,
+    filters_before: [bool; FILTERS.len()],
 }
 
 impl State {
@@ -775,8 +791,27 @@ fn open(ctx: &mut StableClient<'_>, screen: &str) {
     // paint onto missing rows.
     heal(ctx, screen);
 
+    // Remembered before anything is hidden, and not on a second click of this
+    // tab, when everything already is.
+    if !with_state(|state| state.showing).unwrap_or(false) {
+        let came_from = VANILLA
+            .iter()
+            .position(|(_, panel)| ctx.ui_visible(&format!("{screen}.{panel}")) == Some(true));
+        let mut filters_before = [false; FILTERS.len()];
+        for (shown, filter) in filters_before.iter_mut().zip(FILTERS) {
+            *shown = ctx.ui_visible(&format!("{screen}.{filter}")) == Some(true);
+        }
+        let _ = with_state(|state| {
+            state.came_from = came_from;
+            state.filters_before = filters_before;
+        });
+    }
+
     for (_, panel) in VANILLA {
         ctx.ui_set_visible(&format!("{screen}.{panel}"), false);
+    }
+    for filter in FILTERS {
+        ctx.ui_set_visible(&format!("{screen}.{filter}"), false);
     }
     ctx.ui_set_visible(&format!("{screen}.data.item_stats"), true);
     ctx.ui_set_visible(&format!("{screen}.item_category"), true);
@@ -816,8 +851,19 @@ fn close(ctx: &mut StableClient<'_>, screen: &str, panel: &str) {
     show_tier_list(ctx, screen, false);
     show_lane_list(ctx, screen, false);
     ctx.ui_set_visible(&format!("{screen}.{panel}"), true);
-    for filter in FILTERS {
-        ctx.ui_set_visible(&format!("{screen}.{filter}"), true);
+    // Back to the tab this one was opened from, which game code still has
+    // selected and so redraws nothing: its own filters come back. Any other
+    // tab is a real switch, which rebuilds the header with that tab's filters,
+    // and showing all of them would stack Power's region box over the others.
+    let (came_from, filters_before) =
+        with_state(|state| (state.came_from, state.filters_before))
+            .unwrap_or((None, [false; FILTERS.len()]));
+    if came_from.is_some_and(|index| VANILLA[index].1 == panel) {
+        for (filter, shown) in FILTERS.iter().zip(filters_before) {
+            if shown {
+                ctx.ui_set_visible(&format!("{screen}.{filter}"), true);
+            }
+        }
     }
     paint_tabs(ctx, screen, false);
     let _ = with_state(|state| state.showing = false);
@@ -1089,7 +1135,7 @@ fn paint_headers(ctx: &mut StableClient<'_>, screen: &str) {
 // Paints which tab looks selected, since the host rejects `selected` writes on
 // `color_selectable` tabs. This tab draws through `image`/`label`; the vanilla
 // tab game code thinks is selected draws `selected_image`/`selected_label`, so
-// all three are dulled through those.
+// all four are dulled through those.
 fn paint_tabs(ctx: &mut StableClient<'_>, screen: &str, ours_active: bool) {
     ctx.ui_set_properties(
         &format!("{screen}.tabs.item"),

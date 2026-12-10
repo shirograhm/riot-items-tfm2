@@ -153,6 +153,24 @@ main:strategy_ui {
         }
       }
 
+      #guide_btn:color_icon_button {
+        @"asset/base/style/main#tertiary_button";
+        visible: false;
+        width: 216px;
+        height: 40px;
+
+        x: 480px;
+        y: 15px;
+
+        text: {
+          font: "asset/base/font/set/bold";
+          text: "#asset/base/text/strategy?team.guide.button";
+          align_x: Center;
+          align_y: Center;
+          size: 16;
+        }
+      }
+
       #bar:color {
         y: 735px;
         width: 1824px;
@@ -175,6 +193,51 @@ main:strategy_ui {
         line_height: 24;
 
         text: "";
+      }
+
+      #plan_note:empty {
+        visible: false;
+        y: 890px;
+        anchor_x: 0.5;
+        pivot_x: 0.5;
+        width: 1824px;
+        height: 36px;
+        ignore_event: true;
+
+        #title:color {
+          y: 4px;
+          width: 100px;
+          height: 28px;
+          color: #4a4c56ff;
+          stroke: 1;
+          back_color: #1d1f2cff;
+          rounding: Uniform { rounding: 6; }
+          ignore_event: true;
+
+          #text:label { @"asset/base/style/main#bold_label"; width: 100px; height: 28px; size: 18; align_x: Center; align_y: Center; color: #a5a5abff; text: "#asset/base/text/strategy?personal.chip_plan_now"; ignore_event: true; }
+        }
+
+        #slot:color {
+          y: 0px;
+          width: 36px;
+          height: 36px;
+          color: #4a4c56ff;
+          rounding: Uniform { rounding: 6; }
+          ignore_event: true;
+
+          #icon:image { width: 32px; height: 32px; anchor_x: 0.5; pivot_x: 0.5; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+        }
+
+        #name:label {
+          @"asset/base/style/main#bold_label";
+          width: 400px;
+          height: 36px;
+          size: 18;
+          align_y: Center;
+          text: "";
+          ignore_event: true;
+        }
+
       }
 
       #chat_panel:color {
@@ -2888,10 +2951,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -2901,6 +2977,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -2922,10 +2999,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -2935,6 +3025,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -2956,10 +3047,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -2969,6 +3073,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -2990,10 +3095,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3003,6 +3121,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3076,10 +3195,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3089,6 +3221,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3110,10 +3243,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3123,6 +3269,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3144,10 +3291,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3157,6 +3317,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3178,10 +3339,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3191,6 +3365,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3264,10 +3439,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3277,6 +3465,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3298,10 +3487,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3311,6 +3513,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3332,10 +3535,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3345,6 +3561,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3366,10 +3583,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3379,6 +3609,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3452,10 +3683,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3465,6 +3709,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3486,10 +3731,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3499,6 +3757,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3520,10 +3779,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3533,6 +3805,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3554,10 +3827,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3567,6 +3853,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3640,10 +3927,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3653,6 +3953,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3674,10 +3975,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3687,6 +4001,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3708,10 +4023,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3721,6 +4049,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;
@@ -3742,10 +4071,23 @@ main:strategy_ui {
             }
 
             text_layout: {
-              x: 10px;
-              y: 6px;
+              x: 34px;
+              y: 2px;
               width: 100%;
-              height: 28px;
+              height: 36px;
+            }
+
+            selected_item_icon_layout: {
+              x: 10px;
+              y: 11px;
+              width: 18px;
+              height: 18px;
+            }
+
+            item_icon_layout: {
+              y: 9px;
+              width: 18px;
+              height: 18px;
             }
 
             item_layout: {
@@ -3755,6 +4097,7 @@ main:strategy_ui {
             }
 
             item_text_layout: {
+              x: 24px;
               y: 4px;
               width: 216px;
               height: 28px;

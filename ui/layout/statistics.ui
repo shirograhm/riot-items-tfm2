@@ -7,7 +7,7 @@ statistics:statistics_ui {
 
   #tabs:color {
     x: 0px;
-    width: 936px;
+    width: 933px;
     height: 39px;
 
     padding: {
@@ -31,7 +31,7 @@ statistics:statistics_ui {
 
     #champion:color_selectable {
       @"asset/base/style/main#strategy_option";
-      width: 232px;
+      width: 185px;
       height: 32px;
 
       label: {
@@ -48,7 +48,7 @@ statistics:statistics_ui {
     #athlete:color_selectable {
       @"asset/base/style/main#strategy_option";
 
-      width: 232px;
+      width: 185px;
       height: 32px;
 
       label: {
@@ -65,7 +65,7 @@ statistics:statistics_ui {
     #team:color_selectable {
       @"asset/base/style/main#strategy_option";
 
-      width: 232px;
+      width: 185px;
       height: 32px;
 
       label: {
@@ -79,10 +79,27 @@ statistics:statistics_ui {
       text: "#asset/base/text/ui?statistics.team";
     }
 
+    #power:color_selectable {
+      @"asset/base/style/main#strategy_option";
+
+      width: 185px;
+      height: 32px;
+
+      label: {
+        size: 18;
+      }
+
+      selected_label: {
+        size: 18;
+      }
+
+      text: "#asset/base/text/ui?statistics.power";
+    }
+
     #item:color_selectable {
       @"asset/base/style/main#strategy_option";
 
-      width: 232px;
+      width: 185px;
       height: 32px;
 
       label: {
@@ -94,6 +111,64 @@ statistics:statistics_ui {
       }
 
       text: "#asset/base/text/ui?item_stats.tab";
+    }
+  }
+
+  #view:color {
+    x: 952px;
+    width: 228px;
+    height: 39px;
+    visible: false;
+
+    padding: {
+      left: 4px;
+      right: 4px;
+      top: 4px;
+      bottom: 4px;
+    }
+
+    color: #4a4c56ff;
+    stroke: 1;
+    back_color: #00000000;
+
+    child_type: LeftToRight {
+      spacing: 0px;
+    }
+
+    rounding: Uniform {
+      rounding: 8;
+    }
+
+    #basic:color_selectable {
+      @"asset/base/style/main#strategy_option";
+      width: 110px;
+      height: 32px;
+
+      label: {
+        size: 18;
+      }
+
+      selected_label: {
+        size: 18;
+      }
+
+      text: "#asset/base/text/ui?statistics.metric_view_basic";
+    }
+
+    #metrics:color_selectable {
+      @"asset/base/style/main#strategy_option";
+      width: 110px;
+      height: 32px;
+
+      label: {
+        size: 18;
+      }
+
+      selected_label: {
+        size: 18;
+      }
+
+      text: "#asset/base/text/ui?statistics.metric_view_metrics";
     }
   }
 
@@ -226,6 +301,44 @@ statistics:statistics_ui {
     anchor_x: 1;
     pivot_x: 1;
     x: -194px;
+    width: 216px;
+    height: 40px;
+    max_items_height: 400;
+
+    visible: false;
+
+    text: {
+      size: 18;
+    }
+
+    item_text: {
+      size: 18;
+    }
+
+    text_layout: {
+      x: 14px;
+      y: 6px;
+      width: 100%;
+      height: 28px;
+    }
+
+    item_layout: {
+      height: 40px;
+      width: 211.5px;
+      x: 14px;
+    }
+
+    item_text_layout: {
+      y: 6px;
+      width: 211.5px;
+      height: 28px;
+    }
+  }
+
+  #power_region:dropdown {
+    @"asset/base/style/main#dropdown";
+    anchor_x: 1;
+    pivot_x: 1;
     width: 216px;
     height: 40px;
     max_items_height: 400;
@@ -1092,6 +1205,22 @@ statistics:statistics_ui {
             size: 16;
             text: "#asset/base/text/ui?statistics.banpick_rate";
           }
+
+          #sub:label {
+            @"asset/base/style/main#label";
+            y: 49px;
+
+            width: 140px;
+            height: 24px;
+            align_x: Center;
+            align_y: Center;
+            ignore_event: true;
+            visible: false;
+
+            size: 16;
+            color: #858b9dff;
+            text: "#asset/base/text/ui?statistics.banpick_rate_available";
+          }
           btn: {
             color: #00000000;
           }
@@ -1683,6 +1812,180 @@ statistics:statistics_ui {
         #contents:empty {
           width: 1600px;
           height: 860px;
+
+          child_type: TopToBottom {
+            spacing: 0px;
+          }
+        }
+      }
+    }
+
+    #power:empty {
+      width: 1600px;
+      height: 916px;
+
+      visible: false;
+
+      #header:color {
+        width: 1600px;
+        height: 56px;
+        color: #0f1016ff;
+        rounding: Individual {
+          top_left: 12;
+          top_right: 12;
+        }
+
+        child_type: LeftToRight {
+          spacing: 0px;
+        }
+
+        #rank:empty {
+          width: 170px;
+          height: 56px;
+
+          #text:label {
+            @"asset/base/style/main#label";
+            x: 21px;
+            y: 6px;
+            width: 90px;
+
+            height: 44px;
+            align_y: Center;
+
+            size: 16;
+            text: "#asset/base/text/ui?standing.rank";
+          }
+        }
+
+        #team_name:empty {
+          width: 370px;
+          height: 56px;
+
+          #text:label {
+            @"asset/base/style/main#label";
+            x: 21px;
+            y: 6px;
+            width: 330px;
+
+            height: 44px;
+            align_y: Center;
+
+            size: 16;
+            text: "#asset/base/text/ui?statistics.team_name";
+          }
+        }
+
+        #league:empty {
+          width: 360px;
+          height: 56px;
+
+          #text:label {
+            @"asset/base/style/main#label";
+            x: 21px;
+            y: 6px;
+            width: 320px;
+
+            height: 44px;
+            align_y: Center;
+
+            size: 16;
+            text: "#asset/base/text/ui?records.league";
+          }
+        }
+
+        #rating:empty {
+          width: 180px;
+          height: 56px;
+
+          #text:label {
+            @"asset/base/style/main#label";
+            x: 21px;
+            y: 6px;
+            width: 140px;
+            height: 44px;
+            align_y: Center;
+            size: 16;
+            text: "#asset/base/text/news?team_rating_report.header_rating";
+          }
+        }
+        #region_rank:empty {
+          width: 220px;
+          height: 56px;
+
+          #text:label {
+            @"asset/base/style/main#label";
+            x: 21px;
+            y: 6px;
+            width: 180px;
+
+            height: 44px;
+            align_y: Center;
+
+            size: 16;
+            text: "#asset/base/text/ui?statistics.power_region_rank";
+          }
+        }
+
+        #record:empty {
+          width: 300px;
+          height: 56px;
+
+          #text:label {
+            @"asset/base/style/main#label";
+            x: 21px;
+            y: 6px;
+            width: 260px;
+
+            height: 44px;
+            align_y: Center;
+
+            size: 16;
+            text: "#asset/base/text/ui?statistics.power_record";
+          }
+        }
+      }
+
+      #note:label {
+        @"asset/base/style/main#label";
+        x: 21px;
+        y: 56px;
+        width: 1558px;
+        height: 44px;
+        align_y: Center;
+
+        size: 16;
+        color: #9a9ca6ff;
+        text: "#asset/base/text/ui?statistics.power_note";
+      }
+
+      #data:scroll_view {
+        width: 1600px;
+        height: 816px;
+        y: 100px;
+
+        speed: 100;
+
+        bar_width: 4;
+        bar_padding: {
+          bottom: 12px;
+        }
+        bar: {
+          source: "asset/base/sprite/white";
+          color: #37d5b3ff;
+
+          hover: {
+          color: #ecfbf8ff;
+          }
+        }
+
+        back: {
+          source: "asset/base/sprite/white";
+          color: #4a4c56ff;
+        }
+
+        #contents:empty {
+          width: 1600px;
+          height: 816px;
 
           child_type: TopToBottom {
             spacing: 0px;
@@ -3071,6 +3374,35 @@ statistics:statistics_ui {
 
         text: "#asset/base/text/ui?item_stats.lane_support";
       }
+  }
+
+  #metric_tooltip:color {
+    visible: false;
+    ignore_event: true;
+    height: 64px;
+    width: 700px;
+    back_color: #161721ff;
+    color: #4a4c56ff;
+    stroke: 1;
+
+    rounding: Uniform {
+      rounding: 8;
+    }
+
+    padding: {
+      left: 10px;
+      right: 10px;
+      top: 6px;
+      bottom: 6px;
+    }
+
+    #text:label {
+      @"asset/base/style/main#label";
+      size: 18;
+      line_height: 26;
+      text: "";
+      align_y: Top;
+    }
   }
 
 
