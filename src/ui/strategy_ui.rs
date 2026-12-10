@@ -104,8 +104,8 @@ impl Default for Strings {
             col_focus: "COMPONENTS".into(),
             focus_offense: "Offense".into(),
             focus_defense: "Defense".into(),
-            unique_on: "Smart Builds (Boots)".into(),
-            unique_off: "Smart Builds (No Boots)".into(),
+            unique_on: "Boots".into(),
+            unique_off: "No Boots".into(),
             scope_all: "Apply To All Players".into(),
             scope_own: "Apply To Your Players Only".into(),
             side_blue: "Blue Team".into(),
@@ -760,6 +760,22 @@ fn is_mod_item(key: &str) -> bool {
         .unwrap_or(false)
 }
 
+// [`MOD_FINALS`] in registration order without repeats, built once: it never
+// changes after `init`. The automatic 5th and 6th items are drawn from it
+// (`tactics`), the same on every machine of a multiplayer session.
+static MOD_FINAL_LIST: OnceLock<Vec<String>> = OnceLock::new();
+
+pub(crate) fn mod_final_items() -> &'static [String] {
+    MOD_FINAL_LIST.get_or_init(|| {
+        let finals = MOD_FINALS.lock().map(|f| f.clone()).unwrap_or_default();
+        let mut seen = std::collections::HashSet::new();
+        finals
+            .into_iter()
+            .filter(|key| seen.insert(key.clone()))
+            .collect()
+    })
+}
+
 // [`MOD_FINALS`] as a set, built once: it never changes after `init`, and the
 // item-build hook asks about every final of every player on parallel sim
 // workers.
@@ -770,12 +786,7 @@ static MOD_FINAL_SET: OnceLock<std::collections::HashSet<String>> = OnceLock::ne
 // registered in `init`, matches run later.
 pub(crate) fn is_mod_final_item(key: &str) -> bool {
     MOD_FINAL_SET
-        .get_or_init(|| {
-            MOD_FINALS
-                .lock()
-                .map(|finals| finals.iter().cloned().collect())
-                .unwrap_or_default()
-        })
+        .get_or_init(|| mod_final_items().iter().cloned().collect())
         .contains(key)
 }
 
