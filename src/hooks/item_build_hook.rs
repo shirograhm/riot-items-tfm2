@@ -291,7 +291,7 @@ fn lineup_seed(ctx: &StableItemBuildContext<'_>) -> u64 {
 }
 
 // A score in `[0, PICK_SPREAD)` for `key` under `seed`.
-fn pick_spread(seed: u64, key: &str) -> f32 {
+pub(crate) fn pick_spread(seed: u64, key: &str) -> f32 {
     let hash = fnv(seed, key.as_bytes());
     // The top 24 bits, which FNV mixes best, as a fraction.
     ((hash >> 40) as f32 / (1u64 << 24) as f32) * PICK_SPREAD

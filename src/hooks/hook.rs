@@ -414,23 +414,6 @@ unsafe fn detour(
     mode: bool,
 ) -> Vec<Vec<usize>> {
     let _probe = crate::perf::Probe::start(crate::perf::Section::NativeBuildHook);
-    // Which items exist and which are final, for the tactics half. The guard
-    // avoids allocating two strings per item on every call, since the argument
-    // is built per call.
-    if !crate::tactics::driver::item_catalog_recorded() {
-        crate::tactics::driver::record_item_catalog(
-            items
-                .iter()
-                .map(|item| {
-                    (
-                        item.key().to_string(),
-                        item.next_tier().iter().map(ToString::to_string).collect(),
-                    )
-                })
-                .collect(),
-        );
-    }
-
     // The full 60-champion roster (mod champions included) for the build
     // editor; the stable hook only sees one match's ten.
     build_config::record_champion_roster(champion_ids);

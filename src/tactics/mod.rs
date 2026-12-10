@@ -298,141 +298,6 @@ fn mod_dir() -> Option<PathBuf> {
 }
 
 // ===========================================================================
-//  Mod item registry (filled once, from the catalog the item-build detour is handed)
-// ===========================================================================
-static MOD_REGISTRY: Mutex<Vec<String>> = Mutex::new(Vec::new()); // idx i -> key (game ID = 30+i)
-static MOD_FINALS: Mutex<Vec<u64>> = Mutex::new(Vec::new()); // mod item IDs whose next_tier is empty
-static MODITEMS_DONE: AtomicBool = AtomicBool::new(false);
-
-// The game's 30 item keys in id order (0..29); ids from 30 on are
-// `MOD_REGISTRY`'s.
-const VANILLA_KEYS: [&str; 30] = [
-    "iron_blade",
-    "soldiers_longsword",
-    "ruinous_blade",
-    "conquerors_greatsword",
-    "warlords_final_judgement",
-    "dagger",
-    "wind_dagger",
-    "twin_stormblade",
-    "thunderclaw",
-    "storm_sovereign",
-    "steel_armor",
-    "gatekeepers_armor",
-    "black_knights_heavy_plate",
-    "eternal_iron_plate",
-    "impregnable_fortress",
-    "mystic_cloak",
-    "night_hood",
-    "dusk_raven",
-    "souls_edge",
-    "veil_of_annihilation",
-    "arcane_crystal",
-    "spirit_crystal",
-    "staff_of_rapture",
-    "angels_fang",
-    "prophet_of_the_abyss",
-    "vital_orb",
-    "hardened_heart",
-    "ring_of_reincarnation",
-    "hourglass_of_eternity",
-    "giants_horn_shard",
-];
-
-// Whether the mod-item registry is built, so the hook can skip assembling the
-// catalog argument (two allocations per item, for every team of every match).
-pub(crate) fn item_catalog_recorded() -> bool {
-    MODITEMS_DONE.load(Ordering::Relaxed)
-}
-
-// Fills `MOD_REGISTRY`/`MOD_FINALS` from the catalog the item-build detour is
-// handed, `(key, next_tier)` per entry. Ids are `0..30` vanilla and `30 + i`
-// for `MOD_REGISTRY[i]`, used only inside this module (injection resolves keys
-// by name), so catalog order is fine.
-fn record_item_catalog(catalog: Vec<(String, Vec<String>)>) {
-    if catalog.is_empty() || MODITEMS_DONE.swap(true, Ordering::Relaxed) {
-        return;
-    }
-
-    // Pass 1: every key something upgrades into, vanilla included, since a mod
-    // item can be a vanilla component's upgrade.
-    let built_into: std::collections::HashSet<&str> = catalog
-        .iter()
-        .flat_map(|(_, next)| next.iter().map(String::as_str))
-        .collect();
-
-    let is_vanilla = |k: &str| k == "ironsword" || VANILLA_KEYS.contains(&k);
-
-    let mut registry: Vec<String> = Vec::new();
-    let mut finals: Vec<u64> = Vec::new();
-    for (key, next_tier) in catalog.iter() {
-        if is_vanilla(key) {
-            continue;
-        }
-        let id = 30 + registry.len() as u64;
-        // Pass 2: a final has no next tier and something builds into it, which
-        // rules out lone components. Upgraded boots pass too, but Smart Builds
-        // places those.
-        if next_tier.is_empty()
-            && built_into.contains(key.as_str())
-            && !crate::smart_builds::is_boots(key)
-        {
-            finals.push(id);
-        }
-        registry.push(key.clone());
-    }
-
-    *MOD_REGISTRY.lock().unwrap_or_else(|e| e.into_inner()) = registry;
-    *MOD_FINALS.lock().unwrap_or_else(|e| e.into_inner()) = finals;
-    // `auto_cands` memoizes on first call, so drop any list built before the
-    // registry.
-    *AUTO_CANDS.lock().unwrap_or_else(|e| e.into_inner()) = None;
-}
-
-// The registry as recorded, `MOD_REGISTRY`'s keys and `MOD_FINALS`, for
-// `crate::multiplayer` to send a guest; `None` until recorded.
-pub(crate) fn item_registry() -> Option<(Vec<String>, Vec<u64>)> {
-    if !MODITEMS_DONE.load(Ordering::Relaxed) {
-        return None;
-    }
-    let registry = MOD_REGISTRY
-        .lock()
-        .unwrap_or_else(|e| e.into_inner())
-        .clone();
-    let finals = MOD_FINALS.lock().unwrap_or_else(|e| e.into_inner()).clone();
-    (!registry.is_empty()).then_some((registry, finals))
-}
-
-// The host's registry, where this game has recorded none: a guest runs no
-// item-build detour to record one from, and the automatic 5th and 6th items
-// are drawn from this list ([`auto_cands`]), so it has to be the host's.
-pub(crate) fn adopt_item_registry(registry: Vec<String>, finals: Vec<u64>) {
-    if registry.is_empty() || MODITEMS_DONE.swap(true, Ordering::Relaxed) {
-        return;
-    }
-    *MOD_REGISTRY.lock().unwrap_or_else(|e| e.into_inner()) = registry;
-    *MOD_FINALS.lock().unwrap_or_else(|e| e.into_inner()) = finals;
-    *AUTO_CANDS.lock().unwrap_or_else(|e| e.into_inner()) = None;
-}
-
-// Every mod final item as (game id, key).
-fn mod_final_opts_all() -> Vec<(u64, String)> {
-    let finals = MOD_FINALS.lock().unwrap_or_else(|e| e.into_inner());
-    let reg = MOD_REGISTRY.lock().unwrap_or_else(|e| e.into_inner());
-    finals
-        .iter()
-        .filter_map(|&id| {
-            let i = (id as usize).checked_sub(30)?;
-            reg.get(i).map(|k| (id, k.clone()))
-        })
-        .collect()
-}
-
-// Vanilla category (1-6) -> its final's game id, as the game's c6 jump table
-// maps them (cat1 = AD .. cat6 = HP).
-const VANILLA_FINAL: [u64; 6] = [4, 24, 9, 14, 19, 29];
-
-// ===========================================================================
 //  Live match build injection
 // ===========================================================================
 
@@ -1645,9 +1510,10 @@ fn champ_spread(champ: &str, modulo: usize) -> usize {
     (h % modulo as u64) as usize
 }
 
-// The first free final that `matches`, from a champion-spread offset so the
-// league does not converge on one stand-in. Free means unclaimed by earlier
-// slots (`taken`) and in this match's catalog with a recipe.
+// The first free mod final that `matches`, from a champion-spread offset so the
+// league does not converge on one stand-in; never boots (the boots rule places
+// those). Free means unclaimed by earlier slots (`taken`) and in this match's
+// catalog.
 unsafe fn pick_candidate(
     ctx: usize,
     wanted: u64,
@@ -1655,14 +1521,11 @@ unsafe fn pick_candidate(
     champ: &str,
     matches: impl Fn(&str) -> bool,
 ) -> Option<u64> {
-    let candidates = auto_cands();
+    let candidates = crate::strategy_ui::mod_final_items();
     let start = champ_spread(champ, candidates.len());
     for step in 0..candidates.len() {
-        let id = candidates[(start + step) % candidates.len()];
-        let Some(key) = item_id_to_key(id) else {
-            continue;
-        };
-        if !matches(&key) {
+        let key = &candidates[(start + step) % candidates.len()];
+        if crate::smart_builds::is_boots(key) || !matches(key) {
             continue;
         }
         let Some(index) = scan_idx_cached(ctx, key.as_bytes()) else {
@@ -1675,34 +1538,10 @@ unsafe fn pick_candidate(
     None
 }
 
-// Item game id -> key (0..29 vanilla, 30+ mod items).
-fn item_id_to_key(id: u64) -> Option<String> {
-    if (id as usize) < VANILLA_KEYS.len() {
-        return Some(VANILLA_KEYS[id as usize].to_string());
-    }
-    let reg = MOD_REGISTRY.lock().unwrap_or_else(|e| e.into_inner());
-    reg.get((id as usize).checked_sub(30)?).cloned()
-}
 // Whether the buy build `Vec` is grown from the engine's four to
 // `build_config::picker_slots()`. Every grow goes through `realloc_ok`, since a
 // stale `RVA_REALLOC` crashes mid-match.
 const BUILD_EXTEND_ENABLED: bool = true;
-static AUTO_CANDS: Mutex<Option<std::sync::Arc<Vec<u64>>>> = Mutex::new(None);
-fn auto_cands() -> std::sync::Arc<Vec<u64>> {
-    {
-        let g = AUTO_CANDS.lock().unwrap_or_else(|e| e.into_inner());
-        if let Some(v) = g.as_ref() {
-            return v.clone();
-        } // Arc clone = refcount only (no data copy)
-    }
-    let mut v: Vec<u64> = VANILLA_FINAL.to_vec();
-    for (id, _) in mod_final_opts_all() {
-        v.push(id);
-    }
-    let arc = std::sync::Arc::new(v);
-    *AUTO_CANDS.lock().unwrap_or_else(|e| e.into_inner()) = Some(arc.clone());
-    arc
-}
 
 // ---------------------------------------------------------------------------
 //  Build-slot lookups
@@ -2080,6 +1919,44 @@ unsafe fn auto_extra_pick(
             })
             .inspect(|_| picked_by("last resort, no rule held"))
         })
+        .inspect(|&index| {
+            if EXTRA_DIAG {
+                extra_diag(&format!(
+                    "{champ} slot={si} -> {} ({})",
+                    catalog_name_at(ctx, index).unwrap_or_default(),
+                    PICKED_BY.with(|picked| picked.get())
+                ));
+            }
+        })
+}
+
+// TEMPORARY (12-09): why the 5th and 6th picks converge. Writes
+// `extra-diag.log` beside the DLL; remove with its calls above.
+const EXTRA_DIAG: bool = true;
+const EXTRA_DIAG_LINES: usize = 600;
+static EXTRA_DIAG_FILE: Mutex<Option<(std::fs::File, usize)>> = Mutex::new(None);
+
+fn extra_diag(line: &str) {
+    use std::io::Write;
+    let Ok(mut guard) = EXTRA_DIAG_FILE.lock() else {
+        return;
+    };
+    if guard.is_none() {
+        let path = crate::config::mod_dir().join("extra-diag.log");
+        let Ok(file) = std::fs::File::create(path) else {
+            return;
+        };
+        *guard = Some((file, 0));
+    }
+    let Some((file, lines)) = guard.as_mut() else {
+        return;
+    };
+    if *lines >= EXTRA_DIAG_LINES {
+        return;
+    }
+    *lines += 1;
+    let _ = writeln!(file, "{line}");
+    let _ = file.flush();
 }
 
 // The 5th and 6th picks so far, `(seed, team, lane, slot)` -> item key. A
@@ -2131,6 +2008,9 @@ unsafe fn ranked_extra_pick(
     let team = safe_read_u64(buyer.athlete + O_ATHLETE_TEAM).unwrap_or(u64::MAX);
     let seat = (buyer.seed != 0).then_some((buyer.seed, team, lane, si as u64));
     if let Some(item) = seat.and_then(extra_pick_recall) {
+        if EXTRA_DIAG {
+            extra_diag(&format!("{champ} lane={lane} team={team} slot={si} memo -> {item}"));
+        }
         // Held to the rules and the build as they are now: a pin added since
         // may have taken the item, or the slot before it.
         if allowed(&item) {
@@ -2150,14 +2030,9 @@ unsafe fn ranked_extra_pick(
     let table = crate::item_stats::win_rates::current();
 
     let mut best: Option<(f32, u64, String)> = None;
-    for &id in auto_cands().iter() {
-        let Some(key) = item_id_to_key(id) else {
-            continue;
-        };
-        if !crate::strategy_ui::is_mod_final_item(&key)
-            || crate::smart_builds::is_boots(&key)
-            || !allowed(&key)
-        {
+    let mut diag_rows: Vec<(f32, String)> = Vec::new(); // TEMP extra_diag
+    for key in crate::strategy_ui::mod_final_items() {
+        if crate::smart_builds::is_boots(key) || !allowed(key) {
             continue;
         }
         let Some(index) = scan_idx_cached(ctx, key.as_bytes()) else {
@@ -2166,11 +2041,35 @@ unsafe fn ranked_extra_pick(
         if spoken.contains(&index) {
             continue;
         }
-        let score = slot_score(fit, champ, &key, table.as_deref(), seed);
+        let score = slot_score(fit, champ, key, table.as_deref(), seed);
+        if EXTRA_DIAG {
+            let patch = crate::patches::leaning(key) * crate::patches::LEAN_SCORE;
+            let win = crate::item_stats::win_rates::lean(table.as_deref(), champ, key)
+                * crate::item_stats::win_rates::LEAN_SCORE;
+            let spread = crate::hooks::item_build_hook::pick_spread(seed, key);
+            diag_rows.push((
+                score,
+                format!("{key}={score:.3}(p{patch:+.2} w{win:+.2} s{spread:.2})"),
+            ));
+        }
         // The first of equals wins, so a tie falls the same way every time.
         if score.is_finite() && best.as_ref().is_none_or(|(top, _, _)| score > *top) {
-            best = Some((score, index, key));
+            best = Some((score, index, key.clone()));
         }
+    }
+    if EXTRA_DIAG {
+        diag_rows.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
+        let top: Vec<&str> = diag_rows.iter().take(6).map(|(_, row)| row.as_str()).collect();
+        extra_diag(&format!(
+            "{champ} lane={lane} team={team} slot={si} seed={:#x} allowed={} spoken={:?} top=[{}]",
+            buyer.seed,
+            diag_rows.len(),
+            spoken
+                .iter()
+                .map(|&index| catalog_name_at(ctx, index).unwrap_or_default())
+                .collect::<Vec<_>>(),
+            top.join(" ")
+        ));
     }
     let (_, index, key) = best?;
     if let Some(seat) = seat {

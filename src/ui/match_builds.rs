@@ -151,11 +151,15 @@ pub(super) const TIP_W: usize = 420;
 const TIP_PAD: usize = 12;
 // Top of the stat lines, under the icon, name, price and rule.
 const TIP_BODY_Y: usize = 64;
-// A line of the stats and the description. Game 0.8.0 lays size-16 text out
-// about 22.6 px a line whatever `line_height` says (20 before), so the height
-// worked out at 20 fell a line short of long descriptions and cut their last
-// line off. The label's `line_height` is this too, so the two agree.
+// A line of the stats and the description, as drawn. Game 0.8.0 draws a label
+// about 1.13 times its `line_height` a line: 22.6 px at 20, which the height
+// worked out at 20 fell short of on long descriptions, cutting their last line
+// off. Raising `line_height` to 23 with it only moved the text to ~26 px a line
+// and cut it off again, so the labels keep [`LABEL_LINE_H`] and the tooltip is
+// sized at this, a little over what is drawn.
 const LINE_H: usize = 23;
+// The `line_height` the stat and description labels are given.
+const LABEL_LINE_H: usize = 20;
 // The description label's box while its text is measured: taller than any
 // description, so what comes back is the text's height and not the box's.
 const DESC_BOX: usize = 600;
@@ -2328,7 +2332,7 @@ fn tip_source() -> String {
          width: {inner}px;\n\
          height: {LINE_H}px;\n\
          size: 16;\n\
-         line_height: {LINE_H};\n\
+         line_height: {LABEL_LINE_H};\n\
          text: \"\";\n\
          }}\n\
          \n\
@@ -2340,7 +2344,7 @@ fn tip_source() -> String {
          width: {inner}px;\n\
          height: {DESC_BOX}px;\n\
          size: 16;\n\
-         line_height: {LINE_H};\n\
+         line_height: {LABEL_LINE_H};\n\
          text: \"\";\n\
          }}\n\
          }}\n",

@@ -7,8 +7,7 @@
 //! know every player's builds and athletes, not only its own. Each client sends
 //! its builds and its team's athletes to the server ([`COMMAND`]); the server,
 //! which runs in the host's game, sends everyone's back to every client
-//! ([`EVENT`]) with the host's Smart Builds boots and Item Rules and its mod-item
-//! registry. A detour then reads an athlete's pins from the player who has it
+//! ([`EVENT`]) with the host's Smart Builds boots and Item Rules. A detour then reads an athlete's pins from the player who has it
 //! ([`owner_of`], [`pins_of`]).
 //!
 //! While a session is multiplayer:
@@ -16,9 +15,8 @@
 //!   Only"; the editor greys out "Apply To All Players".
 //! - A guest plays by the host's Smart Builds boots and Item Rules
 //!   ([`host_smart_boots`], [`host_item_rules`]).
-//! - The automatic 5th and 6th items come from the rules alone: the game's item
-//!   network is the host server's and keeps training, so a guest's game could
-//!   not ask it the same question.
+//! - The automatic 5th and 6th items are scored from the mod's registered finals,
+//!   the rules and the match seed, which every machine has alike.
 //! - Pins are planted where they stand on every machine: the pin-aware builds
 //!   the stable hook records for the spawn hook exist on the host's only.
 //! - Smart Builds' win-rate lean uses the host's save: the server sends its
@@ -102,7 +100,7 @@ struct Sent {
 }
 
 // What the server sends ([`EVENT`]): every player's builds, and the host's
-// settings and mod-item registry (`tactics::item_registry`).
+// settings.
 #[derive(Serialize, Deserialize, Clone, Default, PartialEq)]
 struct Shared {
     generation: u64,
@@ -111,8 +109,6 @@ struct Shared {
     #[serde(rename = "smart_builds")]
     smart_boots: bool,
     item_rules: u8,
-    registry: Vec<String>,
-    finals: Vec<u64>,
     players: Vec<Player>,
     // The host's Smart Builds win-rate table (`item_stats::win_rates::wire`),
     // which a guest's game uses in place of its own. Absent from an older
@@ -352,7 +348,6 @@ fn hear(payload: &[u8]) {
     if (boots_was, rules_was) != (boots, shared.item_rules) {
         REPAINT.store(true, Ordering::Relaxed);
     }
-    crate::tactics::adopt_item_registry(shared.registry, shared.finals);
     // A guest plays by the host's win rates. The host's own game already has
     // them: hearing anything means its server handled a command, so `SERVES`.
     if !SERVES.load(Ordering::Relaxed) {
@@ -453,13 +448,10 @@ pub(crate) fn handle_command(ctx: &mut StableServerCtx<'_>, command: &StableComm
             .players
             .retain(|player| player.id != sent.player.id && player.team != sent.player.team);
         server.players.push(sent.player);
-        let (registry, finals) = crate::tactics::item_registry().unwrap_or_default();
         let mut shared = Shared {
             generation: server.shared.generation,
             smart_boots: crate::build_config::own_smart_boots(),
             item_rules: crate::item_tiers::own_rule_code(),
-            registry,
-            finals,
             players: server.players.clone(),
             win_rates: crate::item_stats::win_rates::wire(),
         };

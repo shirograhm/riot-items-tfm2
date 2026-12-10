@@ -117,23 +117,3 @@ pub(crate) fn lift_server_mod_items(
     unsafe { super::lift_server_mod_items(state, keys) }
 }
 
-// Hands over the game's item catalog, which the mod-item registry is built
-// from, from `hook::detour` (the only route to it in a stable-ABI mod). Every
-// call after the first that sticks is ignored.
-pub fn record_item_catalog(catalog: Vec<(String, Vec<String>)>) {
-    if RETIRED {
-        return;
-    }
-    super::record_item_catalog(catalog);
-}
-
-// Whether a catalog is already recorded, so `hook::detour` can skip building
-// the argument (two `String`s per item).
-pub fn item_catalog_recorded() -> bool {
-    // While retired, claim the catalog is in hand, so `hook::detour` does not
-    // rebuild the argument on every call.
-    if RETIRED {
-        return true;
-    }
-    super::item_catalog_recorded()
-}
