@@ -57,6 +57,7 @@ impl StableItem for GiantsBelt {
             "hourglass_of_eternity".to_string(),
             "atmas_reckoning".to_string(),
             "experimental_hexplate".to_string(),
+            "heartsteel".to_string(),
             "protectors_vow".to_string(),
             "randuins_omen".to_string(),
             "unending_despair".to_string(),
