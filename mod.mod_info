@@ -4,7 +4,7 @@
   "mod_id": "riot_items_tfm2",
   "mod_type": "native",
   "contains_code": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Adds items from Riot Games (LoL/TFT/Arena) to Teamfight Manager 2.",
   "last_updated": "2026-12-09",
   "dependencies": [
