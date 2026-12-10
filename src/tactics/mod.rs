@@ -1919,44 +1919,6 @@ unsafe fn auto_extra_pick(
             })
             .inspect(|_| picked_by("last resort, no rule held"))
         })
-        .inspect(|&index| {
-            if EXTRA_DIAG {
-                extra_diag(&format!(
-                    "{champ} slot={si} -> {} ({})",
-                    catalog_name_at(ctx, index).unwrap_or_default(),
-                    PICKED_BY.with(|picked| picked.get())
-                ));
-            }
-        })
-}
-
-// TEMPORARY (12-09): why the 5th and 6th picks converge. Writes
-// `extra-diag.log` beside the DLL; remove with its calls above.
-const EXTRA_DIAG: bool = true;
-const EXTRA_DIAG_LINES: usize = 600;
-static EXTRA_DIAG_FILE: Mutex<Option<(std::fs::File, usize)>> = Mutex::new(None);
-
-fn extra_diag(line: &str) {
-    use std::io::Write;
-    let Ok(mut guard) = EXTRA_DIAG_FILE.lock() else {
-        return;
-    };
-    if guard.is_none() {
-        let path = crate::config::mod_dir().join("extra-diag.log");
-        let Ok(file) = std::fs::File::create(path) else {
-            return;
-        };
-        *guard = Some((file, 0));
-    }
-    let Some((file, lines)) = guard.as_mut() else {
-        return;
-    };
-    if *lines >= EXTRA_DIAG_LINES {
-        return;
-    }
-    *lines += 1;
-    let _ = writeln!(file, "{line}");
-    let _ = file.flush();
 }
 
 // The 5th and 6th picks so far, `(seed, team, lane, slot)` -> item key. A
@@ -2008,9 +1970,6 @@ unsafe fn ranked_extra_pick(
     let team = safe_read_u64(buyer.athlete + O_ATHLETE_TEAM).unwrap_or(u64::MAX);
     let seat = (buyer.seed != 0).then_some((buyer.seed, team, lane, si as u64));
     if let Some(item) = seat.and_then(extra_pick_recall) {
-        if EXTRA_DIAG {
-            extra_diag(&format!("{champ} lane={lane} team={team} slot={si} memo -> {item}"));
-        }
         // Held to the rules and the build as they are now: a pin added since
         // may have taken the item, or the slot before it.
         if allowed(&item) {
@@ -2030,7 +1989,6 @@ unsafe fn ranked_extra_pick(
     let table = crate::item_stats::win_rates::current();
 
     let mut best: Option<(f32, u64, String)> = None;
-    let mut diag_rows: Vec<(f32, String)> = Vec::new(); // TEMP extra_diag
     for key in crate::strategy_ui::mod_final_items() {
         if crate::smart_builds::is_boots(key) || !allowed(key) {
             continue;
@@ -2042,34 +2000,10 @@ unsafe fn ranked_extra_pick(
             continue;
         }
         let score = slot_score(fit, champ, key, table.as_deref(), seed);
-        if EXTRA_DIAG {
-            let patch = crate::patches::leaning(key) * crate::patches::LEAN_SCORE;
-            let win = crate::item_stats::win_rates::lean(table.as_deref(), champ, key)
-                * crate::item_stats::win_rates::LEAN_SCORE;
-            let spread = crate::hooks::item_build_hook::pick_spread(seed, key);
-            diag_rows.push((
-                score,
-                format!("{key}={score:.3}(p{patch:+.2} w{win:+.2} s{spread:.2})"),
-            ));
-        }
         // The first of equals wins, so a tie falls the same way every time.
         if score.is_finite() && best.as_ref().is_none_or(|(top, _, _)| score > *top) {
             best = Some((score, index, key.clone()));
         }
-    }
-    if EXTRA_DIAG {
-        diag_rows.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
-        let top: Vec<&str> = diag_rows.iter().take(6).map(|(_, row)| row.as_str()).collect();
-        extra_diag(&format!(
-            "{champ} lane={lane} team={team} slot={si} seed={:#x} allowed={} spoken={:?} top=[{}]",
-            buyer.seed,
-            diag_rows.len(),
-            spoken
-                .iter()
-                .map(|&index| catalog_name_at(ctx, index).unwrap_or_default())
-                .collect::<Vec<_>>(),
-            top.join(" ")
-        ));
     }
     let (_, index, key) = best?;
     if let Some(seat) = seat {
