@@ -105,6 +105,17 @@ const LINES_Y: usize = 34;
 // A line is as tall as a vanilla row and as far apart.
 const ROW_H: usize = 36;
 const LINE_STRIDE: usize = 38;
+
+// How far [`fit_board`] may go when the lines do not fit: the board up to just
+// under the title (y 15, 32 tall), the first line up to just under the
+// headings, and the lines closed up to a slot and a little apart.
+const MIN_BOARD_Y: usize = 49;
+const MIN_LINES_Y: usize = HEAD_H + 2;
+const MIN_STRIDE: usize = SLOT + 2;
+// The option buttons, which sit under the panel and draw over its foot when
+// game code has moved the panel down, and the room kept above them.
+const OPTION_BUTTONS: &str = "ingame.option_buttons";
+const FOOT_GAP: f32 = 8.0;
 // Where each side's cell starts in a line, after the lane's icon, and inside
 // a cell: the side's bar, the portrait, the name, then the slots.
 const CELL_X: [usize; 2] = [36, 466];
@@ -1453,6 +1464,9 @@ struct Panel {
     ruled: u8,
     // The board changed under what is drawn: draw it again.
     repaint: bool,
+    // The `(board y, first line's y, line stride)` [`fit_board`] last wrote,
+    // `None` for a board as spawned.
+    fitted: Option<(usize, usize, usize)>,
     // Whether the board on screen was spawned with the game's own items
     // described: before that, their icons are guesses.
     spawned_with_cards: Option<bool>,
@@ -1479,6 +1493,7 @@ impl Panel {
             grown_at: 0,
             ruled: 0,
             repaint: false,
+            fitted: None,
             spawned_with_cards: None,
             shown: None,
             shown_for: 0,
@@ -1724,6 +1739,7 @@ fn paint(ctx: &mut StableClient<'_>, board: &Rows) -> bool {
         if !spawned {
             return false;
         }
+        let _ = with(|panel| panel.fitted = None);
         // With the board, not every frame: the heading is a plain label of
         // the layout's, which nothing else writes.
         let title = heading(ctx, TITLE_BOARD);
@@ -1756,9 +1772,79 @@ fn paint(ctx: &mut StableClient<'_>, board: &Rows) -> bool {
         }
     }
 
+    fit_board(ctx, board);
     ctx.ui_set_visible(ROWS_PATH, false);
     ctx.ui_set_visible(HEADER, false);
     true
+}
+
+// Keeps every line inside the room the panel really has. The layout gives it
+// 292px, enough for five lines, but the dark and light designs grow Team
+// Tactics at run time and push this panel down, under the option buttons that
+// stay put (12-09: the fifth line went under the minimap and Auto Camera). So
+// the room is measured, from the panel's top to its bottom or the buttons' top,
+// whichever is higher, every frame; only a change is written.
+fn fit_board(ctx: &mut StableClient<'_>, board: &Rows) {
+    let lines = board
+        .iter()
+        .filter(|cells| cells.iter().any(Option::is_some))
+        .count();
+    if lines == 0 {
+        return;
+    }
+    let Some((_, top, _, height)) = ctx.ui_node_rect(PERSONAL).filter(|rect| rect.3 > 0.0) else {
+        return;
+    };
+    let mut bottom = top + height;
+    if ctx.ui_visible(OPTION_BUTTONS) != Some(false) {
+        if let Some((_, buttons, _, _)) = ctx
+            .ui_node_rect(OPTION_BUTTONS)
+            .filter(|rect| rect.3 > 0.0 && rect.1 > top)
+        {
+            bottom = bottom.min(buttons);
+        }
+    }
+    let room = (bottom - FOOT_GAP - top).max(0.0) as usize;
+    let fit = board_layout(room, lines);
+    if with(|panel| panel.fitted == Some(fit)).unwrap_or(true) {
+        return;
+    }
+    let (board_y, lines_y, stride) = fit;
+    ctx.ui_set_properties(
+        BOARD_PATH,
+        &format!("y: {board_y}px; height: {}px;", lines_y + lines * stride),
+    );
+    let mut line = 0;
+    for (lane, cells) in board.iter().enumerate() {
+        if cells.iter().all(Option::is_none) {
+            continue;
+        }
+        ctx.ui_set_properties(&line_path(lane), &format!("y: {}px;", lines_y + line * stride));
+        line += 1;
+    }
+    log("fit", || format!("room {room}px for {lines} lines -> {fit:?}"));
+    let _ = with(|panel| panel.fitted = Some(fit));
+}
+
+// `(board y, first line's y, line stride)` that end `lines` lines within
+// `room` of the panel's top: the authored layout when it fits; otherwise the
+// board raised toward the title, then the first line toward the headings, then
+// the lines closed up, each only as far as needed and never past its minimum.
+fn board_layout(room: usize, lines: usize) -> (usize, usize, usize) {
+    let end = |board_y: usize, lines_y: usize, stride: usize| {
+        board_y + lines_y + lines.saturating_sub(1) * stride + ROW_H
+    };
+    let (mut board_y, mut lines_y, mut stride) = (BOARD_Y, LINES_Y, LINE_STRIDE);
+    let over = end(board_y, lines_y, stride).saturating_sub(room);
+    board_y -= over.min(BOARD_Y - MIN_BOARD_Y);
+    let over = end(board_y, lines_y, stride).saturating_sub(room);
+    lines_y -= over.min(LINES_Y - MIN_LINES_Y);
+    let over = end(board_y, lines_y, stride).saturating_sub(room);
+    if over > 0 && lines > 1 {
+        let closer = over.div_ceil(lines - 1);
+        stride -= closer.min(LINE_STRIDE - MIN_STRIDE);
+    }
+    (board_y, lines_y, stride)
 }
 
 // Gives the panel back to vanilla: the board out, the game's headings and

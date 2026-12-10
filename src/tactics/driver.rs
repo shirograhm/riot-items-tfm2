@@ -3,14 +3,6 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-// Records the item network the host's item-build detour was handed, for the 5th
-// and 6th item (`super::network_pick`). It is only known once the game first
-// asks for a build, and `network_pick` proves it before every use
-// (`super::network_ready`).
-pub fn record_item_net(agent: usize) {
-    super::NETWORK_AGENT.store(agent as u64, Ordering::Relaxed);
-}
-
 // Kill switch for this half, which does what the stable API cannot:
 // `own_team_only` (it needs the athlete pointer) and the 5th and 6th slots.
 // `hook.rs` installs independently either way.

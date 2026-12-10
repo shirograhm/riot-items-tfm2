@@ -6,8 +6,8 @@
 //! [`MIN_GAMES`]. The lean is that rate's distance from the champion's own,
 //! -1 to 1 at [`FULL_LEAN`]: the same scale as the balance patches' lean
 //! (`crate::patches::leaning`), and it rides alongside it in the same places:
-//! the stable hook's item scores, the 5th/6th items' network pick, and Smart
-//! Builds' choice among stand-ins.
+//! every build slot's score (`item_build_hook::slot_score`) and Smart Builds'
+//! choice among stand-ins.
 //!
 //! Every match is simulated twice (the server's run and the watched one), and
 //! a fold between the two must not change the build. So a lineup keeps the
@@ -18,8 +18,7 @@
 //! The host also sends its table out with everyone's builds
 //! (`crate::multiplayer`, [`wire`]), and a guest's game uses that in place of
 //! its own ([`adopt_host`]). That way a guest that did make a build itself
-//! would make the host's. (The 5th/6th items' network pick stays off in
-//! multiplayer for its own reasons.)
+//! would make the host's.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -44,11 +43,6 @@ const FULL_LEAN: f64 = 0.10;
 // patches' `crate::patches::LEAN_SCORE`, on the scale of `item_build_hook`'s
 // bonuses (a mod final gets 0.5).
 pub(crate) const LEAN_SCORE: f32 = 0.2;
-
-// What the 5th and 6th items' network pick adds at full lean, as a share of how
-// far apart the network puts its candidates: the balance patches'
-// `crate::patches::LEAN_SPREAD`.
-pub(crate) const LEAN_SPREAD: f32 = 0.25;
 
 // Lineups held before [`FROZEN`] starts over: a few hundred matches.
 const FROZEN_MAX: usize = 4096;
@@ -230,8 +224,8 @@ pub(crate) fn for_lineup(side: &[&str], other: &[&str]) -> Option<Arc<Table>> {
     Some(table)
 }
 
-// The table as it stands, for asks a match identity already freezes (the
-// network pick's seat memo).
+// The table as it stands, for asks a match identity already freezes (the 5th
+// and 6th items' seat memo, `tactics::EXTRA_PICKS`).
 pub(crate) fn current() -> Option<Arc<Table>> {
     active().then(published).flatten()
 }

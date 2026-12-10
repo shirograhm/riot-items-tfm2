@@ -1,17 +1,13 @@
-use mod_api_stable::{StableDraftDecision, StableItemBuildContext, StableItemBuildHook};
+use mod_api_stable::{StableItemBuildContext, StableItemBuildHook};
 
 use crate::item_stats::win_rates;
 use crate::{build_config, smart_builds};
 
+// What [`slot_score`] starts a final at: any mod final; a support item on a
+// support that prefers them (Smart Builds rule 9); a heal, shield or buff item
+// on a support that prefers those (rule 17).
 const MOD_ITEM_SCORE_BONUS: f32 = 0.5;
-
-// Bonus for a support item on a support that prefers them (Smart Builds rule
-// 9): above the mod's other items, below the engine's own class picks. The
-// score scale is undocumented, so this is a guess.
 const SUPPORT_ITEM_SCORE_BONUS: f32 = 1.0;
-
-// Bonus for a heal, shield or buff item on a support that prefers those (Smart
-// Builds rule 17).
 const ALLY_AID_ITEM_SCORE_BONUS: f32 = 1.5;
 
 pub struct ConfiguredBuilds;
@@ -25,75 +21,9 @@ impl StableItemBuildHook for ConfiguredBuilds {
         100
     }
 
-    fn score_item(
-        &self,
-        ctx: &StableItemBuildContext<'_>,
-        candidate: usize,
-        base_score: f32,
-    ) -> StableDraftDecision {
-        let decision = self.score_item_inner(ctx, candidate, base_score);
-        if super::build_diag::ENABLED {
-            let added = match decision {
-                StableDraftDecision::Add(amount) => Some(amount),
-                _ => None,
-            };
-            super::build_diag::scored(ctx, candidate, base_score, added);
-        }
-        decision
-    }
-
+    // Game 0.8.0 never calls `score_item`, so every slot's pick is made here
+    // ([`repick_build`]).
     fn decide_build(&self, ctx: &StableItemBuildContext<'_>) -> Vec<usize> {
-        let build = self.decide_build_inner(ctx);
-        super::build_diag::decided(ctx, &build);
-        build
-    }
-}
-
-impl ConfiguredBuilds {
-    fn score_item_inner(
-        &self,
-        ctx: &StableItemBuildContext<'_>,
-        candidate: usize,
-        base_score: f32,
-    ) -> StableDraftDecision {
-        let _probe = crate::perf::Probe::start(crate::perf::Section::ScoreItem);
-        let Some(key) = ctx.item_key(candidate) else {
-            return StableDraftDecision::Pass;
-        };
-        // Nudge by the item's balance patches, so how often it is built follows
-        // its nerfs and buffs, and by how this champion has done with it.
-        let lean = crate::patches::leaning(key) * crate::patches::LEAN_SCORE
-            + win_rates::lean(lineup_table(ctx).as_deref(), ctx.champion_key(), key)
-                * win_rates::LEAN_SCORE;
-        // Items the engine already wants keep its ranking, plus the patch lean.
-        if base_score > 0.0 {
-            return if lean == 0.0 {
-                StableDraftDecision::Pass
-            } else {
-                StableDraftDecision::Add(lean)
-            };
-        }
-        // Boots reach a build only through Smart Builds' boots rule, never the
-        // ranking.
-        if !crate::strategy_ui::is_mod_final_item(key) || smart_builds::is_boots(key) {
-            return StableDraftDecision::Pass;
-        }
-        // Only push items the champion could keep under the Smart Builds rules,
-        // so mages are not pushed into Death's Dance.
-        let fit = champion_fit(ctx);
-        if smart_builds::Budget::empty(fit).rejects(key).is_some() {
-            return StableDraftDecision::Pass;
-        }
-        if fit.is_preferred_aid_item(key) {
-            return StableDraftDecision::Add(ALLY_AID_ITEM_SCORE_BONUS + lean);
-        }
-        if fit.is_preferred_support_item(key) {
-            return StableDraftDecision::Add(SUPPORT_ITEM_SCORE_BONUS + lean);
-        }
-        StableDraftDecision::Add(MOD_ITEM_SCORE_BONUS + lean)
-    }
-
-    fn decide_build_inner(&self, ctx: &StableItemBuildContext<'_>) -> Vec<usize> {
         let _probe = crate::perf::Probe::start(crate::perf::Section::StableBuildHook);
         let base = ctx.base_build();
         // `ctx.team()` is only a 0/1 side index, so this hook cannot tell the
@@ -137,7 +67,9 @@ impl ConfiguredBuilds {
             build
         }
     }
+}
 
+impl ConfiguredBuilds {
     // Not team-gated: a build applies to whoever plays the champion, enemies
     // included, unless `own_team_only` is on.
     fn configured_build(
@@ -172,8 +104,8 @@ fn is_selectable_final(ctx: &StableItemBuildContext<'_>, index: usize) -> bool {
         .is_some_and(|tier| tier >= SELECTABLE_FINAL_TIER)
 }
 
-// Game 0.8.0 never calls `score_item` (`build-diag.log`, 12-09: 400 builds, 0
-// calls), so the engine's builds are its own narrow picks, the six classic
+// Game 0.8.0 never calls `score_item` (measured 12-09: 400 builds, 0 calls),
+// so the engine's builds are its own narrow picks, the six classic
 // radiants over and over and often one twice. The mod picks instead: every
 // slot that is not the player's pin is chosen by [`ranked_pick`], in order, and
 // the engine's item only stands when nothing can be picked. The Smart Builds
@@ -256,10 +188,8 @@ fn mod_copy_index(ctx: &StableItemBuildContext<'_>, key: &str) -> Option<usize> 
 // and support preferences open.
 const PICK_SPREAD: f32 = 0.45;
 
-// The best final for the next open slot of `build`, scored as `score_item`
-// scored the mod's items for the engine before 0.8.0: the aid and support
-// preferences, then the patch and win-rate leans, plus a spread fixed by the
-// match's lineup ([`pick_spread`]). Only finals the champion's Smart Builds fit
+// The best final for the next open slot of `build` by [`slot_score`], with the
+// spread fixed by the match's lineup ([`lineup_seed`]). Only finals the champion's Smart Builds fit
 // accepts beside what `build` already holds; never boots (rule 7 places
 // those), never an item no athlete can buy.
 fn ranked_pick(ctx: &StableItemBuildContext<'_>, build: &[usize]) -> Option<usize> {
@@ -299,16 +229,7 @@ fn ranked_pick(ctx: &StableItemBuildContext<'_>, build: &[usize]) -> Option<usiz
         if replaced && keys.get(index + 1..).is_some_and(|rest| rest.contains(&key)) {
             continue;
         }
-        let preference = if fit.is_preferred_aid_item(key) {
-            ALLY_AID_ITEM_SCORE_BONUS
-        } else if fit.is_preferred_support_item(key) {
-            SUPPORT_ITEM_SCORE_BONUS
-        } else {
-            MOD_ITEM_SCORE_BONUS
-        };
-        let lean = crate::patches::leaning(key) * crate::patches::LEAN_SCORE
-            + win_rates::lean(table.as_deref(), ctx.champion_key(), key) * win_rates::LEAN_SCORE;
-        let score = preference + lean + pick_spread(seed, key);
+        let score = slot_score(fit, ctx.champion_key(), key, table.as_deref(), seed);
         if !score.is_finite() {
             continue;
         }
@@ -319,15 +240,38 @@ fn ranked_pick(ctx: &StableItemBuildContext<'_>, build: &[usize]) -> Option<usiz
     best.map(|(index, _)| index)
 }
 
+// How much a final is wanted in one build slot, the same for all six: the aid
+// and support preferences, then the patch and win-rate leans, plus the spread
+// `seed` fixes. The first four slots are scored here by [`ranked_pick`], the
+// 5th and 6th by the buy detour (`tactics::ranked_extra_pick`).
+pub(crate) fn slot_score(
+    fit: smart_builds::Fit,
+    champion: &str,
+    key: &str,
+    table: Option<&win_rates::Table>,
+    seed: u64,
+) -> f32 {
+    let preference = if fit.is_preferred_aid_item(key) {
+        ALLY_AID_ITEM_SCORE_BONUS
+    } else if fit.is_preferred_support_item(key) {
+        SUPPORT_ITEM_SCORE_BONUS
+    } else {
+        MOD_ITEM_SCORE_BONUS
+    };
+    let lean = crate::patches::leaning(key) * crate::patches::LEAN_SCORE
+        + win_rates::lean(table, champion, key) * win_rates::LEAN_SCORE;
+    preference + lean + pick_spread(seed, key)
+}
+
 // FNV-1a, spelled out rather than std's hasher so every build of the mod, and
 // every player in a multiplayer room, spreads a lineup the same way.
-fn fnv(hash: u64, bytes: &[u8]) -> u64 {
+pub(crate) fn fnv(hash: u64, bytes: &[u8]) -> u64 {
     bytes.iter().fold(hash, |hash, &byte| {
         (hash ^ byte as u64).wrapping_mul(0x0000_0100_0000_01b3)
     })
 }
 
-const FNV_START: u64 = 0xcbf2_9ce4_8422_2325;
+pub(crate) const FNV_START: u64 = 0xcbf2_9ce4_8422_2325;
 
 // What fixes one player's spread: their side, lane and champion, and both
 // lineups. The same match decided twice (server pre-sim, then the live replay)

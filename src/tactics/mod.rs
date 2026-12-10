@@ -1425,10 +1425,8 @@ fn tactics_post_update(client: &mut StableClient<'_>, in_game: bool) {
 
 // Server start, from `driver::on_server_start`.
 fn tactics_on_server_start() {
-    // Session boundary: the item network belongs to the save that was just
-    // left, and its picks were made for that save's matches.
-    NETWORK_AGENT.store(0, Ordering::Relaxed);
-    network_picks_forget();
+    // Session boundary: the 5th and 6th picks were made for the save just left.
+    extra_picks_forget();
     install_replace_4th();
     install_launcher_hook();
     install_seed_ctor_hook();
@@ -1631,59 +1629,6 @@ unsafe fn wr_u64(p: usize, v: u64) {
     std::ptr::write_unaligned(p as *mut u64, v);
 }
 
-// The item network's scorer, called directly for the 5th and 6th item
-// (`network_pick`): rcx net, rdx lineup ([rdx+lane*8] the champion, +0x28 on
-// the five enemies with 9999 for nobody, [rdx+0x50] the lane, which panics
-// above 4), r8/r9 the build slice, [rsp+0x20] a noise flag; xmm0 the score.
-//
-// Found as the scoring callee of the beam search the hook.rs target calls. A
-// sibling function trains the weights, so a score is only good when it was
-// asked for (`NETWORK_PICKS`).
-// 0.8.0: 0x1684510 (1106 bytes; 0.8.0-beta: 0x1a24c10, 1090), the only function that names the five
-// features) takes a new argument list (rcx, rdx a count it allocates rdx*4
-// bytes for, r8d a flag, r9 the lineup, the build slice on the stack) and
-// was NOT migrated: `ItemNetFn` is 0.7.4's. The prologue below is 0.7.4's
-// (`sub rsp,0xd8`; the beta's is 0xa8), so `itemnet_addr_valid` fails on
-// purpose and the 5th/6th picks fall back to a rule-accepted final.
-const ITEMNET_FORWARD_RVA: usize = 0x1684510; // 0.8.0, contract NOT migrated (0.8.0-beta: 0x1a24c10, 0.7.4: 0x18cb070)
-// The eight pushes and `sub rsp, 0xd8`. The pushes alone open thousands of
-// functions; the frame size is what makes a stale address fail this.
-const ITEMNET_FORWARD_PROLOGUE: [u8; 19] = [
-    0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x53, 0x48, 0x81, 0xec, 0xd8,
-    0x00, 0x00, 0x00,
-];
-type ItemNetFn = unsafe extern "C" fn(usize, usize, *const u64, u64, u8) -> f32;
-// The agent `hook::detour` was last handed, exactly as it came: the network
-// the 5th and 6th item are scored with ([`network_pick`]), which proves it
-// before every pick ([`network_ready`]).
-static NETWORK_AGENT: AtomicU64 = AtomicU64::new(0);
-// Most weights [`network_ready`] accepts. The network has 16384.
-const NETWORK_WEIGHTS_MAX: usize = 1 << 20;
-// Whether `net` can be handed to `itemnet_forward`: a readable weight array of
-// the length the network states. The function bounds-checks every index against
-// that count itself.
-unsafe fn network_ready(net: usize) -> bool {
-    if net < 0x10000 || !readable(net, 0x20) {
-        return false;
-    }
-    let weights = rd_u64(net + 0x8) as usize;
-    let count = rd_u64(net + 0x10) as usize;
-    weights >= 0x10000 && (1..=NETWORK_WEIGHTS_MAX).contains(&count) && readable(weights, count * 4)
-}
-static ITEMNET_VALID: AtomicU64 = AtomicU64::new(0); // 0 = unchecked, 1 = valid, 2 = invalid
-unsafe fn itemnet_addr_valid() -> bool {
-    match ITEMNET_VALID.load(Ordering::Relaxed) {
-        1 => return true,
-        2 => return false,
-        _ => {}
-    }
-    let fa = exe_base_addr() + ITEMNET_FORWARD_RVA;
-    let len = ITEMNET_FORWARD_PROLOGUE.len();
-    let ok = readable(fa, len)
-        && std::slice::from_raw_parts(fa as *const u8, len) == ITEMNET_FORWARD_PROLOGUE.as_slice();
-    ITEMNET_VALID.store(if ok { 1 } else { 2 }, Ordering::Relaxed);
-    ok
-}
 const SHADOW_CALL_NAMES: bool = true; // gate on the name getter shadow-calls (an AV risk)
 
 // A start offset spread deterministically by champion name (FNV-1a), so a
@@ -2090,12 +2035,13 @@ struct Buyer {
     seed: u64,
 }
 
-// The automatic 5th and 6th item: the final the game's item network wants most
-// on top of the build ([`network_pick`]), held to Smart Builds, with rule 17
-// supports asked about their preferred items first. Without the network, the
-// first final the rules accept from a champion-spread start, then any final;
-// never one in `taken` or the later pins `reserved`, and no starter item when
-// `first_pinned`.
+// The automatic 5th and 6th item, scored as the first four are
+// (`item_build_hook::slot_score`, which is how `ranked_pick` fills them): the
+// best final the Smart Builds rules allow beside the whole build, including
+// rule 6 (these slots are past the first two, where an early item goes). Never
+// one in `taken` or the later pins `reserved`, and no starter item when
+// `first_pinned`. With no final allowed, any final but a jungle item off the
+// jungle or a starter behind a pinned first slot.
 unsafe fn auto_extra_pick(
     ctx: usize,
     buyer: Buyer,
@@ -2105,12 +2051,9 @@ unsafe fn auto_extra_pick(
     reserved: &[u64],
     first_pinned: bool,
 ) -> Option<u64> {
-    // `taken` stays the build in slot order, for the network; everything else
-    // works from the whole build, pins still to come included.
+    // Everything works from the whole build, pins still to come included.
     let spoken = [taken, reserved].concat();
-    // What the champion may hold at all, toggle or not: the engine only offers
-    // finals matching the champion's tags, and these slots are picked on its
-    // behalf (as in `item_build_hook::score_item`).
+    // What the champion may hold at all, as in `item_build_hook::ranked_pick`.
     let fit = crate::smart_builds::fit(champ, crate::build_config::role_for_champion(champ));
     let suits = crate::smart_builds::Budget::empty(fit);
     // The build-wide rules too; a pinned first slot rules out the jungle and
@@ -2121,36 +2064,14 @@ unsafe fn auto_extra_pick(
         fit
     };
     let budget = spent_budget(ctx, rule_fit, &spoken);
-    // Rule 6 too: these slots are past the first two, where an early item
-    // goes (supports are exempt).
     let allowed = |candidate: &str| {
         suits.rejects(candidate).is_none()
+            && budget.suits_champion(candidate)
             && budget.rejects(candidate).is_none()
             && fit.fits_slot(candidate, si)
     };
-    // Rule 17: a support that looks to the heal, shield and buff items first
-    // takes these slots from them while one is left, by the network among those
-    // alone, as a preference.
-    let aid_first = |candidate: &str| fit.is_preferred_aid_item(candidate) && allowed(candidate);
-    let preferred = if fit.prefers_aid_items() {
-        network_pick(ctx, buyer, champ, si, taken, &spoken, &aid_first)
-            .inspect(|_| picked_by("network, heal/shield/buff items first"))
-            .or_else(|| {
-                pick_candidate(ctx, u64::MAX, &spoken, champ, &aid_first)
-                    .inspect(|_| picked_by("first heal/shield/buff item the rules allow"))
-            })
-    } else {
-        None
-    };
-    preferred
-        .or_else(|| {
-            network_pick(ctx, buyer, champ, si, taken, &spoken, &allowed)
-                .inspect(|_| picked_by("network"))
-        })
-        .or_else(|| {
-            pick_candidate(ctx, u64::MAX, &spoken, champ, &allowed)
-                .inspect(|_| picked_by("first the rules allow"))
-        })
+    ranked_extra_pick(ctx, buyer, champ, si, &spoken, fit, &allowed)
+        .inspect(|_| picked_by("ranked, as the first four"))
         // Last resort: any final, but never a jungle item off the jungle or a
         // starter item behind a pinned first slot.
         .or_else(|| {
@@ -2161,67 +2082,55 @@ unsafe fn auto_extra_pick(
         })
 }
 
-// What the item network's lineup table holds for a seat nobody is in.
-const NET_NO_CHAMPION: u64 = 9999;
+// The 5th and 6th picks so far, `(seed, team, lane, slot)` -> item key. A
+// match is played more than once (in the background, then on screen) and the
+// win-rate and patch leans can move in between, so a seat keeps its first
+// answer or the watched match drifts from the recorded one.
+static EXTRA_PICKS: Mutex<Option<HashMap<(u64, u64, u64, u64), String>>> = Mutex::new(None);
 
-// The network's picks so far, `(seed, team, lane, slot)` -> item key. The
-// network keeps training and a match is played more than once (in the
-// background, then on screen), so a seat keeps its first answer or the watched
-// match drifts from the recorded one.
-static NETWORK_PICKS: Mutex<Option<HashMap<(u64, u64, u64, u64), String>>> = Mutex::new(None);
-
-// Seats [`NETWORK_PICKS`] holds before it starts over: about eight hundred
+// Seats [`EXTRA_PICKS`] holds before it starts over: about eight hundred
 // matches of ten athletes and two slots.
-const NETWORK_PICKS_MAX: usize = 16384;
+const EXTRA_PICKS_MAX: usize = 16384;
 
-fn network_pick_recall(seat: (u64, u64, u64, u64)) -> Option<String> {
-    let picks = NETWORK_PICKS.lock().unwrap_or_else(|e| e.into_inner());
+fn extra_pick_recall(seat: (u64, u64, u64, u64)) -> Option<String> {
+    let picks = EXTRA_PICKS.lock().unwrap_or_else(|e| e.into_inner());
     picks.as_ref()?.get(&seat).cloned()
 }
 
-fn network_pick_remember(seat: (u64, u64, u64, u64), item: String) {
-    let mut guard = NETWORK_PICKS.lock().unwrap_or_else(|e| e.into_inner());
+fn extra_pick_remember(seat: (u64, u64, u64, u64), item: String) {
+    let mut guard = EXTRA_PICKS.lock().unwrap_or_else(|e| e.into_inner());
     let picks = guard.get_or_insert_with(HashMap::new);
-    if picks.len() >= NETWORK_PICKS_MAX {
+    if picks.len() >= EXTRA_PICKS_MAX {
         picks.clear();
     }
     picks.entry(seat).or_insert(item);
 }
 
 // Drops every remembered pick: another save's matches reuse seeds.
-fn network_picks_forget() {
-    *NETWORK_PICKS.lock().unwrap_or_else(|e| e.into_inner()) = None;
+fn extra_picks_forget() {
+    *EXTRA_PICKS.lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
-// The final the game's item network scores highest as this athlete's next item,
-// among those `allowed` and not in `spoken`; `None` when it cannot be asked. A
-// seat keeps its first answer ([`NETWORK_PICKS`]).
-//
-// One step of the engine's own beam search, but over Smart Builds' candidates,
-// with only this champion in the lineup (the two enemy features sit out) and no
-// boots in the build shown (the network has never seen a pair).
-unsafe fn network_pick(
+// The final scored highest for this athlete's slot `si` by
+// `item_build_hook::slot_score`, among the mod's finals that are `allowed` and
+// not in `spoken`; never boots (the boots rule places those). The spread is
+// fixed by the match seed, side, lane and champion, so a match's two runs agree
+// and the league does not converge on one item; a seat keeps its first answer
+// ([`EXTRA_PICKS`]).
+unsafe fn ranked_extra_pick(
     ctx: usize,
     buyer: Buyer,
     champ: &str,
     si: usize,
-    taken: &[u64],
     spoken: &[u64],
+    fit: crate::smart_builds::Fit,
     allowed: &dyn Fn(&str) -> bool,
 ) -> Option<u64> {
-    // Never in multiplayer: the network is the host server's and keeps
-    // training, so a guest's game could not ask it the same question.
-    if crate::multiplayer::active() {
-        return None;
-    }
-    // The network indexes a five-entry table with the lane and panics past it.
-    let lane = (safe_read_u64(buyer.athlete + O_ATHLETE_POS)? & 0xffff_ffff) as usize;
-    if lane >= 5 {
-        return None;
-    }
-    let team = safe_read_u64(buyer.athlete + O_ATHLETE_TEAM)?;
-    let seat = (buyer.seed != 0).then_some((buyer.seed, team, lane as u64, si as u64));
-    if let Some(item) = seat.and_then(network_pick_recall) {
+    let lane = safe_read_u64(buyer.athlete + O_ATHLETE_POS)
+        .map_or(u64::MAX, |pos| pos & 0xffff_ffff);
+    let team = safe_read_u64(buyer.athlete + O_ATHLETE_TEAM).unwrap_or(u64::MAX);
+    let seat = (buyer.seed != 0).then_some((buyer.seed, team, lane, si as u64));
+    if let Some(item) = seat.and_then(extra_pick_recall) {
         // Held to the rules and the build as they are now: a pin added since
         // may have taken the item, or the slot before it.
         if allowed(&item) {
@@ -2233,36 +2142,22 @@ unsafe fn network_pick(
         }
     }
 
-    let net = NETWORK_AGENT.load(Ordering::Relaxed) as usize;
-    // Once per pick, not per candidate: `network_ready` is two `VirtualQuery`
-    // calls, and a pick scores every final there is.
-    if !itemnet_addr_valid() || !network_ready(net) {
-        return None;
-    }
-    let champion = crate::build_config::champion_roster_index(champ)? as u64;
-    let mut lineup = [NET_NO_CHAMPION; 11];
-    lineup[lane] = champion;
-    lineup[10] = lane as u64;
-    let mut build: Vec<u64> = taken
-        .iter()
-        .copied()
-        .filter(|&index| !buy_is_boots(ctx, index))
-        .collect();
-    build.push(0);
-    let last = build.len() - 1;
+    use crate::hooks::item_build_hook::{fnv, slot_score, FNV_START};
+    let mut seed = fnv(FNV_START, &buyer.seed.to_le_bytes());
+    seed = fnv(seed, &team.to_le_bytes());
+    seed = fnv(seed, &lane.to_le_bytes());
+    seed = fnv(seed, champ.as_bytes());
+    let table = crate::item_stats::win_rates::current();
 
-    let forward: ItemNetFn = core::mem::transmute(exe_base_addr() + ITEMNET_FORWARD_RVA);
-    let mut scored: Vec<(f32, u64, String)> = Vec::new();
-    // From a start spread by champion, like every other walk of this list: a
-    // network with nothing to say yet scores every build the same, and would
-    // otherwise hand the whole league the first final in it.
-    let candidates = auto_cands();
-    let start = champ_spread(champ, candidates.len());
-    for step in 0..candidates.len() {
-        let Some(key) = item_id_to_key(candidates[(start + step) % candidates.len()]) else {
+    let mut best: Option<(f32, u64, String)> = None;
+    for &id in auto_cands().iter() {
+        let Some(key) = item_id_to_key(id) else {
             continue;
         };
-        if !allowed(&key) {
+        if !crate::strategy_ui::is_mod_final_item(&key)
+            || crate::smart_builds::is_boots(&key)
+            || !allowed(&key)
+        {
             continue;
         }
         let Some(index) = scan_idx_cached(ctx, key.as_bytes()) else {
@@ -2271,48 +2166,15 @@ unsafe fn network_pick(
         if spoken.contains(&index) {
             continue;
         }
-        build[last] = index;
-        let score = forward(
-            net,
-            lineup.as_ptr() as usize,
-            build.as_ptr(),
-            build.len() as u64,
-            0,
-        );
-        if score.is_finite() {
-            scored.push((score, index, key));
-        }
-    }
-    // What the save's item balance patches have made of each item, as a share
-    // of how far apart the network puts these candidates
-    // ([`crate::patches::LEAN_SPREAD`]): a nudge between items it rates alike,
-    // and nothing while it rates them all the same. Only among the candidates
-    // the rules allowed above.
-    let (low, high) = scored
-        .iter()
-        .fold((f32::INFINITY, f32::NEG_INFINITY), |(low, high), (score, _, _)| {
-            (low.min(*score), high.max(*score))
-        });
-    let spread = (high - low).max(0.0);
-    // How this champion has done with each item, likewise
-    // ([`crate::item_stats::win_rates`]); the seat memo above keeps a match's
-    // two runs on one answer.
-    let results = crate::item_stats::win_rates::current();
-    let mut best: Option<(f32, u64, String)> = None;
-    for (score, index, key) in scored {
-        let score = score
-            + crate::patches::leaning(&key) * crate::patches::LEAN_SPREAD * spread
-            + crate::item_stats::win_rates::lean(results.as_deref(), champ, &key)
-                * crate::item_stats::win_rates::LEAN_SPREAD
-                * spread;
+        let score = slot_score(fit, champ, &key, table.as_deref(), seed);
         // The first of equals wins, so a tie falls the same way every time.
-        if best.as_ref().is_none_or(|(top, _, _)| score > *top) {
+        if score.is_finite() && best.as_ref().is_none_or(|(top, _, _)| score > *top) {
             best = Some((score, index, key));
         }
     }
     let (_, index, key) = best?;
     if let Some(seat) = seat {
-        network_pick_remember(seat, key);
+        extra_pick_remember(seat, key);
     }
     Some(index)
 }
