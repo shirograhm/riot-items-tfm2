@@ -2,7 +2,7 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, heal_shield_power, is_monster, item_counts, percent_of, upgrade_carry, ItemMeta,
+    apply_config, heal_shield_power, item_counts, percent_of, upgrade_carry, ItemMeta, JungleKills,
     ProcQueue,
 };
 
@@ -27,6 +27,8 @@ pub struct FeralFlare {
     // What carries the stacks into an upgrade.
     carry: upgrade_carry::StackCarry,
     procs: ProcQueue,
+    // Monster kills, which `on_kill` never sees.
+    jungle_kills: JungleKills,
 }
 
 impl FeralFlare {
@@ -49,6 +51,7 @@ impl FeralFlare {
             feral_stacks: 0,
             carry: upgrade_carry::StackCarry::default(),
             procs: ProcQueue::new(),
+            jungle_kills: JungleKills::default(),
         }
     }
 
@@ -207,8 +210,13 @@ impl StableItem for FeralFlare {
         heal_shield_power::unraised(|| ctx.heal(caster, caster, heal));
     }
 
-    // Lands the on-hit damage whose delay has run out.
+    // A stack for each monster killed (`JungleKills`: the host calls an item's
+    // `on_kill` for champion kills only), and lands the on-hit damage whose
+    // delay has run out.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        for _ in 0..self.jungle_kills.take(ctx, player) {
+            self.add_stack();
+        }
         self.carry_stacks(ctx, player);
         // The Feral stacks, for the number on the item's icon.
         item_counts::note(ctx, player, self.meta.key, self.feral_stacks as u64);
@@ -223,12 +231,11 @@ impl StableItem for FeralFlare {
         _entity: usize,
         victim: usize,
     ) {
-        let Some(victim_ref) = ctx.get_entity(victim) else {
-            return;
-        };
-        // Champion kills and monster kills both stack; minions do not, which is
-        // what `is_monster` rules out on top of champions and towers.
-        if victim_ref.is_champion() || is_monster(&victim_ref) {
+        // Champion kills stack here; monster kills in `update`.
+        if ctx
+            .get_entity(victim)
+            .is_some_and(|victim_ref| victim_ref.is_champion())
+        {
             self.add_stack();
         }
     }

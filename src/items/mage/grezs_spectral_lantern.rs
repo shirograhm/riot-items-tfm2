@@ -2,8 +2,8 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, heal_shield_power, is_monster, item_counts, percent_of, upgrade_carry, ItemMeta,
-    ProcQueue,
+    apply_config, champion_of, heal_shield_power, is_monster, item_counts, percent_of,
+    upgrade_carry, ItemMeta, JungleKills, ProcQueue,
 };
 
 // The upgrade line the drained power is noted under (`crate::upgrade_carry`),
@@ -32,6 +32,8 @@ pub struct GrezsSpectralLantern {
     // Whether this instance has taken over the power of the item it replaced.
     inherited: bool,
     procs: ProcQueue,
+    // Monster kills, which `on_kill` never sees.
+    jungle_kills: JungleKills,
 }
 
 impl GrezsSpectralLantern {
@@ -52,6 +54,7 @@ impl GrezsSpectralLantern {
             noted_power: 0,
             inherited: false,
             procs: ProcQueue::new(),
+            jungle_kills: JungleKills::default(),
         }
     }
 
@@ -249,8 +252,18 @@ impl StableItem for GrezsSpectralLantern {
         heal_shield_power::unraised(|| ctx.heal(caster, caster, heal));
     }
 
-    // Lands the Butcher bonus whose delay has run out.
+    // Drains for each monster killed (`JungleKills`: the host calls an item's
+    // `on_kill` for champion kills only), and lands the Butcher bonus whose
+    // delay has run out.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        let kills = self.jungle_kills.take(ctx, player);
+        if kills > 0 {
+            if let Some(champion) = champion_of(ctx, player) {
+                for _ in 0..kills {
+                    self.drain(ctx, champion);
+                }
+            }
+        }
         self.carry_power(ctx, player);
         // The Ability Power drained, for the number on the item's icon.
         item_counts::note(ctx, player, self.meta.key, self.drained_power as u64);
@@ -265,12 +278,11 @@ impl StableItem for GrezsSpectralLantern {
         entity: usize,
         victim: usize,
     ) {
-        let Some(victim_ref) = ctx.get_entity(victim) else {
-            return;
-        };
-        // Champion and monster kills drain; minions do not, which is what
-        // `is_monster` rules out on top of champions and towers.
-        if victim_ref.is_champion() || is_monster(&victim_ref) {
+        // Champion kills drain here; monster kills in `update`.
+        if ctx
+            .get_entity(victim)
+            .is_some_and(|victim_ref| victim_ref.is_champion())
+        {
             self.drain(ctx, entity);
         }
     }

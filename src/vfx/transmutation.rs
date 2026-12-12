@@ -62,18 +62,17 @@ fn ring_for(monster: &StableEntity<'_, '_>) -> &'static str {
 }
 
 impl Transmutation {
-    // The buff, on a monster kill; another kill starts its time over.
-    pub(crate) fn on_kill(
+    // The buff, on `kills` new monster kills (`crate::JungleKills`, from the
+    // holder's `update`: an item's `on_kill` never sees a monster); another
+    // kill starts its time over.
+    pub(crate) fn on_monster_kills(
         &self,
         ctx: &mut StableSim<'_>,
         entity: usize,
-        victim: usize,
+        kills: u64,
         numbers: &TransmutationNumbers,
     ) {
-        if !ctx
-            .get_entity(victim)
-            .is_some_and(|victim_ref| is_monster(&victim_ref))
-        {
+        if kills == 0 {
             return;
         }
         refresh_buff(

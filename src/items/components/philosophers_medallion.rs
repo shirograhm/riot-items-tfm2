@@ -1,5 +1,5 @@
 use crate::config::ItemConfig;
-use crate::{apply_config, Transmutation, TransmutationNumbers};
+use crate::{apply_config, champion_of, JungleKills, Transmutation, TransmutationNumbers};
 use mod_api_stable::*;
 
 // Philosopher's Medallion: Hunter's Talisman's step up to Philosopher's Stone,
@@ -17,6 +17,7 @@ pub struct PhilosophersMedallion {
     effect_burn_damage_cap: usize,
     // Non-vital stats (internals)
     transmutation: Transmutation,
+    jungle_kills: JungleKills,
 }
 
 impl Default for PhilosophersMedallion {
@@ -33,6 +34,7 @@ impl Default for PhilosophersMedallion {
             effect_burn_damage_cap: 100,
             // Non-vital stats (internals)
             transmutation: Transmutation::default(),
+            jungle_kills: JungleKills::default(),
         }
     }
 }
@@ -111,7 +113,15 @@ impl StableItem for PhilosophersMedallion {
         self.transmutation.clear();
     }
 
+    // Monster kills are counted here (`JungleKills`): the host calls an item's
+    // `on_kill` for champion kills only.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        let kills = self.jungle_kills.take(ctx, player);
+        if let Some(champion) = champion_of(ctx, player) {
+            let numbers = self.transmutation_numbers();
+            self.transmutation
+                .on_monster_kills(ctx, champion, kills, &numbers);
+        }
         self.transmutation.update(ctx, player);
     }
 
@@ -128,18 +138,6 @@ impl StableItem for PhilosophersMedallion {
         let numbers = self.transmutation_numbers();
         self.transmutation
             .on_attack(ctx, caster, target, *damage, attack_type, &numbers);
-    }
-
-    fn on_kill(
-        &mut self,
-        ctx: &mut StableSim<'_>,
-        _rng_seed: u64,
-        _player: usize,
-        entity: usize,
-        victim: usize,
-    ) {
-        let numbers = self.transmutation_numbers();
-        self.transmutation.on_kill(ctx, entity, victim, &numbers);
     }
 
     fn tags(&self) -> Vec<ItemTagV1> {

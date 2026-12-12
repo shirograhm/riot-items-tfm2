@@ -281,6 +281,13 @@ const PERSONAL_PATH: &str = "main.contents.strategy.personal";
 // tab; re-shown every frame the Builds tab is up.
 const ITEM_INFO_BTN: &str = "main.contents.strategy.item_info_btn";
 
+// The Team tab's "Tactic Guide" button (0.8.0), authored at the same x/y/size as
+// `ITEM_INFO_BTN` and after it, so it paints over it. Game code shows it every
+// frame it believes the Team tab is up (0.8.0: 0x2462180), and it never hears of
+// the Builds tab, so it is hidden every frame Builds is showing. No restore on
+// leaving: the game re-asserts it on its next frame.
+const GUIDE_BTN: &str = "main.contents.strategy.guide_btn";
+
 // The content panels hidden while the Builds tab is up: the Personal rows'
 // portrait tooltips are drawn outside this subtree and cannot be covered, and
 // `#sub1`-`#sub3` would show around the edges. `#sub4` stays (see
@@ -3033,6 +3040,7 @@ fn open_editor(ctx: &mut StableClient<'_>, entries: &[ListEntry]) {
         ctx.ui_set_visible(panel, false);
     }
     ctx.ui_set_visible(ITEM_INFO_BTN, true);
+    ctx.ui_set_visible(GUIDE_BTN, false);
     keep_matchup(ctx);
 
     // A tick from a previous visit is not a statement about this one: the
@@ -4116,6 +4124,7 @@ impl StableExtension for StrategyPicker {
         // which is never Builds, and `post_update` runs after it.
         if with_state(|state| state.showing).unwrap_or(false) {
             ctx.ui_set_visible(ITEM_INFO_BTN, true);
+            ctx.ui_set_visible(GUIDE_BTN, false);
             keep_matchup(ctx);
             sync_filter(ctx);
             sync_list_search(ctx);

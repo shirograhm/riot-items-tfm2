@@ -2,7 +2,7 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, is_monster, item_counts, upgrade_carry, ItemMeta, Transmutation,
+    apply_config, champion_of, item_counts, upgrade_carry, ItemMeta, JungleKills, Transmutation,
     TransmutationNumbers,
 };
 
@@ -41,6 +41,8 @@ pub struct PhilosophersStone {
     cinderhulk_stacks: usize,
     // What carries the stacks into an upgrade.
     carry: upgrade_carry::StackCarry,
+    // Monster kills, which `on_kill` never sees.
+    jungle_kills: JungleKills,
 }
 
 impl PhilosophersStone {
@@ -67,6 +69,7 @@ impl PhilosophersStone {
             transmutation: Transmutation::default(),
             cinderhulk_stacks: 0,
             carry: upgrade_carry::StackCarry::default(),
+            jungle_kills: JungleKills::default(),
         }
     }
 
@@ -233,7 +236,21 @@ impl StableItem for PhilosophersStone {
         );
     }
 
+    // Monster kills are counted here (`JungleKills`): the host calls an item's
+    // `on_kill` for champion kills only. Each grows Cinderhulk and starts
+    // Transmutation's buff over.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        let kills = self.jungle_kills.take(ctx, player);
+        if kills > 0 {
+            if let Some(champion) = champion_of(ctx, player) {
+                let numbers = self.transmutation_numbers();
+                self.transmutation
+                    .on_monster_kills(ctx, champion, kills, &numbers);
+                for _ in 0..kills {
+                    self.grow(ctx, champion);
+                }
+            }
+        }
         self.carry_stacks(ctx, player);
         // The maximum health Cinderhulk has granted, in percent, for the
         // number on the item's icon.
@@ -265,14 +282,11 @@ impl StableItem for PhilosophersStone {
         entity: usize,
         victim: usize,
     ) {
-        let numbers = self.transmutation_numbers();
-        self.transmutation.on_kill(ctx, entity, victim, &numbers);
-        let Some(victim_ref) = ctx.get_entity(victim) else {
-            return;
-        };
-        // Champion and monster kills grow; minions do not, which is what
-        // `is_monster` rules out on top of champions and towers.
-        if victim_ref.is_champion() || is_monster(&victim_ref) {
+        // Champion kills grow here; monster kills in `update`.
+        if ctx
+            .get_entity(victim)
+            .is_some_and(|victim_ref| victim_ref.is_champion())
+        {
             self.grow(ctx, entity);
         }
     }
