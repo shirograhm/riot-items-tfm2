@@ -24,6 +24,7 @@ pub(crate) use utils::elapsed::Elapsed;
 pub(crate) use utils::heal_watch::{HealWatch, SelfCastWatch};
 pub(crate) use utils::immobilize_watch::ImmobilizeWatch;
 pub(crate) use utils::item_meta::ItemMeta;
+pub(crate) use utils::jungle_kills::{champion_of, JungleKills};
 pub(crate) use utils::proc_queue::ProcQueue;
 pub(crate) use utils::shared_riches::SharedRiches;
 // Re-exported under their old names, so paths like `crate::config::ItemConfig`

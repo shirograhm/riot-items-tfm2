@@ -10,6 +10,7 @@ pub(crate) mod heal_shield_power;
 pub(crate) mod heal_watch;
 pub(crate) mod immobilize_watch;
 pub(crate) mod item_meta;
+pub(crate) mod jungle_kills;
 pub(crate) mod match_rules;
 pub(crate) mod own_team_log;
 pub(crate) mod perf;

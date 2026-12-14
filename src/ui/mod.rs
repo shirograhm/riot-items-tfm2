@@ -1,9 +1,11 @@
 //! In-game UI the mod adds or reshapes: the Builds tab (`strategy_ui`), the
 //! solo-rank match history's item row, the Check Tactics builds
-//! (`match_builds`), match tooltips (`item_spend`) and icon counts
-//! (`item_counts`), and two Options dialog rows (`options_row`,
-//! `patch_settings`). The Item Stats tab lives in `item_stats::ui`.
+//! (`match_builds`, kept for replays by `build_history`), match tooltips
+//! (`item_spend`) and icon counts (`item_counts`), and two Options dialog rows
+//! (`options_row`, `patch_settings`). The Item Stats tab lives in
+//! `item_stats::ui`.
 
+mod build_history;
 pub(crate) mod draft_watch;
 pub(crate) mod item_counts;
 pub(crate) mod item_spend;

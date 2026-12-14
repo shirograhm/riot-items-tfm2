@@ -1004,7 +1004,7 @@ ingame:ingame_ui {
         @"asset/base/style/main#bold_label";
         x: 15px;
         y: 15px;
-        width: 200px;
+        width: 600px;
         height: 32px;
         size: 20;
         align_y: Center;
@@ -1041,10 +1041,14 @@ ingame:ingame_ui {
           #bar:color { x: 34px; anchor_y: 0.5; pivot_y: 0.5; width: 4px; height: 28px; color: #5b73ffff; }
           #champion:color { focusable: true; x: 46px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; rounding: Uniform { rounding: 6; } color: #1d1f2cff; #icon:image { width: 28px; height: 28px; anchor_x: 0.5; anchor_y: 0.5; pivot_x: 0.5; pivot_y: 0.5; } }
           #name:label { @"asset/base/style/main#bold_label"; x: 90px; width: 190px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item0:label { @"asset/base/style/main#label"; x: 300px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item1:label { @"asset/base/style/main#label"; x: 445px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item2:label { @"asset/base/style/main#label"; x: 590px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item3:label { @"asset/base/style/main#label"; x: 735px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon0:image { x: 300px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item0:label { @"asset/base/style/main#label"; x: 334px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon1:image { x: 445px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item1:label { @"asset/base/style/main#label"; x: 479px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon2:image { x: 590px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item2:label { @"asset/base/style/main#label"; x: 624px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon3:image { x: 735px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item3:label { @"asset/base/style/main#label"; x: 769px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
         }
         #row1:empty {
           width: 877px;
@@ -1053,10 +1057,14 @@ ingame:ingame_ui {
           #bar:color { x: 34px; anchor_y: 0.5; pivot_y: 0.5; width: 4px; height: 28px; color: #5b73ffff; }
           #champion:color { focusable: true; x: 46px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; rounding: Uniform { rounding: 6; } color: #1d1f2cff; #icon:image { width: 28px; height: 28px; anchor_x: 0.5; anchor_y: 0.5; pivot_x: 0.5; pivot_y: 0.5; } }
           #name:label { @"asset/base/style/main#bold_label"; x: 90px; width: 190px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item0:label { @"asset/base/style/main#label"; x: 300px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item1:label { @"asset/base/style/main#label"; x: 445px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item2:label { @"asset/base/style/main#label"; x: 590px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item3:label { @"asset/base/style/main#label"; x: 735px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon0:image { x: 300px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item0:label { @"asset/base/style/main#label"; x: 334px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon1:image { x: 445px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item1:label { @"asset/base/style/main#label"; x: 479px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon2:image { x: 590px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item2:label { @"asset/base/style/main#label"; x: 624px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon3:image { x: 735px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item3:label { @"asset/base/style/main#label"; x: 769px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
         }
         #row2:empty {
           width: 877px;
@@ -1065,10 +1073,14 @@ ingame:ingame_ui {
           #bar:color { x: 34px; anchor_y: 0.5; pivot_y: 0.5; width: 4px; height: 28px; color: #5b73ffff; }
           #champion:color { focusable: true; x: 46px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; rounding: Uniform { rounding: 6; } color: #1d1f2cff; #icon:image { width: 28px; height: 28px; anchor_x: 0.5; anchor_y: 0.5; pivot_x: 0.5; pivot_y: 0.5; } }
           #name:label { @"asset/base/style/main#bold_label"; x: 90px; width: 190px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item0:label { @"asset/base/style/main#label"; x: 300px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item1:label { @"asset/base/style/main#label"; x: 445px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item2:label { @"asset/base/style/main#label"; x: 590px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item3:label { @"asset/base/style/main#label"; x: 735px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon0:image { x: 300px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item0:label { @"asset/base/style/main#label"; x: 334px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon1:image { x: 445px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item1:label { @"asset/base/style/main#label"; x: 479px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon2:image { x: 590px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item2:label { @"asset/base/style/main#label"; x: 624px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon3:image { x: 735px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item3:label { @"asset/base/style/main#label"; x: 769px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
         }
         #row3:empty {
           width: 877px;
@@ -1077,10 +1089,14 @@ ingame:ingame_ui {
           #bar:color { x: 34px; anchor_y: 0.5; pivot_y: 0.5; width: 4px; height: 28px; color: #5b73ffff; }
           #champion:color { focusable: true; x: 46px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; rounding: Uniform { rounding: 6; } color: #1d1f2cff; #icon:image { width: 28px; height: 28px; anchor_x: 0.5; anchor_y: 0.5; pivot_x: 0.5; pivot_y: 0.5; } }
           #name:label { @"asset/base/style/main#bold_label"; x: 90px; width: 190px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item0:label { @"asset/base/style/main#label"; x: 300px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item1:label { @"asset/base/style/main#label"; x: 445px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item2:label { @"asset/base/style/main#label"; x: 590px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item3:label { @"asset/base/style/main#label"; x: 735px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon0:image { x: 300px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item0:label { @"asset/base/style/main#label"; x: 334px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon1:image { x: 445px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item1:label { @"asset/base/style/main#label"; x: 479px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon2:image { x: 590px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item2:label { @"asset/base/style/main#label"; x: 624px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon3:image { x: 735px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item3:label { @"asset/base/style/main#label"; x: 769px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
         }
         #row4:empty {
           width: 877px;
@@ -1089,10 +1105,14 @@ ingame:ingame_ui {
           #bar:color { x: 34px; anchor_y: 0.5; pivot_y: 0.5; width: 4px; height: 28px; color: #5b73ffff; }
           #champion:color { focusable: true; x: 46px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; rounding: Uniform { rounding: 6; } color: #1d1f2cff; #icon:image { width: 28px; height: 28px; anchor_x: 0.5; anchor_y: 0.5; pivot_x: 0.5; pivot_y: 0.5; } }
           #name:label { @"asset/base/style/main#bold_label"; x: 90px; width: 190px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item0:label { @"asset/base/style/main#label"; x: 300px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item1:label { @"asset/base/style/main#label"; x: 445px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item2:label { @"asset/base/style/main#label"; x: 590px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
-          #item3:label { @"asset/base/style/main#label"; x: 735px; width: 135px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon0:image { x: 300px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item0:label { @"asset/base/style/main#label"; x: 334px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon1:image { x: 445px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item1:label { @"asset/base/style/main#label"; x: 479px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon2:image { x: 590px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item2:label { @"asset/base/style/main#label"; x: 624px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
+          #item_icon3:image { x: 735px; width: 28px; height: 28px; anchor_y: 0.5; pivot_y: 0.5; ignore_event: true; }
+          #item3:label { @"asset/base/style/main#label"; x: 769px; width: 101px; height: 36px; size: 16; align_y: Center; fit_width: true; }
         }
       }
     }
