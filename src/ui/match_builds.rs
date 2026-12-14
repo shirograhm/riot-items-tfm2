@@ -194,6 +194,11 @@ const LOG: bool = false;
 // Lines written in one session at most.
 const LOG_LINES: usize = 600;
 
+// Keys left out of the log. `routes` and `build.repick` come once per athlete
+// of every match simulated, and in a reporter's session (every league's
+// fixtures) took 549 of the 600 lines before the panel's own (2026-12-13).
+const LOG_MUTED: &[&str] = &["routes", "build.repick"];
+
 struct TestLog {
     file: Option<std::fs::File>,
     lines: usize,
@@ -205,7 +210,7 @@ static TEST_LOG: Mutex<Option<TestLog>> = Mutex::new(None);
 
 // Appends `text` under `key`, unless it is what that key last said.
 pub(crate) fn log(key: &str, text: impl FnOnce() -> String) {
-    if !LOG {
+    if !LOG || LOG_MUTED.contains(&key) {
         return;
     }
     let text = text();
@@ -604,6 +609,8 @@ pub(crate) fn note_grown(
     if lane >= LANES {
         return;
     }
+    // On disk too, for a replay of the match (`build_history`).
+    super::build_history::record(seed, side, lane, champion, &keys, pins);
     let Ok(mut grown) = GROWN.lock() else {
         return;
     };
@@ -651,10 +658,15 @@ struct Found {
 }
 
 // The grown build of one seat of the match on screen, the surest first: the
-// same seat by seed; else the newest for this champion and lane holding
+// same seat by seed, in memory and then on disk; else the newest for this champion and lane holding
 // everything the hook decided; else, with the simulation's lineup, the newest
-// for this champion, lane and side. The last two stand in until the first
-// appears.
+// for this champion, lane and side that the detour filed without a seed. The
+// last two stand in until the first appears. Never another match's build: a
+// replay of a match decided in an earlier session (every match a reporter
+// watches) found no seed of its own and showed each champion's newest build
+// from some other match, and a blank row where the champion had none
+// (2026-12-13). With nothing found the cell waits, and a board with no cell
+// leaves the game's own table.
 fn grown_for(
     grown: &VecDeque<Grown>,
     game: &Match,
@@ -679,8 +691,27 @@ fn grown_for(
         if let Some(known) = same {
             return Some(found(known, "grown, this seat", true));
         }
+        // A replay grows nothing: its seats are found only in the builds
+        // filed when the match was first simulated, which outlive the
+        // memory's and the session (`build_history`).
+        let saved = super::build_history::find(seed, side, lane)
+            .filter(|saved| fold(&saved.champion) == name);
+        if let Some(saved) = saved {
+            return Some(Found {
+                keys: saved.keys,
+                picks: Vec::new(),
+                how: "grown, this seat, saved",
+                exact: true,
+                pins: saved.pins,
+            });
+        }
     }
-    if let Some(decided) = seat.decided_for(game.player_side == Some(side)) {
+    // An empty decided build is held by every build there is, so it finds
+    // nothing.
+    if let Some(decided) = seat
+        .decided_for(game.player_side == Some(side))
+        .filter(|decided| !decided.is_empty())
+    {
         let held = &decided[..decided.len().min(build_config::game_slots())];
         let same = grown
             .iter()
@@ -694,9 +725,9 @@ fn grown_for(
         let same = grown
             .iter()
             .rev()
-            .find(|known| here(*known) && known.side == side as u64);
+            .find(|known| here(*known) && known.side == side as u64 && known.seed == 0);
         if let Some(known) = same {
-            return Some(found(known, "grown, newest for the champion", false));
+            return Some(found(known, "grown, unseeded for the champion", false));
         }
     }
     None
@@ -1358,17 +1389,31 @@ fn board_of(game: &Match) -> (Board, bool) {
     // Looked up under the lock and turned into slots after it: the pin row
     // has locks of its own.
     let found: Vec<[Option<Found>; 2]> = match GROWN.lock() {
-        Ok(grown) => (0..LANES)
-            .map(|lane| {
-                [0, 1].map(|side| {
-                    let seat = game.seats[side].get(lane)?.as_ref()?;
-                    grown_for(&grown, game, side, lane, seat)
+        Ok(grown) => {
+            let found = (0..LANES)
+                .map(|lane| {
+                    [0, 1].map(|side| {
+                        let seat = game.seats[side].get(lane)?.as_ref()?;
+                        grown_for(&grown, game, side, lane, seat)
+                    })
                 })
-            })
-            .collect(),
+                .collect::<Vec<_>>();
+            log_grown(&grown, game, &found);
+            found
+        }
         Err(_) => (0..LANES).map(|_| [None, None]).collect(),
     };
 
+    // Shown only where the player could have set these builds, under "Apply
+    // To All Players" or "Own Players Only": some seat's own grown build took
+    // the player's pins (`Grown::pins`, as the detour decided it when the
+    // match ran, so a replay answers as its match did). A reporter's view of
+    // others' matches and a replay of them show nothing (user, 2026-12-13).
+    let settable = found
+        .iter()
+        .flatten()
+        .flatten()
+        .any(|found| found.exact && found.pins);
     let own_only = build_config::own_team_only_enabled();
     // A lane or 5v5 test: both of its sides are the player's.
     let test = game.seed.is_some_and(build_config::is_test_match);
@@ -1422,8 +1467,63 @@ fn board_of(game: &Match) -> (Board, bool) {
             cells
         })
         .collect();
-    log("board", || said.join(" | "));
+    log("board", || {
+        format!("settable={settable}: {}", said.join(" | "))
+    });
+    if !settable {
+        return ((0..LANES).map(|_| [None, None]).collect(), exact);
+    }
     (board, exact)
+}
+
+// For the test log: what the grown builds hold for the match on screen, to tell
+// why a seat found none of its own. Every build filed under the match's seed,
+// and for each seat without its own, the newest three filed for its champion
+// in any seat of any match.
+fn log_grown(grown: &VecDeque<Grown>, game: &Match, found: &[[Option<Found>; 2]]) {
+    if !LOG {
+        return;
+    }
+    log("grown.seed", || {
+        let seed = game.seed.unwrap_or(0);
+        let mine: Vec<String> = grown
+            .iter()
+            .filter(|known| known.seed == seed)
+            .map(|known| format!("{}/{}/{}", known.side, known.lane, known.champion))
+            .collect();
+        format!(
+            "seed={seed:#x}: {} of {} grown builds filed under it {mine:?}; unseeded {}; on disk {}",
+            mine.len(),
+            grown.len(),
+            grown.iter().filter(|known| known.seed == 0).count(),
+            super::build_history::seats_filed(seed)
+        )
+    });
+    log("grown.near", || {
+        let mut said = Vec::new();
+        for (lane, cells) in found.iter().enumerate() {
+            for (side, cell) in cells.iter().enumerate() {
+                if cell.as_ref().is_some_and(|found| found.exact) {
+                    continue;
+                }
+                let Some(seat) = game.seats[side].get(lane).and_then(Option::as_ref) else {
+                    continue;
+                };
+                let name = fold(&seat.champion);
+                let near: Vec<String> = grown
+                    .iter()
+                    .rev()
+                    .filter(|known| fold(&known.champion) == name)
+                    .take(3)
+                    .map(|known| {
+                        format!("{:#x} {}/{}", known.seed, known.side, known.lane)
+                    })
+                    .collect();
+                said.push(format!("{side}/{lane}/{name}: {near:?}"));
+            }
+        }
+        said.join(" | ")
+    });
 }
 
 fn drawn(board: &Board) -> bool {
@@ -1645,14 +1745,18 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
                 panel.full = full;
             });
             let Some(rows) = rows else {
+                ctx.ui_set_visible(PERSONAL, true);
                 return;
             };
             rows
         }
     };
 
-    // Nobody's build is known yet: the vanilla table stays.
+    // Nobody's build is known yet, or none was the player's to set: the
+    // whole Personal Tactics box goes, since the game's table under it names
+    // the game's items, not the ones bought (user, 2026-12-13).
     if !drawn(&rows) {
+        ctx.ui_set_visible(PERSONAL, false);
         return;
     }
     if !open {
@@ -1777,6 +1881,7 @@ fn paint(ctx: &mut StableClient<'_>, board: &Rows) -> bool {
     }
 
     fit_board(ctx, board);
+    ctx.ui_set_visible(PERSONAL, true);
     ctx.ui_set_visible(ROWS_PATH, false);
     ctx.ui_set_visible(HEADER, false);
     true
@@ -1857,6 +1962,7 @@ fn unpaint(ctx: &mut StableClient<'_>) {
     ctx.ui_set_visible(TIP, false);
     ctx.ui_remove_node(BOARD_PATH);
     ctx.ui_set_text(TITLE, TITLE_VANILLA);
+    ctx.ui_set_visible(PERSONAL, true);
     ctx.ui_set_visible(ROWS_PATH, true);
     ctx.ui_set_visible(HEADER, true);
 }
