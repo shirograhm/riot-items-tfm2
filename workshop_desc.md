@@ -53,7 +53,7 @@ Pick any item for any champion, in-game:
 
 Use the [b]filter by champion[/b] box to find champions in a long list (separate several with commas). After a draft, [b]Blue Team[/b] and [b]Red Team[/b] under the Matchup card fill the box with that side's champions. Builds save automatically to [b]item-builds.json[/b] and carry across sessions. [b]Save Item Builds[/b] saves manually.  
 
-During a match, you can see both sides' planned builds using the [b]Check Tactics[/b] tab. Pinned items will render with a teal border.  
+During a match, you can see both sides' planned builds using the [b]Check Tactics[/b] tab. Pinned items will render with a teal border. The builds show in matches where your build settings applied ([b]Apply To All Players[/b]: every match; [b]Own Players Only[/b]: your team's matches), including replays of those matches.  
 
 [h1] Item Patches [/h1]
 This mod patches its items on its own schedule: strong items are nerfed, weak ones buffed. Changes arrive in your inbox as [b]Item Patch Notes[/b]. Set how often with [b]Patch Frequency[/b] in [b]Item Patcher Settings[/b] (Rare, Moderate or Frequent, like the game's own setting; per save). To set numbers yourself, open [b]Item Patcher Settings[/b] under [b]Options > Competition[/b], type new values, and click [b]Queue Manual Patch[/b].  

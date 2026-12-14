@@ -117,7 +117,7 @@ Boots also have their own **Boots** group in the Build Editor.
 It can't be changed during a draft or a match. Each save has its own setting, so save the game after changing it.
 
 ##### Builds in Check Tactics
-During a match, **Check Tactics** shows both teams' builds as item icons instead of the four "Let Player Decide" columns: one row per lane, Blue Team on the left, Red Team on the right. Pinned items have a teal border and AI picks a grey one. Items are shown in buy order. The 5th and 6th appear shortly after the match starts. Hover an icon to see the item's price, stats and effect. If the mod can't tell which builds a match uses, the normal columns stay.
+During a match, **Check Tactics** shows both teams' builds as item icons instead of the four "Let Player Decide" columns: one row per lane, Blue Team on the left, Red Team on the right. Pinned items have a teal border and AI picks a grey one. Items are shown in buy order. The builds appear shortly after the match starts. Hover an icon to see the item's price, stats and effect. The builds show only in matches where your build settings applied: every match with **Apply To All Players**, your own team's matches with **Own Players Only**. Replays show the builds from the original match (matches played on 1.1.3 or later). Elsewhere, the Personal Tactics section is hidden.
 
 ##### In-Game Chat Fix
 The champion info tooltip now draws above the in-match chat instead of below it. This is the [Ingame Chat Foreground Fix](https://steamcommunity.com/sharedfiles/filedetails/?id=3743712915) mod, built in. If you have that mod, disable it. Otherwise it can reset the scoreboard to its normal width, which is too narrow for six item slots.
