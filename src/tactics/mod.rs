@@ -304,7 +304,7 @@ fn mod_dir() -> Option<PathBuf> {
 const TRAMPOLINE_DEBUG_PASSTHROUGH: bool = false; // diagnostic: the stub only runs the original instructions
 
 static PLAYER_TEAM_ID: AtomicU64 = AtomicU64::new(u64::MAX); // u64::MAX = not captured
-const O_ATHLETE_ID: usize = 0x930; // 0.8.0 (0.8.0-beta: 0x870, 0.7.0-beta2..0.7.4: 0x810, 0.6.3: 0x7f0)
+const O_ATHLETE_ID: usize = 0x930; // 0.8.0, 0.8.1 (0.8.0-beta: 0x870, 0.7.0-beta2..0.7.4: 0x810, 0.6.3: 0x7f0)
 
 // The athlete fields this module reads, named so a layout migration finds every
 // reader. Re-derived each update off the spawn function (`SPAWN_RVA`) and the
@@ -323,8 +323,8 @@ const O_ATHLETE_ID: usize = 0x930; // 0.8.0 (0.8.0-beta: 0x870, 0.7.0-beta2..0.7
 // 0xc0 in the same place (the same fields, the same pairdiffs).
 const O_ATHLETE_CHAMP_PTR: usize = 0x300; // 0.7.0-beta2 (0.7.0-beta, 0.6.3: 0x2e0)
 const O_ATHLETE_CHAMP_LEN: usize = 0x308; // 0.7.0-beta2 (0.7.0-beta, 0.6.3: 0x2e8)
-const O_ATHLETE_TEAM: usize = 0x940; // 0.8.0 (0.8.0-beta: 0x880, 0.7.0-beta2..0.7.4: 0x820, 0.6.3: 0x800)
-const O_ATHLETE_POS: usize = 0x9d0; // dword. 0.8.0 (0.8.0-beta: 0x910, 0.7.0-beta2..0.7.4: 0x8b0, 0.6.3: 0x890)
+const O_ATHLETE_TEAM: usize = 0x940; // 0.8.0, 0.8.1 (0.8.0-beta: 0x880, 0.7.0-beta2..0.7.4: 0x820, 0.6.3: 0x800)
+const O_ATHLETE_POS: usize = 0x9d0; // dword. 0.8.0, 0.8.1 (0.8.0-beta: 0x910, 0.7.0-beta2..0.7.4: 0x8b0, 0.6.3: 0x890)
 // The owned-item count, the build `Vec` (`{cap, ptr, len}`), the size of the
 // athlete the spawn callers copy, and the `Game` fields the spawn detour reads.
 const O_ATHLETE_ITEMS_LEN: usize = 0x338; // 0.7.0-beta2 (0.7.0-beta, 0.6.3: 0x318)
@@ -334,11 +334,12 @@ const O_ATHLETE_ITEMS_PTR: usize = O_ATHLETE_ITEMS_LEN - 8;
 const O_ATHLETE_BUILD_CAP: usize = 0x370; // 0.7.0-beta2 (0.7.0-beta, 0.6.3: 0x350)
 const O_ATHLETE_BUILD_PTR: usize = 0x378; // 0.7.0-beta2 (0.7.0-beta, 0.6.3: 0x358)
 const O_ATHLETE_BUILD_LEN: usize = 0x380; // 0.7.0-beta2 (0.7.0-beta, 0.6.3: 0x360)
-const ATHLETE_COPY_SIZE: usize = 0x9d8; // 0.8.0 (0.8.0-beta: 0x918, 0.7.0-beta2..0.7.4: 0x8b8, 0.6.3: 0x898)
-const O_GAME_PROVIDER: usize = 0x1b40; // 0.7.1..0.8.0 (0.6.3..0.7.0: 0x1ba0, 0.6.2: 0x1dc0)
+const ATHLETE_COPY_SIZE: usize = 0x9d8; // 0.8.0, 0.8.1 (0.8.0-beta: 0x918, 0.7.0-beta2..0.7.4: 0x8b8, 0.6.3: 0x898)
+const O_GAME_PROVIDER: usize = 0x1b40; // 0.7.1..0.8.1 (0.6.3..0.7.0: 0x1ba0, 0.6.2: 0x1dc0)
+const O_GAME_PROVIDER_VTABLE: usize = O_GAME_PROVIDER + 8; // spawn's own read at +0x56
 // The catalog `Vec` (`{cap, ptr, len}`, 16-byte entries) the buy context's +0x30
 // points at. The tick driver builds that context on its stack and stores `lea
-// rcx,[Game+0x1d38]` at +0x30 (0.8.0: 0x15af8d0 +0xc67; 0.8.0-beta: 0x1feba80 +0xc67; 0.7.4: 0x199bb30 +0x113b; 0.7.3: 0x16349a0; 0.7.2: 0x145aa60; 0.7.1: 0x1474070), and
+// rcx,[Game+0x1d38]` at +0x30 (0.8.1: 0x175c240 +0xc06, stored at +0xc6d; 0.8.0: 0x15af8d0 +0xc67; 0.8.0-beta: 0x1feba80 +0xc67; 0.7.4: 0x199bb30 +0x113b; 0.7.3: 0x16349a0; 0.7.2: 0x145aa60; 0.7.1: 0x1474070), and
 // the catalog builder takes the same `lea rdx,[rdi+0x1d38]` at +0x287. To
 // re-derive, follow the `[Game+0x1b58]` vtable's +0x20 call (run_tick) back to
 // its `lea r9,[rbp+ctx]` and read what lands at ctx+0x30.
@@ -346,8 +347,8 @@ const O_GAME_PROVIDER: usize = 0x1b40; // 0.7.1..0.8.0 (0.6.3..0.7.0: 0x1ba0, 0.
 // 0.7.1 had pinned 0x1e90/0x1e98 instead, the hash table at +0x1e88 of the
 // object `[Game+0x1b50]` returns (spawn's `lea rcx,[r14+..]`), so these read its
 // bucket mask and growth-left and spawn's catalog scan was skipped.
-const O_GAME_CATALOG_PTR: usize = 0x1d40; // 0.7.1..0.8.0 (0.7.1 shipped 0x1e90 by mistake; 0.6.3..0.7.0: 0x1da0, 0.6.2: 0x1fd0)
-const O_GAME_CATALOG_LEN: usize = 0x1d48; // 0.7.1..0.8.0 (0.7.1 shipped 0x1e98 by mistake; 0.6.3..0.7.0: 0x1da8, 0.6.2: 0x1fd8)
+const O_GAME_CATALOG_PTR: usize = 0x1d40; // 0.7.1..0.8.1 (0.7.1 shipped 0x1e90 by mistake; 0.6.3..0.7.0: 0x1da0, 0.6.2: 0x1fd0)
+const O_GAME_CATALOG_LEN: usize = 0x1d48; // 0.7.1..0.8.1 (0.7.1 shipped 0x1e98 by mistake; 0.6.3..0.7.0: 0x1da8, 0.6.2: 0x1fd8)
 static MY_ATHLETES: AtomicPtr<std::collections::HashSet<u64>> =
     AtomicPtr::new(core::ptr::null_mut());
 static MY_ATH_PREV: AtomicPtr<std::collections::HashSet<u64>> =
@@ -439,7 +440,7 @@ pub(crate) fn my_athletes() -> Vec<u64> {
 // `__rust_realloc` (rcx = ptr, rdx = old, r8 = align, r9 = new) -> rax. When no
 // signature pairs, find it by its body: `mov rdi,r9 / mov rsi,rcx / cmp
 // r8,0x11` is unique in .text and tail-jumps to HeapReAlloc.
-const RVA_REALLOC: usize = 0x3d2a4a0; // 0.8.0 (0.8.0-beta: 0x3b97510, 0.7.4: 0x3656bc0); exe2exe strict unique, 174 bytes
+const RVA_REALLOC: usize = 0x3f3d500; // 0.8.1 (0.8.0: 0x3d2a4a0, 0.8.0-beta: 0x3b97510, 0.7.4: 0x3656bc0); exe2exe strict unique, 174 bytes
 type ReallocFn = unsafe extern "win64" fn(usize, usize, usize, usize) -> usize;
 // The first 12 bytes of `RVA_REALLOC`, checked before every call, so a stale
 // address declines (the build keeps the game's four) instead of crashing as it
@@ -532,11 +533,11 @@ unsafe fn catalog_name_in(data: usize, len: u64, idx: u64) -> Option<String> {
 // 0.7.0-beta, twice since 0.7.0-beta2) with rdx = the seed it saved at entry
 // (`mov r12,r8`, `mov rdi,r8` since 0.7.0-beta2), and its chkstk frame size is a
 // fingerprint (`tools/rederive.py frames`).
-const CL_LAUNCHER_RVA: usize = 0x15b71b0; // 0.8.0 (0.8.0-beta: 0x1ff3220, 0.7.4: 0x19a3370); the seedctor's two-site caller (+0x1ad/+0x282), 3411 bytes (0.8.0-beta: 3408, +0x1aa/+0x27f)
+const CL_LAUNCHER_RVA: usize = 0x1762fe0; // 0.8.1 (0.8.0: 0x15b71b0, 0.8.0-beta: 0x1ff3220, 0.7.4: 0x19a3370); the seedctor's two-site caller (+0x1a7/+0x281), 3283 bytes (0.8.0: 3411, +0x1ad/+0x282); 0.8.1 adds a third site for the larger world (+0x35e, `ProviderKind`)
 const CL_LAUNCHER_PROLOGUE: [u8; 17] = [
-    0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x53, 0xb8, 0x58, 0xc8, 0x01,
+    0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x53, 0xb8, 0x78, 0x80, 0x01,
     0x00,
-]; // 0.8.0: 8 push + mov eax,0x1c858, the frame size, which moves most updates (0.8.0-beta: 0x1c838, 0.7.2..0.7.4: 0x1c728, 0.7.0-beta2..0.7.1: 0x16ee8)
+]; // 0.8.1: 8 push + mov eax,0x18078, the frame size, which moves most updates (0.8.0: 0x1c858, 0.8.0-beta: 0x1c838, 0.7.2..0.7.4: 0x1c728, 0.7.0-beta2..0.7.1: 0x16ee8)
 static CLAUNCH_INSTALLED: AtomicU64 = AtomicU64::new(0);
 // Whether the current match is a comp test, where the user builds both sides:
 // there is no "my team", so the team gate is bypassed.
@@ -634,8 +635,32 @@ fn install_launcher_hook() {
 // rdx = seed) is the rendered sim, recorded as `RENDER_PROVIDER`. The seed
 // field itself is the RNG's running state, so providers are compared by address
 // instead.
-const SEEDCTOR_RVA: usize = 0x1ba93a0; // 0.8.0 (0.8.0-beta: 0x1b3ab90, 0.7.4: 0x19b2bf0); exe2exe strict at 160 bytes, 2361 bytes (0.8.0-beta: 2343); holds the seed store after `mov qword [rsi+0x70],-1 / mov qword [rsi],0 / mov qword [rsi+0x10],0` (a unique run), and the launcher calls it twice
-const O_PROVIDER_SEED: usize = 0x143e0; // 0.8.0 (0.8.0-beta: 0x143c8, 0.7.2..0.7.4: 0x142f8, 0.6.3..0.7.1: 0xec88): `mov [rsi+0x143e0],rax` at seedctor +0x726
+const SEEDCTOR_RVA: usize = 0x18a72e0; // 0.8.1 (0.8.0: 0x1ba93a0, 0.8.0-beta: 0x1b3ab90, 0.7.4: 0x19b2bf0); 8226 bytes, much inlined into it (0.8.0: 2361); through 0.8.0 it held the seed store after `mov qword [rsi+0x70],-1 / mov qword [rsi],0 / mov qword [rsi+0x10],0` (a unique run), and the launcher calls it twice
+// Where a provider keeps its seed. 0.8.1 has two kinds of provider behind the
+// one trait: the world the seedctor builds, and a larger one (built by
+// 0x1def620, which calls the seedctor and copies its world in at +0x2c0). A
+// provider is a `Box<dyn>`, so the size word of its vtable tells them apart.
+// Through 0.8.0 there was one kind, 0x143e0 (0.8.0-beta: 0x143c8,
+// 0.7.2..0.7.4: 0x142f8, 0.6.3..0.7.1: 0xec88).
+const PROVIDER_SEEDS: [(u64, usize); 2] = [
+    (0xf4c0, 0xec60), // `mov [rsi+0xec60],rax` at seedctor +0x1cfe
+    (0xf900, 0x2c0 + 0xec60),
+];
+// A `dyn` vtable is its drop, the size, the align, then the methods.
+const O_VTABLE_SIZE: usize = 0x8;
+
+// The seed of the provider at `data`, whose vtable is `vtable`; `None` for a
+// kind this build does not have, or an unreadable address.
+unsafe fn provider_seed(data: u64, vtable: u64) -> Option<u64> {
+    let ok = |p: u64| (0x10000..0x0000_8000_0000_0000).contains(&p);
+    if !ok(data) || !ok(vtable) {
+        return None;
+    }
+    let size = safe_read_u64(vtable as usize + O_VTABLE_SIZE)?;
+    let (_, at) = PROVIDER_SEEDS.iter().find(|(kind, _)| *kind == size)?;
+    safe_read_u64(data as usize + at)
+}
+
 const SEEDCTOR_PROLOGUE: [u8; 12] = [
     0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x53,
 ]; // 8 push; the chkstk call after them stays in place
@@ -685,7 +710,7 @@ fn install_seed_ctor_hook() {
 // To re-derive it, look for the athlete gold store `mov [rdx+<gold>],rax` at
 // +0x41 (8-push prologue, two direct callers that memcpy `ATHLETE_COPY_SIZE`
 // bytes into rdx), or for its Game-field reads (0x1ba0..0x1bb8 in 0.6.3).
-const SPAWN_RVA: usize = 0x15ba450; // 0.8.0 (0.8.0-beta: 0x1ff64b0, 0.7.4: 0x19a6540); exe2exe strict at 64 bytes, 1786 bytes both; callers 0x15b9bd0 (579 bytes) and 0x15af7c0 (199)
+const SPAWN_RVA: usize = 0x1766210; // 0.8.1 (0.8.0: 0x15ba450, 0.8.0-beta: 0x1ff64b0, 0.7.4: 0x19a6540); 1559 bytes (0.8.0: 1786); callers 0x1765940 (579 bytes) and 0x331f580
 const SPAWN_PROLOGUE: [u8; 12] = [
     0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x53,
 ]; // 8 push (12B), then `sub rsp`
@@ -733,11 +758,14 @@ unsafe extern "C" fn cap_spawn(saved: *mut u64, _e: usize) -> u64 {
         let champ_cow =
             String::from_utf8_lossy(std::slice::from_raw_parts(cptr as *const u8, clen));
         let champ: &str = champ_cow.as_ref();
+        let seed = safe_read_u64(game + O_GAME_PROVIDER_VTABLE)
+            .and_then(|vtable| provider_seed(provider, vtable))
+            .unwrap_or(0);
         // Every athlete, pins or not, while a lane or 5v5 test is on: this is
         // how the buy detour tells the test's match from the league fixtures
         // simulating alongside it.
         crate::build_config::note_test_spawn(
-            safe_read_u64(provider as usize + O_PROVIDER_SEED).unwrap_or(0),
+            seed,
             champ,
         );
         // Before any pin is looked up: the lane every lookup below resolves in,
@@ -755,7 +783,7 @@ unsafe extern "C" fn cap_spawn(saved: *mut u64, _e: usize) -> u64 {
                 champ,
                 safe_read_u64(athlete + O_ATHLETE_ID),
                 provider,
-                safe_read_u64(provider as usize + O_PROVIDER_SEED).unwrap_or(0),
+                seed,
                 athlete_lane(athlete),
                 is_my_athlete(athlete),
                 owner,
@@ -883,15 +911,15 @@ unsafe fn spawn_note_lineup(game: usize, athlete: usize) {
     if !ROUTE_CHOICE {
         return;
     }
-    let Some(provider) = safe_read_u64(game + O_GAME_PROVIDER) else {
+    let (Some(provider), Some(vtable)) = (
+        safe_read_u64(game + O_GAME_PROVIDER),
+        safe_read_u64(game + O_GAME_PROVIDER_VTABLE),
+    ) else {
         return;
     };
-    if provider < 0x10000 || provider >= 0x0000_8000_0000_0000 {
-        return;
-    }
     let mut name = [0u8; CHAMP_NAME_MAX];
     let (Some(seed), Some(side), Some(len)) = (
-        safe_read_u64(provider as usize + O_PROVIDER_SEED),
+        provider_seed(provider, vtable),
         safe_read_u64(athlete + O_ATHLETE_TEAM),
         athlete_champion(athlete, &mut name),
     ) else {
@@ -1475,13 +1503,13 @@ fn contract_team_id(json: &str) -> Option<usize> {
 // through slot +0x80 of the `run_tick` vtable; not the 189-byte "anything to
 // buy" test with the same `cmp qword [r8+<build len>],0` head, which takes the
 // Game in r9.
-const RVA_BUY_ITEM: usize = 0x126ee80; // 0.8.0 (0.8.0-beta: 0x10acb50, 0.7.4: 0x10c19c0); the picker's caller at +0xe2, 377 bytes (0.8.0-beta: 398, at +0xff). Same prologue and argument slots; its first callee now reads [rdx+0x3e48] (0.8.0-beta: 0x3be0).
+const RVA_BUY_ITEM: usize = 0x1130130; // 0.8.1 (0.8.0: 0x126ee80, 0.8.0-beta: 0x10acb50, 0.7.4: 0x10c19c0); the picker's caller at +0xe2, 377 bytes, both as in 0.8.0. Same prologue and argument slots; its first callee now reads [r14+0x3e08] (0.8.0: [rdx+0x3e48]).
 const BUY_PROLOGUE: [u8; 16] = [
     0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x83, 0xec, 0x58,
-]; // 0.7.2..0.8.0: push r15/r14/r13/r12/rsi/rdi/rbp/rbx; sub rsp,0x58, 16B, all the trampoline relocates (`install_replace_4th`). 0.7.1: no rbp, sub 0x50, 15B
-// Where buy_item's inputs arrive (0.8.0-beta and 0.8.0; see above).
+]; // 0.7.2..0.8.1: push r15/r14/r13/r12/rsi/rdi/rbp/rbx; sub rsp,0x58, 16B, all the trampoline relocates (`install_replace_4th`). 0.7.1: no rbp, sub 0x50, 15B
+// Where buy_item's inputs arrive (0.8.0-beta through 0.8.1; see above).
 const BUY_SAVED_ATHLETE: usize = 3; // r9 (through 0.7.4: r8, 2)
-const BUY_ENTRY_PROVIDER: usize = 0x28; // stack (through 0.7.4: r9)
+const BUY_ENTRY_PROVIDER: usize = 0x28; // stack, then its vtable (through 0.7.4: r9)
 const BUY_ENTRY_CTX: usize = 0x38; // stack (through 0.7.4: 0x30)
 static BUY_PROBE_INSTALLED: AtomicU64 = AtomicU64::new(0);
 
@@ -2440,11 +2468,9 @@ unsafe extern "C" fn buy_replace_ctx(saved: *mut u64, rsp_entry: usize) -> u64 {
         // background sims and must exit before any syscall.
         let lseed = LIVE_SEED.load(Ordering::Relaxed);
         let provider_now = safe_read_u64(rsp_entry + BUY_ENTRY_PROVIDER).unwrap_or(0);
-        let seed_r9 = if provider_now >= 0x10000 && provider_now < 0x0000_8000_0000_0000 {
-            safe_read_u64(provider_now as usize + O_PROVIDER_SEED).unwrap_or(0)
-        } else {
-            0
-        };
+        let seed_r9 = safe_read_u64(rsp_entry + BUY_ENTRY_PROVIDER + 8)
+            .and_then(|vtable| provider_seed(provider_now, vtable))
+            .unwrap_or(0);
         let seed_match_r9 = lseed != 0 && seed_r9 == lseed;
         let rp = RENDER_PROVIDER.load(Ordering::Relaxed);
         let is_live = seed_match_r9 || (rp != 0 && provider_now != 0 && provider_now == rp);
@@ -3039,55 +3065,66 @@ unsafe fn patch_bytes(
 
 // The resolver's "four finals complete" gate (buy_item's second callee): `cmp
 // rax,3 / jbe <price check>`, so a 5th final is never started, and `jbe` ->
-// `jmp` treats four and up like three. On the 0.7.0 betas, as on 0.6.3, the
-// count is in rbx (0.6.4 made it a call); re-find it by `cmp rbx,3 / jbe` ahead
-// of the `[vt+0x70]` test.
+// `jmp` treats four and up like three. On 0.8.1 the count is in rax and three
+// frame reloads sit between the compare and the jump (0.8.0: `cmp rbx,3 / jbe`
+// together, as on the 0.7.0 betas and 0.6.3; 0.6.4 made it a call); re-find it
+// by the `cmp <count>,3 / jbe` ahead of the `[vt+0x70]` test.
 unsafe fn patch_final_gate() -> String {
-    let sig = exe_base_addr() + 0xf5eeba; // 0.8.0: resolver 0xf5ebf0 +0x2ca (0.8.0-beta: 0x103b4da, 0.7.4: 0x107c9fa)
-    const EXPECT: [(usize, u8); 11] = [
+    let sig = exe_base_addr() + 0x12039e1; // 0.8.1: resolver 0x1203750 +0x291 (0.8.0: 0xf5eeba, 0.8.0-beta: 0x103b4da, 0.7.4: 0x107c9fa)
+    const EXPECT: [(usize, u8); 21] = [
         (0, 0x48),
         (1, 0x83),
-        (2, 0xfb),
-        (3, 0x03), //  cmp rbx, 3
-        (4, 0x76),
-        (5, 0x37), //                       jbe +0x37   <- opcode at +4
-        (6, 0x4c),
-        (7, 0x8b),
-        (8, 0x74),
-        (9, 0x24),
-        (10, 0x48), // mov r14, [rsp+0x48]
+        (2, 0xf8),
+        (3, 0x03), //  cmp rax, 3
+        (4, 0x4c),
+        (5, 0x8b),
+        (6, 0x74),
+        (7, 0x24),
+        (8, 0x58), //  mov r14, [rsp+0x58]
+        (9, 0x48),
+        (10, 0x8b),
+        (11, 0x7c),
+        (12, 0x24),
+        (13, 0x48), // mov rdi, [rsp+0x48]
+        (14, 0x4c),
+        (15, 0x8b),
+        (16, 0x6c),
+        (17, 0x24),
+        (18, 0x50), // mov r13, [rsp+0x50]
+        (19, 0x76),
+        (20, 0x21), //                      jbe +0x21   <- opcode at +19
     ];
-    patch_bytes("final_gate", sig, &EXPECT, &[(4, 0xEB)])
+    patch_bytes("final_gate", sig, &EXPECT, &[(19, 0xEB)])
 }
 
 // The tick's own finals cap: `run_tick` recounts owned finals after an approved
 // purchase and skips it at `cmp rax,3 / ja`. Raising the imm to `slots - 1`
 // moves the cap rather than removing it; re-find it by `cmp rax,3` followed
-// (within a load or two) by `ja rel32`, then the gold read `[athlete+0x888]`
+// (within a load or two) by `ja rel32`, then the gold read `[athlete+0x9a8]`
 // and the `[vt+0x68]` price call, and re-read the frame slots, which move
 // every update.
 unsafe fn patch_tick_finals_cap(slots: u8) -> String {
-    let sig = exe_base_addr() + 0x1c3e091; // 0.8.0: run_tick 0x1c378e0 +0x67b1 (0.8.0-beta: 0x1bd4333, 0.7.4: 0x1a01d03)
-    // 0.7.2 through 0.8.0 schedule a load between the compare and the jump; through 0.7.1
+    let sig = exe_base_addr() + 0x18d50e1; // 0.8.1: run_tick 0x18d0310 +0x4dd1 (0.8.0: 0x1c3e091, 0.8.0-beta: 0x1bd4333, 0.7.4: 0x1a01d03)
+    // 0.7.2 through 0.8.1 schedule a load between the compare and the jump; through 0.7.1
     // it was `cmp rax,3 / ja rel32 / mov r9,[rbp+disp]`.
     const EXPECT: [(usize, u8); 17] = [
         (0, 0x48),
         (1, 0x83),
         (2, 0xf8),
         (3, 0x03), //                cmp rax, 3   <- imm at +3
-        (4, 0x48),
+        (4, 0x4c),
         (5, 0x8b),
-        (6, 0x9d),
-        (7, 0x88),
-        (8, 0x5f),
+        (6, 0xa5),
+        (7, 0xd0),
+        (8, 0x39),
         (9, 0x00),
-        (10, 0x00), // mov rbx, [rbp+0x5f88] (0.8.0-beta: 0x5f40; 0.7.4: 0x5fa8; 0.7.2, 0.7.3: 0x5fb8)
+        (10, 0x00), // mov r12, [rbp+0x39d0] (0.8.0: rbx, 0x5f88; 0.8.0-beta: 0x5f40; 0.7.4: 0x5fa8; 0.7.2, 0.7.3: 0x5fb8)
         (11, 0x0f),
         (12, 0x87),
-        (13, 0x6c),
-        (14, 0x03),
-        (15, 0x00),
-        (16, 0x00), // ja rel32 (0.7.1: then mov r9,[rbp+0x5bf8]; 0.7.0: 0x5670)
+        (13, 0xae),
+        (14, 0xf6),
+        (15, 0xff),
+        (16, 0xff), // ja rel32 (0.7.1: then mov r9,[rbp+0x5bf8]; 0.7.0: 0x5670)
     ];
     patch_bytes("tick_finals_cap", sig, &EXPECT, &[(3, slots - 1)])
 }
@@ -3101,7 +3138,7 @@ unsafe fn patch_tick_finals_cap(slots: u8) -> String {
 // since the bare `max` idiom has dozens of hits; that is also how to re-find
 // it.
 unsafe fn patch_row_floor(slots: u8) -> String {
-    let sig = exe_base_addr() + 0x84eee5; // 0.8.0: ingame mega-function 0x8484c0 +0x6a25 (0.8.0-beta: 0xbdc2f5, 0.7.4: 0xbf47e5)
+    let sig = exe_base_addr() + 0x8dd765; // 0.8.1: ingame mega-function 0x8d7130 +0x6635 (0.8.0: 0x84eee5, 0.8.0-beta: 0xbdc2f5, 0.7.4: 0xbf47e5)
     // 0.7.4 inlined the row counter (0.7.3's call 0xcf0640, a max over the PlayerViewInfo buckets): its loop
     // exits with `je` straight onto this clamp, with the count in r9. Through 0.7.3 the site was
     // `mov bl,[rbp+d] / mov r14b,[rbp+d] / cmp rax,5 / mov ecx,4 / cmovae rcx,rax`, imms at +16/+18.
@@ -3128,7 +3165,7 @@ unsafe fn patch_row_floor(slots: u8) -> String {
 // serves all ten rows, so surplus slots are already drawn empty; the 19-byte
 // form is unique in .text.
 unsafe fn patch_result_row_floor(slots: u8) -> String {
-    let sig = exe_base_addr() + 0x9fd42c; // 0.8.0: match-result screen builder 0x9f9ea0 +0x358c (0.8.0-beta: 0xd7e8a6, 0.7.4: 0xcffbcf)
+    let sig = exe_base_addr() + 0xc48a6a; // 0.8.1: match-result screen builder 0xc45640 +0x342a (0.8.0: 0x9fd42c, 0.8.0-beta: 0xd7e8a6, 0.7.4: 0xcffbcf)
     const EXPECT: [(usize, u8); 19] = [
         (0, 0x48),
         (1, 0x83),
@@ -3178,7 +3215,7 @@ const O_SERVER_STATE_DATABASE: usize = 0x10;
 
 // The Database's `mod_items` `Vec` (cap, ptr, len), found where the settings
 // handler drops the old list.
-const O_DATABASE_MOD_ITEMS: usize = 0x16d98; // 0.8.0: the settings handler 0x3c37490 drops it inline at +0x6f6, `lea rax,[r12+0x16d98]` (0.8.0-beta: 0x16d40, 0.7.0-beta..0.7.4: 0x16890, 0.6.4: 0x166e8); beta2 drops it in a callee, rcx = Database+0x13868, list at +0x3028
+const O_DATABASE_MOD_ITEMS: usize = 0x17468; // 0.8.1: the item settings at Database+0x14440, as the catalog builder's callers pass them, the list at +0x3028 (0.8.0: 0x16d98, the settings handler 0x3c37490 drops it inline at +0x6f6, `lea rax,[r12+0x16d98]`; 0.8.0-beta: 0x16d40, 0.7.0-beta..0.7.4: 0x16890, 0.6.4: 0x166e8); beta2 drops it in a callee, rcx = Database+0x13868, list at +0x3028
 
 // Size of one `ModItemEntry` (0.6.3: `lea rsi,[rcx+0x1a8]` steps that drop
 // loop). Its key, a `String`, is the first field: capacity, pointer, length.
@@ -3288,14 +3325,14 @@ const ROUTE_CHOICE: bool = true;
 // The 0.7.0 betas' is 0.6.3's resolver, the same contract as 0.6.4's: the
 // stack arguments at entry+0x28/+0x30/+0x38 and the rax/rdx return, read off
 // both.
-const ROUTE_PICKER_RVA: usize = 0xf5ebf0; // 0.8.0 (0.8.0-beta: 0x103b210, 0.7.4: 0x107c730); exe2exe strict unique, 917 bytes both, same 48-byte SIG
-// 48 bytes, unique in .text: the 8 pushes, `sub rsp,0xa8` and the argument
-// moves (no frame pointer on this build), ending on the build pointer read, so
+const ROUTE_PICKER_RVA: usize = 0x1203750; // 0.8.1 (0.8.0: 0xf5ebf0, 0.8.0-beta: 0x103b210, 0.7.4: 0x107c730); 853 bytes (0.8.0: 917), the same contract
+// 48 bytes, unique in .text: the 8 pushes, `sub rsp,0x88` and the argument
+// moves (no frame pointer on this build), through the build pointer read, so
 // it changes with `O_ATHLETE_BUILD_PTR`.
 const ROUTE_PICKER_SIG: [u8; 48] = [
-    0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x81, 0xec, 0xa8,
-    0x00, 0x00, 0x00, 0x4d, 0x89, 0xce, 0x4c, 0x89, 0x44, 0x24, 0x40, 0x48, 0x89, 0xd6, 0x48, 0x89,
-    0x4c, 0x24, 0x48, 0x4c, 0x8b, 0xac, 0x24, 0x10, 0x01, 0x00, 0x00, 0x48, 0x8b, 0x9a, 0x78, 0x03,
+    0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x55, 0x53, 0x48, 0x81, 0xec, 0x88,
+    0x00, 0x00, 0x00, 0x4d, 0x89, 0xce, 0x4c, 0x89, 0xc3, 0x48, 0x89, 0x4c, 0x24, 0x40, 0x4c, 0x8b,
+    0xac, 0x24, 0xf0, 0x00, 0x00, 0x00, 0x48, 0x8b, 0xba, 0x78, 0x03, 0x00, 0x00, 0x48, 0x89, 0x54,
 ];
 const ROUTE_PICKER_ORIG_LEN: usize = 12; // the 8 pushes, an instruction boundary
 // The route graph's cache getter: rcx its thread-local key, rdx/r8 the
@@ -3304,16 +3341,16 @@ const ROUTE_PICKER_ORIG_LEN: usize = 12; // the 8 pushes, an instruction boundar
 // through 0.8.0-beta inlined the key and took the catalog in rcx/rdx. On 0.8.0
 // it is the upgrade path's `lea rcx,[key] / mov rdx,rdi / mov r8,rsi / call`
 // at +0x9b (and the new-item path's at +0x63).
-const ROUTE_GRAPH_RVA: usize = 0x1fa5790; // 0.8.0 (0.8.0-beta: 0x213d830, 0.7.4: 0x162f9c0); 693 bytes (0.8.0-beta: 1609), six callers, all with the same key
+const ROUTE_GRAPH_RVA: usize = 0x1ee5610; // 0.8.1 (0.8.0: 0x1fa5790, 0.8.0-beta: 0x213d830, 0.7.4: 0x162f9c0); 694 bytes (0.8.0: 693, 0.8.0-beta: 1609), six callers, all with the same key
 const ROUTE_GRAPH_SIG: [u8; 48] = [
-    0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x53, 0x48, 0x81, 0xec, 0xe8,
-    0x00, 0x00, 0x00, 0x48, 0x8d, 0xac, 0x24, 0x80, 0x00, 0x00, 0x00, 0x48, 0xc7, 0x45, 0x60, 0xfe,
-    0xff, 0xff, 0xff, 0x4c, 0x89, 0xc7, 0x48, 0x89, 0xd3, 0x48, 0x89, 0xc8, 0x31, 0xc9, 0xff, 0x10,
+    0x55, 0x41, 0x57, 0x41, 0x56, 0x41, 0x55, 0x41, 0x54, 0x56, 0x57, 0x53, 0x48, 0x81, 0xec, 0xf8,
+    0x00, 0x00, 0x00, 0x48, 0x8d, 0xac, 0x24, 0x80, 0x00, 0x00, 0x00, 0x48, 0xc7, 0x45, 0x70, 0xfe,
+    0xff, 0xff, 0xff, 0x4c, 0x89, 0xc6, 0x48, 0x89, 0xd7, 0x48, 0x89, 0xc8, 0x31, 0xc9, 0xff, 0x10,
 ];
 // The getter's key, whose first word is the key's accessor (a frameless leaf
 // that returns the thread-local slot). Checked before every install.
-const ROUTE_GRAPH_KEY_RVA: usize = 0x49ea090; // 0.8.0
-const ROUTE_GRAPH_KEY_ACCESSOR_RVA: usize = 0x2180fc0; // 0.8.0
+const ROUTE_GRAPH_KEY_RVA: usize = 0x4bdb690; // 0.8.1 (0.8.0: 0x49ea090)
+const ROUTE_GRAPH_KEY_ACCESSOR_RVA: usize = 0x215a0f0; // 0.8.1 (0.8.0: 0x2180fc0)
 // The graph, from the `Rc`'s start (strong count at +0): the next steps of
 // every item (`Vec<Vec<usize>>`, its pointer and length), a byte per item the
 // picker requires set, and a bit matrix of what builds into what (row = item,
@@ -3326,7 +3363,7 @@ const O_GRAPH_REACH_PTR: usize = 0x48;
 const O_GRAPH_REACH_LEN: usize = 0x50; // in words
 const O_GRAPH_REACH_STRIDE: usize = 0x58; // words per row
 // The athlete's gold: the picker's last check, `mov rsi,[rsi+0x9a8]`.
-const O_ATHLETE_GOLD: usize = 0x9a8; // 0.8.0 (0.8.0-beta: 0x8e8, 0.7.0-beta2..0.7.4: 0x888, 0.6.4: 0x868)
+const O_ATHLETE_GOLD: usize = 0x9a8; // 0.8.0, 0.8.1 (0.8.0-beta: 0x8e8, 0.7.0-beta2..0.7.4: 0x888, 0.6.4: 0x868)
 // Catalog vtable slots the picker calls: the step's price and the tier.
 const VT_PRICE: usize = 0x68;
 const VT_TIER: usize = 0x70;
@@ -3960,7 +3997,7 @@ unsafe fn athlete_champion(athlete: usize, name: &mut [u8; CHAMP_NAME_MAX]) -> O
 // This half depends on hardcoded RVAs, byte patches and struct offsets, so on
 // a mismatch not one hook or patch is installed. Two checks: the exe's size,
 // and the entry prologues of hooks no other mod shares.
-const GAME_EXE_SIZE_080: u64 = 103_913_984; // 0.8.0 (0.8.0-beta: 101_949_952, 0.7.4: 94_511_104, 0.7.3: 94_547_968)
+const GAME_EXE_SIZE_081: u64 = 106_362_880; // 0.8.1 (0.8.0: 103_913_984, 0.8.0-beta: 101_949_952, 0.7.4: 94_511_104, 0.7.3: 94_547_968)
 static VERSION_MSG: Mutex<String> = Mutex::new(String::new());
 // Decides whether this is the one game build this half is pinned to. Called once from init.
 fn check_game_version() -> bool {
@@ -3969,12 +4006,12 @@ fn check_game_version() -> bool {
     let size_ok = match exe_path().and_then(|p| fs::metadata(p).ok()) {
         Some(m) => {
             let sz = m.len();
-            if sz == GAME_EXE_SIZE_080 {
+            if sz == GAME_EXE_SIZE_081 {
                 true
             } else {
                 why = format!(
-                    "exe size mismatch: {}B (0.8.0 = {}B)",
-                    sz, GAME_EXE_SIZE_080
+                    "exe size mismatch: {}B (0.8.1 = {}B)",
+                    sz, GAME_EXE_SIZE_081
                 );
                 false
             }
@@ -4030,7 +4067,7 @@ fn check_game_version() -> bool {
     };
     let ok = size_ok && proto_ok;
     *VERSION_MSG.lock().unwrap_or_else(|e| e.into_inner()) = if ok {
-        "0.8.0 confirmed - active".to_string()
+        "0.8.1 confirmed - active".to_string()
     } else {
         format!("version mismatch -> this half is fully disabled ({})", why)
     };

@@ -20,7 +20,7 @@ const ENABLED: bool = true;
 
 // The heal: (game, world, counted, healer, target, amount, ..). It applies the
 // target's healing reduction to `amount`, caps it at missing health and adds it.
-const HEAL_RVA: usize = 0x1f3c360; // 0.8.0 (0.8.0-beta: 0x1c98280, 0.7.4: 0x1bd3fc0): regen_unit's +0xb5 call; exe2exe strict, 920 bytes both, frame 0x98 as on the beta
+const HEAL_RVA: usize = 0x1e0a7a0; // 0.8.1 (0.8.0: 0x1f3c360, 0.8.0-beta: 0x1c98280, 0.7.4: 0x1bd3fc0): 1072 bytes (0.8.0: 920), the same arguments
 const HEAL_ORIG_LEN: usize = 12;
 // push rbp, r15, r14, r13, r12, rsi, rdi, rbx
 const HEAL_PROLOGUE: [u8; 12] = [
@@ -30,7 +30,7 @@ const HEAL_PROLOGUE: [u8; 12] = [
 // The add-shield: (unit, &shield). It drops a zero shield or one on a unit
 // with `shield_gain_blocked` or `gladiator_duel`, else pushes the record onto
 // the unit's layers.
-const SHIELD_RVA: usize = 0x1f3adb0; // 0.8.0 (0.8.0-beta: 0x1c96cd0, 0.7.4: 0x1bd26d0)
+const SHIELD_RVA: usize = 0x1e08d00; // 0.8.1 (0.8.0: 0x1f3adb0, 0.8.0-beta: 0x1c96cd0, 0.7.4: 0x1bd26d0)
 const SHIELD_ORIG_LEN: usize = 13;
 // push rbp, rsi, rdi, rbx; sub rsp,0x48; lea rbp,[rsp+0x40]
 const SHIELD_PROLOGUE: [u8; 13] = [
@@ -47,7 +47,7 @@ const SAVED_RETURN: usize = 10;
 const SAVED_ARG6: usize = 16;
 const SAVED_ARG7: usize = 17;
 
-// What the heal's callers tell apart (0.7.0 through 0.8.0-beta). The byte argument is 1 on
+// What the heal's callers tell apart (0.7.0 through 0.8.1). The byte argument is 1 on
 // the engine's regeneration: a unit's HP regen and the in-base heal (both in
 // its unit update, `entity.rs`) and the once-a-second heal-over-time effect,
 // each a unit healing itself; it is 0 on every cast heal, the host's included.
@@ -56,28 +56,61 @@ const SAVED_ARG7: usize = 17;
 // Lifesteal and omnivamp are the damage function's one heal, the attacker on
 // itself for its vamp share of the damage dealt; likewise by return address.
 const REGEN_FLAG: u8 = 1;
-const REGEN_RETURN_RVAS: [usize; 1] = [0x1ff01cc]; // 0.8.0: 0x1ff00c0 +0x10c (0.8.0-beta: 0x1a87e0c, 0.7.4: 0x163c979)
-const VAMP_RETURN_RVA: usize = 0x1bcd19c; // 0.8.0: the damage fn 0x1bcbc90 +0x150c (0.8.0-beta: 0x1b67fcc, 0.7.4: 0x19e57d7)
+const REGEN_RETURN_RVAS: [usize; 1] = [0x1bd3a93]; // 0.8.1: 0x1bd3990 +0x103 (0.8.0: 0x1ff01cc, 0.8.0-beta: 0x1a87e0c, 0.7.4: 0x163c979)
+const VAMP_RETURN_RVA: usize = 0x18b0e9f; // 0.8.1: the damage fn 0x18afb20 +0x137f (0.8.0: 0x1bcd19c, 0.8.0-beta: 0x1b67fcc, 0.7.4: 0x19e57d7)
 
-// The game object (0.8.0-beta: every field below +0xd0 from 0.7.0-beta2..0.7.4,
-// read off the world vtable's owner fn 0x1ba2830 and unit fn 0x1bc1c30 / twin
-// 0x1b9c090; the unit grew 0x6b8 -> 0x788). 0.8.0: unchanged (unit fn 0x1c2bb30 and
-// twin 0x1c07110 byte-identical; owner fn 0x1c0d810 differs only in the player's
-// champion, below, which moved with the athlete).
-// Units, `ENTITY_SIZE` bytes each, and their count.
-const O_GAME_ENTITIES: usize = 0x800;
-const O_GAME_ENTITY_COUNT: usize = 0x808;
-const ENTITY_SIZE: usize = 0x788;
-// The players, a pointer each, and beside them what a shield names its caster
-// by, one per player (`Option` at the record's start, from the world's 0x160
-// slot, which finds the player whose champion the caster is).
-const O_GAME_PLAYERS: usize = 0x920;
-const O_GAME_PLAYER_COUNT: usize = 0x928;
-const O_GAME_SHIELD_OWNERS: usize = 0x950;
-const O_GAME_SHIELD_OWNER_COUNT: usize = 0x958;
+// The game object. 0.8.1 has two kinds, the second holding the first at +0x2c0
+// (`super::PROVIDER_SEEDS`), so every field below is at one of two offsets;
+// read off each kind's owner fn (world vtable +0x168: 0x1e73920, 0x1e57830)
+// and unit fn (+0x218: 0x1e733b0, 0x1e51420). Through 0.8.0 there was one kind,
+// with the same fields from 0x800 on.
+struct GameLayout {
+    // Units, `ENTITY_SIZE` bytes each, and their count.
+    entities: usize,
+    entity_count: usize,
+    // The players, a pointer each, and beside them what a shield names its
+    // caster by, one per player (`Option` at the record's start, from the
+    // world's owner slot, which finds the player whose champion the caster is).
+    players: usize,
+    player_count: usize,
+    shield_owners: usize,
+    shield_owner_count: usize,
+}
+
+impl GameLayout {
+    const fn at(base: usize) -> Self {
+        Self {
+            entities: base + 0xede8,
+            entity_count: base + 0xedf0,
+            players: base + 0xeec0,
+            player_count: base + 0xeec8,
+            shield_owners: base + 0xeef0,
+            shield_owner_count: base + 0xeef8,
+        }
+    }
+
+    // Whether `unit` is one of the units of the game at `game`, read this way.
+    unsafe fn holds(&self, game: usize, unit: usize) -> bool {
+        let (Some(units), Some(count)) =
+            (read(game + self.entities), read(game + self.entity_count))
+        else {
+            return false;
+        };
+        units >= 0x10000
+            && (1..=MAX_ENTITIES).contains(&count)
+            && unit >= units
+            && unit < units + count * ENTITY_SIZE
+            && (unit - units) % ENTITY_SIZE == 0
+    }
+}
+
+const GAME_LAYOUTS: [GameLayout; 2] = [GameLayout::at(0), GameLayout::at(0x2c0)];
+const ENTITY_SIZE: usize = 0x7c0; // 0.8.1 (0.8.0: 0x788)
+// Past any real match's; a count above it is the other kind's field.
+const MAX_ENTITIES: usize = 0x4000;
 // A player's champion: `Option<unit id>`.
-const O_PLAYER_HAS_CHAMPION: usize = 0x9d8; // 0.8.0 (0.8.0-beta: 0x918)
-const O_PLAYER_CHAMPION: usize = 0x9e0; // 0.8.0 (0.8.0-beta: 0x920)
+const O_PLAYER_HAS_CHAMPION: usize = 0x9d8; // 0.8.0, 0.8.1 (0.8.0-beta: 0x918)
+const O_PLAYER_CHAMPION: usize = 0x9e0; // 0.8.0, 0.8.1 (0.8.0-beta: 0x920)
 // A shield record: `Option<owner>` at 0 / 8, then the amount.
 const O_SHIELD_HAS_OWNER: usize = 0x0;
 const O_SHIELD_OWNER: usize = 0x8;
@@ -127,15 +160,13 @@ unsafe extern "C" fn cap_shield(saved: *mut u64, _e: usize) -> u64 {
 unsafe fn raise_shield(game: usize, unit: usize, record: usize) -> Option<()> {
     // The unit must be one of this match's: the add-shield is handed no game,
     // so the match is the one this thread last ticked.
-    let units = read(game + O_GAME_ENTITIES)?;
-    let count = read(game + O_GAME_ENTITY_COUNT)?;
-    if unit < units || unit >= units + count * ENTITY_SIZE {
-        return None;
-    }
+    // Finding it also tells which kind of game this is.
+    let mut layouts = GAME_LAYOUTS.iter();
+    let layout = layouts.find(|layout| unsafe { layout.holds(game, unit) })?;
     if read(record + O_SHIELD_HAS_OWNER)? != 1 {
         return None;
     }
-    let caster = caster_champion(game, read(record + O_SHIELD_OWNER)?)?;
+    let caster = caster_champion(game, layout, read(record + O_SHIELD_OWNER)?)?;
     let percent = heal_shield_power::power(game, caster);
     if percent <= 0.0 {
         return None;
@@ -146,10 +177,10 @@ unsafe fn raise_shield(game: usize, unit: usize, record: usize) -> Option<()> {
 }
 
 // The champion of the player a shield names as its owner.
-unsafe fn caster_champion(game: usize, owner: usize) -> Option<usize> {
-    let players = read(game + O_GAME_PLAYERS)?;
-    let owners = read(game + O_GAME_SHIELD_OWNERS)?;
-    let count = read(game + O_GAME_PLAYER_COUNT)?.min(read(game + O_GAME_SHIELD_OWNER_COUNT)?);
+unsafe fn caster_champion(game: usize, layout: &GameLayout, owner: usize) -> Option<usize> {
+    let players = read(game + layout.players)?;
+    let owners = read(game + layout.shield_owners)?;
+    let count = read(game + layout.player_count)?.min(read(game + layout.shield_owner_count)?);
     if count > 64 {
         return None;
     }

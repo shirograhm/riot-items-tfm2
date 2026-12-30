@@ -1461,7 +1461,7 @@ const FIELD_FORMATS: [FieldFormat; 6] = [
     },
 ];
 
-const ROW_FORMATS: [RowFormat; 147] = [
+const ROW_FORMATS: [RowFormat; 151] = [
     row(
         "deaths_dance",
         "effect_delayed_damage_percent",
@@ -1614,6 +1614,19 @@ const ROW_FORMATS: [RowFormat; 147] = [
     row("eclipse", "effect_duration_seconds", label::MARK_DURATION).unit(unit::SECONDS),
     row("eclipse", "effect_shield_seconds", label::SHIELD_DURATION).unit(unit::SECONDS),
     row(
+        "maw_of_malmortius",
+        "effect_shield_seconds",
+        label::SHIELD_DURATION,
+    )
+    .unit(unit::SECONDS),
+    row("maw_of_malmortius", "effect_vamp", label::OMNIVAMP),
+    row(
+        "kaenic_rookern",
+        "effect_shield_seconds",
+        label::SHIELD_DURATION,
+    )
+    .unit(unit::SECONDS),
+    row(
         "opportunity",
         "effect_out_of_combat_seconds",
         label::OUT_OF_COMBAT_TIMER,
@@ -1750,6 +1763,12 @@ const ROW_FORMATS: [RowFormat; 147] = [
         label::CHAINED_HEALING,
     )
     .unit(unit::OF_ORIGINAL_AMOUNT),
+    row(
+        "kaenic_rookern",
+        "effect_caster_hp_percent_shield",
+        label::SHIELDING,
+    )
+    .unit(unit::MAX_HP),
     row(
         "steraks_gage",
         "effect_caster_hp_percent_shield",
@@ -2185,7 +2204,7 @@ struct AmountFormat {
 // The placeholders of an amount's numbers, in the order of its fields.
 const AMOUNT_SLOTS: [&str; 3] = ["{A}", "{B}", "{C}"];
 
-const AMOUNT_FORMATS: [AmountFormat; 28] = [
+const AMOUNT_FORMATS: [AmountFormat; 29] = [
     AmountFormat {
         item: "deaths_dance",
         fields: &["effect_bonus_flat_heal", "effect_kill_heal_missing_percent"],
@@ -2200,6 +2219,12 @@ const AMOUNT_FORMATS: [AmountFormat; 28] = [
     },
     AmountFormat {
         item: "eclipse",
+        fields: &["effect_bonus_flat_shield", "effect_ad_percent_shield"],
+        label: label::SHIELDING,
+        amount: ("amount_flat_ad", "[{A}] + [{B}% AD]"),
+    },
+    AmountFormat {
+        item: "maw_of_malmortius",
         fields: &["effect_bonus_flat_shield", "effect_ad_percent_shield"],
         label: label::SHIELDING,
         amount: ("amount_flat_ad", "[{A}] + [{B}% AD]"),

@@ -207,6 +207,14 @@
             "tag": "purify",
             "z": 1,
             "is_follow": true
+        },
+        {
+            "type": "Animation",
+            "name": "riot_void_gate",
+            "anim": "asset/riot_items_tfm2/effects/zzrot_void_gate",
+            "tag": "gate",
+            "z": -1,
+            "is_follow": false
         }
     ],
     "view_projectiles": [

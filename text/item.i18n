@@ -708,6 +708,14 @@
             "name": "Radiant Sterak's Gage",
             "option": "\n<#ff7a3eff>Lifeline<>: <#d94c49ff>Falling below 30% health<> grants a <#cab944ff>shield<> that absorbs damage equal to <#60e84dff>45%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> for <#e8a800ff>4 seconds<> (<#e8a800ff>90 second<> cooldown)."
         },
+        "maw_of_malmortius": {
+            "name": "Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: Taking <#a974ffff>magic damage<> that leaves you <#d94c49ff>below 30% health<> grants a <#cab944ff>shield<> that absorbs <#cab944ff>200<> + <#ff9028ff>100%<> of your <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Attack Damage<> for <#e8a800ff>3 seconds<> and <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>Omnivamp<> for <#e8a800ff>8 seconds<> (<#e8a800ff>75 second<> cooldown)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Radiant Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: Taking <#a974ffff>magic damage<> that leaves you <#d94c49ff>below 30% health<> grants a <#cab944ff>shield<> that absorbs <#cab944ff>200<> + <#ff9028ff>100%<> of your <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Attack Damage<> for <#e8a800ff>3 seconds<> and <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>Omnivamp<> for <#e8a800ff>8 seconds<> (<#e8a800ff>75 second<> cooldown)."
+        },
         "randuins_omen": {
             "name": "Randuin's Omen",
             "option": "\n<#ff7a3eff>Resilience<>: You <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heal<> for <#60e84dff>30%<> of the damage taken from <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>critical strikes<>."
@@ -779,6 +787,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Radiant Cloak of Starry Night",
             "option": "\n<#ff7a3eff>Limitless as the Stars<>: Increase your total <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>magic resistance<> by <#88ccffff>25%<>. Additionally, gain <#92dc7bff>5%<> (<#92dc7bff>+1%<> per <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> magic resistance<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>skill damage reduction<>, up to a maximum of <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: Taking <#a974ffff>magic damage<> after taking none for <#e8a800ff>15 seconds<> grants a <#cab944ff>shield<> that absorbs damage equal to <#60e84dff>15%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> for <#e8a800ff>5 seconds<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Radiant Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: Taking <#a974ffff>magic damage<> after taking none for <#e8a800ff>15 seconds<> grants a <#cab944ff>shield<> that absorbs damage equal to <#60e84dff>15%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> for <#e8a800ff>5 seconds<>."
         },
         "hamstringer": {
             "name": "Hamstringer",
@@ -1942,6 +1958,14 @@
             "name": "Móng Vuốt Sterak Ánh Sáng",
             "option": "\n<#ff7a3eff>Bảo Hiểm Ma Pháp<>: <#d94c49ff>Nhận sát thương khiến máu giảm xuống dưới 30%<> sẽ tạo cho bạn một <#cab944ff>khiên<> <#cab944ff>hấp thụ sát thương<> bằng <#60e84dff>45%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn trong <#e8a800ff>4 giây<> (<#e8a800ff>90 giây<> hồi chiêu)."
         },
+        "maw_of_malmortius": {
+            "name": "Chùy Gai Malmortius",
+            "option": "\n<#ff7a3eff>Bảo Hiểm Ma Pháp<>: Nhận <#a974ffff>sát thương phép<> khiến <#d94c49ff>máu giảm xuống dưới 30%<> sẽ tạo cho bạn một <#cab944ff>khiên<> hấp thụ <#cab944ff>200<> + <#ff9028ff>100%<> <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>SMCK<> của bạn trong <#e8a800ff>3 giây<> và <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>hút máu toàn phần<> trong <#e8a800ff>8 giây<> (hồi chiêu <#e8a800ff>75 giây<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Chùy Gai Malmortius Ánh Sáng",
+            "option": "\n<#ff7a3eff>Bảo Hiểm Ma Pháp<>: Nhận <#a974ffff>sát thương phép<> khiến <#d94c49ff>máu giảm xuống dưới 30%<> sẽ tạo cho bạn một <#cab944ff>khiên<> hấp thụ <#cab944ff>200<> + <#ff9028ff>100%<> <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>SMCK<> của bạn trong <#e8a800ff>3 giây<> và <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>hút máu toàn phần<> trong <#e8a800ff>8 giây<> (hồi chiêu <#e8a800ff>75 giây<>)."
+        },
         "randuins_omen": {
             "name": "Khiên Băng Randuin",
             "option": "\n<#ff7a3eff>Kháng Chí Mạng<>: <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Hồi<> <#60e84dff>30%<> sát thương nhận phải từ <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>Đòn Chí Mạng<>."
@@ -2013,6 +2037,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Áo Choàng Sao Đêm Ánh Sáng",
             "option": "\n<#ff7a3eff>Tinh Tú Vô Tận<>: Tăng tổng <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>Kháng Phép<> của bạn thêm <#88ccffff>25%<>. Ngoài ra, nhận <#92dc7bff>5%<> (<#92dc7bff>+1%<> mỗi <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> Kháng Phép<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>Giảm Sát thương Kỹ năng<>, tối đa <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Vòng Sắt Cổ Tự",
+            "option": "\n<#ff7a3eff>Chống Pháp Sư<>: Nhận <#a974ffff>sát thương phép<> sau khi không nhận sát thương phép trong <#e8a800ff>15 giây<> sẽ tạo cho bạn một <#cab944ff>khiên<> hấp thụ sát thương bằng <#60e84dff>15%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn trong <#e8a800ff>5 giây<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Vòng Sắt Cổ Tự Ánh Sáng",
+            "option": "\n<#ff7a3eff>Chống Pháp Sư<>: Nhận <#a974ffff>sát thương phép<> sau khi không nhận sát thương phép trong <#e8a800ff>15 giây<> sẽ tạo cho bạn một <#cab944ff>khiên<> hấp thụ sát thương bằng <#60e84dff>15%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn trong <#e8a800ff>5 giây<>."
         },
         "hamstringer": {
             "name": "Gươm Tê Liệt",
@@ -3168,6 +3200,14 @@
             "name": "光明版斯特拉克的挑战护手",
             "option": "\n<#ff7a3eff>救主灵刃<>：<#d94c49ff>受到将使你的生命值跌到30%以下的伤害时<>，获得一个<#cab944ff>护盾<>，<#cab944ff>吸收<>相当于你 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<> 的 <#60e84dff>45%<> 的<#cab944ff>伤害<>，持续 <#e8a800ff>4秒<>（冷却时间90秒）。"
         },
+        "maw_of_malmortius": {
+            "name": "玛莫提乌斯之噬",
+            "option": "\n<#ff7a3eff>救主灵刃<>：受到<#a974ffff>魔法伤害<>使你的<#d94c49ff>生命值低于30%<>时，获得可吸收 <#cab944ff>200<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻击力的 100%<> 的<#cab944ff>护盾<>，持续 <#e8a800ff>3秒<>，并获得 <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>全能吸血<>，持续 <#e8a800ff>8秒<>（冷却时间<#e8a800ff>75秒<>）。"
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "光明版玛莫提乌斯之噬",
+            "option": "\n<#ff7a3eff>救主灵刃<>：受到<#a974ffff>魔法伤害<>使你的<#d94c49ff>生命值低于30%<>时，获得可吸收 <#cab944ff>200<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻击力的 100%<> 的<#cab944ff>护盾<>，持续 <#e8a800ff>3秒<>，并获得 <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>全能吸血<>，持续 <#e8a800ff>8秒<>（冷却时间<#e8a800ff>75秒<>）。"
+        },
         "randuins_omen": {
             "name": "兰顿之兆",
             "option": "\n<#ff7a3eff>复原力<>：<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>治疗<>相当于所受 <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>暴击伤害<> <#60e84dff>30%<> 的生命值。"
@@ -3239,6 +3279,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "光明版星夜斗篷",
             "option": "\n<#ff7a3eff>浩渺如群星<>：使你的总<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>魔法抗性<>提升 <#88ccffff>25%<>。此外，获得 <#92dc7bff>5%<>（每 <#88ccffff>25 点<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> 魔法抗性<> <#92dc7bff>+1%<>）<i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>技能伤害减免<>，最多 <#92dc7bff>25%<>。"
+        },
+        "kaenic_rookern": {
+            "name": "败魔",
+            "option": "\n<#ff7a3eff>法师之祸<>：若在过去 <#e8a800ff>15秒<> 内没有受到魔法伤害，则受到<#a974ffff>魔法伤害<>时获得一个<#cab944ff>护盾<>，吸收相当于你 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<> 的 <#60e84dff>15%<> 的伤害，持续 <#e8a800ff>5秒<>。"
+        },
+        "radiant_kaenic_rookern": {
+            "name": "光明版败魔",
+            "option": "\n<#ff7a3eff>法师之祸<>：若在过去 <#e8a800ff>15秒<> 内没有受到魔法伤害，则受到<#a974ffff>魔法伤害<>时获得一个<#cab944ff>护盾<>，吸收相当于你 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<> 的 <#60e84dff>15%<> 的伤害，持续 <#e8a800ff>5秒<>。"
         },
         "hamstringer": {
             "name": "断筋者",
@@ -4394,6 +4442,14 @@
             "name": "Sinal de Sterak Radiante",
             "option": "\n<#ff7a3eff>Salva-Vidas<>: Ao sofrer dano que reduziria sua <#d94c49ff>Vida a menos de 30%<>, concede um <#cab944ff>escudo<> que <#cab944ff>absorve dano<> equivalente a <#60e84dff>45%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<> por <#e8a800ff>4 segundos<> (recarga de <#e8a800ff>90 segundos<>)."
         },
+        "maw_of_malmortius": {
+            "name": "Mandíbula de Malmortius",
+            "option": "\n<#ff7a3eff>Salva-Vidas<>: Sofrer <#a974ffff>dano mágico<> que deixe sua <#d94c49ff>Vida abaixo de 30%<> concede um <#cab944ff>escudo<> que absorve <#cab944ff>200<> + <#ff9028ff>100%<> do seu <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Dano de Ataque<> por <#e8a800ff>3 segundos<> e <#b7462dff>10%<> de <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>roubo de vida<> por <#e8a800ff>8 segundos<> (recarga de <#e8a800ff>75 segundos<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Mandíbula de Malmortius Radiante",
+            "option": "\n<#ff7a3eff>Salva-Vidas<>: Sofrer <#a974ffff>dano mágico<> que deixe sua <#d94c49ff>Vida abaixo de 30%<> concede um <#cab944ff>escudo<> que absorve <#cab944ff>200<> + <#ff9028ff>100%<> do seu <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Dano de Ataque<> por <#e8a800ff>3 segundos<> e <#b7462dff>10%<> de <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>roubo de vida<> por <#e8a800ff>8 segundos<> (recarga de <#e8a800ff>75 segundos<>)."
+        },
         "randuins_omen": {
             "name": "Presságio de Randuin",
             "option": "\n<#ff7a3eff>Resiliência<>: <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Cura<> <#60e84dff>30%<> do dano sofrido de <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>Acertos Críticos<>."
@@ -4465,6 +4521,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Manto da Noite Estrelada Radiante",
             "option": "\n<#ff7a3eff>Inesgotável como as Estrelas<>: Aumenta sua <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>Resistência Mágica<> total em <#88ccffff>25%<>. Além disso, concede <#92dc7bff>5%<> (<#92dc7bff>+1%<> a cada <#88ccffff>25 de <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> Resistência Mágica<>) de <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>Redução de Dano de Habilidades<>, até um máximo de <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Rookern Lamúrico",
+            "option": "\n<#ff7a3eff>Perdição dos Magos<>: Sofrer <#a974ffff>dano mágico<> depois de <#e8a800ff>15 segundos<> sem sofrê-lo concede um <#cab944ff>escudo<> que absorve dano equivalente a <#60e84dff>15%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<> por <#e8a800ff>5 segundos<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Rookern Lamúrico Radiante",
+            "option": "\n<#ff7a3eff>Perdição dos Magos<>: Sofrer <#a974ffff>dano mágico<> depois de <#e8a800ff>15 segundos<> sem sofrê-lo concede um <#cab944ff>escudo<> que absorve dano equivalente a <#60e84dff>15%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<> por <#e8a800ff>5 segundos<>."
         },
         "hamstringer": {
             "name": "Debilitador",
@@ -5620,6 +5684,14 @@
             "name": "Лучезарное Испытание Стерака",
             "option": "\n<#ff7a3eff>Линия жизни<>: При <#d94c49ff>получении урона, снижающего ваше здоровье ниже 30%<>, вы получаете <#cab944ff>щит<>, <#cab944ff>поглощающий урон<> в размере <#60e84dff>45%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<>, на <#e8a800ff>4 секунды<> (перезарядка 90 секунд)."
         },
+        "maw_of_malmortius": {
+            "name": "Зев Малмортиуса",
+            "option": "\n<#ff7a3eff>Линия жизни<>: При получении <#a974ffff>магического урона<>, после которого <#d94c49ff>ваше здоровье ниже 30%<>, вы получаете <#cab944ff>щит<>, поглощающий <#cab944ff>200<> + <#ff9028ff>100%<> вашей <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>силы атаки<> урона, на <#e8a800ff>3 секунды<> и <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>всестороннего вытягивания жизни<> на <#e8a800ff>8 секунд<> (перезарядка <#e8a800ff>75 секунд<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Лучезарный Зев Малмортиуса",
+            "option": "\n<#ff7a3eff>Линия жизни<>: При получении <#a974ffff>магического урона<>, после которого <#d94c49ff>ваше здоровье ниже 30%<>, вы получаете <#cab944ff>щит<>, поглощающий <#cab944ff>200<> + <#ff9028ff>100%<> вашей <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>силы атаки<> урона, на <#e8a800ff>3 секунды<> и <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>всестороннего вытягивания жизни<> на <#e8a800ff>8 секунд<> (перезарядка <#e8a800ff>75 секунд<>)."
+        },
         "randuins_omen": {
             "name": "Знамение Рандуина",
             "option": "\n<#ff7a3eff>Критическая стойкость<>: <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Восстанавливает<> <#60e84dff>30%<> урона, полученного от <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>критических ударов<>."
@@ -5691,6 +5763,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Лучезарная Мантия звездной ночи",
             "option": "\n<#ff7a3eff>Бесконечность звезд<>: Увеличивает ваше общее <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>сопротивление магии<> на <#88ccffff>25%<>. Кроме того, даёт <#92dc7bff>5%<> (<#92dc7bff>+1%<> за каждые <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> сопротивления магии<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>снижения урона от умений<>, но не более <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Кейниковый рукерн",
+            "option": "\n<#ff7a3eff>Бич магов<>: Получив <#a974ffff>магический урон<> после <#e8a800ff>15 секунд<> без него, вы получаете <#cab944ff>щит<>, поглощающий урон в размере <#60e84dff>15%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<>, на <#e8a800ff>5 секунд<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Лучезарный Кейниковый рукерн",
+            "option": "\n<#ff7a3eff>Бич магов<>: Получив <#a974ffff>магический урон<> после <#e8a800ff>15 секунд<> без него, вы получаете <#cab944ff>щит<>, поглощающий урон в размере <#60e84dff>15%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<>, на <#e8a800ff>5 секунд<>."
         },
         "hamstringer": {
             "name": "Выжигатель",
@@ -6846,6 +6926,14 @@
             "name": "찬란한 스테락의 도전",
             "option": "\n<#ff7a3eff>생명선<>: <#d94c49ff>체력이 30% 밑으로 떨어질 만큼 피해를 입으면<> <#e8a800ff>4초<> 동안 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>45%<>만큼 <#cab944ff>피해를 흡수<>하는 <#cab944ff>보호막<>을 얻습니다. 재사용 대기시간은 <#e8a800ff>90초<>입니다."
         },
+        "maw_of_malmortius": {
+            "name": "맬모셔스의 아귀",
+            "option": "\n<#ff7a3eff>생명선<>: <#a974ffff>마법 피해<>를 입어 <#d94c49ff>체력이 30% 아래로 떨어지면<> <#e8a800ff>3초<> 동안 <#cab944ff>200<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>공격력의 100%<>를 흡수하는 <#cab944ff>보호막<>을 얻고, <#e8a800ff>8초<> 동안 <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>모든 피해 흡혈 10%<>를 얻습니다. 재사용 대기시간은 <#e8a800ff>75초<>입니다."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "찬란한 맬모셔스의 아귀",
+            "option": "\n<#ff7a3eff>생명선<>: <#a974ffff>마법 피해<>를 입어 <#d94c49ff>체력이 30% 아래로 떨어지면<> <#e8a800ff>3초<> 동안 <#cab944ff>200<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>공격력의 100%<>를 흡수하는 <#cab944ff>보호막<>을 얻고, <#e8a800ff>8초<> 동안 <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>모든 피해 흡혈 10%<>를 얻습니다. 재사용 대기시간은 <#e8a800ff>75초<>입니다."
+        },
         "randuins_omen": {
             "name": "란두인의 예언",
             "option": "\n<#ff7a3eff>저항<>: <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>치명타<>로 받은 피해량의 <#60e84dff>30%<>만큼 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>체력을 회복<>합니다."
@@ -6917,6 +7005,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "찬란한 별빛밤 망토",
             "option": "\n<#ff7a3eff>별과 같은 무한함<>: <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>마법 저항력<>이 <#88ccffff>25%<> 증가합니다. 또한 <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>스킬 피해 감소<>를 <#92dc7bff>5%<> (<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>마법 저항력 25<>당 <#92dc7bff>+1%<>) 얻으며, 최대 <#92dc7bff>25%<>까지 적용됩니다."
+        },
+        "kaenic_rookern": {
+            "name": "케이닉 루컨",
+            "option": "\n<#ff7a3eff>마법사의 파멸<>: <#e8a800ff>15초<> 동안 마법 피해를 받지 않은 상태에서 <#a974ffff>마법 피해<>를 입으면 <#e8a800ff>5초<> 동안 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>15%<>만큼 피해를 흡수하는 <#cab944ff>보호막<>을 얻습니다."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "찬란한 케이닉 루컨",
+            "option": "\n<#ff7a3eff>마법사의 파멸<>: <#e8a800ff>15초<> 동안 마법 피해를 받지 않은 상태에서 <#a974ffff>마법 피해<>를 입으면 <#e8a800ff>5초<> 동안 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>15%<>만큼 피해를 흡수하는 <#cab944ff>보호막<>을 얻습니다."
         },
         "hamstringer": {
             "name": "불귀신",
@@ -8072,6 +8168,14 @@
             "name": "レディアント ステラックの篭手",
             "option": "\n<#ff7a3eff>ライフライン<>: <#d94c49ff>体力が30%を下回る<>と、<#e8a800ff>4秒間<>自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>45%<>分のダメージを吸収する<#cab944ff>シールド<>を得る(クールダウン<#e8a800ff>90秒<>)。"
         },
+        "maw_of_malmortius": {
+            "name": "マルモティウスの胃袋",
+            "option": "\n<#ff7a3eff>ライフライン<>: <#a974ffff>魔法ダメージ<>を受けて<#d94c49ff>体力が30%を下回る<>と、<#e8a800ff>3秒間<><#cab944ff>200<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻撃力<>の<#ff9028ff>100%<>を吸収する<#cab944ff>シールド<>を得て、<#e8a800ff>8秒間<><#b7462dff>10%<>の<i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>オムニヴァンプ<>を得る(クールダウン<#e8a800ff>75秒<>)。"
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "レディアント マルモティウスの胃袋",
+            "option": "\n<#ff7a3eff>ライフライン<>: <#a974ffff>魔法ダメージ<>を受けて<#d94c49ff>体力が30%を下回る<>と、<#e8a800ff>3秒間<><#cab944ff>200<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻撃力<>の<#ff9028ff>100%<>を吸収する<#cab944ff>シールド<>を得て、<#e8a800ff>8秒間<><#b7462dff>10%<>の<i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>オムニヴァンプ<>を得る(クールダウン<#e8a800ff>75秒<>)。"
+        },
         "randuins_omen": {
             "name": "ランデュイン オーメン",
             "option": "\n<#ff7a3eff>耐性<>: <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>クリティカル<>で受けたダメージの<#60e84dff>30%<>分<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回復する<>。"
@@ -8143,6 +8247,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "レディアント 星空のマント",
             "option": "\n<#ff7a3eff>無限なること星の如し<>: 自身の合計<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>魔法抵抗力<>が<#88ccffff>25%<>増加する。さらに、<#92dc7bff>5%<>(<#88ccffff>25の<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> 魔法抵抗力<>ごとに<#92dc7bff>+1%<>)の<i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>スキルダメージ減少<>を得る(最大<#92dc7bff>25%<>)。"
+        },
+        "kaenic_rookern": {
+            "name": "ケイニック ルーケルン",
+            "option": "\n<#ff7a3eff>メイジベイン<>: <#e8a800ff>15秒間<>魔法ダメージを受けていない状態で<#a974ffff>魔法ダメージ<>を受けると、<#e8a800ff>5秒間<>自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>15%<>分のダメージを吸収する<#cab944ff>シールド<>を得る。"
+        },
+        "radiant_kaenic_rookern": {
+            "name": "レディアント ケイニック ルーケルン",
+            "option": "\n<#ff7a3eff>メイジベイン<>: <#e8a800ff>15秒間<>魔法ダメージを受けていない状態で<#a974ffff>魔法ダメージ<>を受けると、<#e8a800ff>5秒間<>自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>15%<>分のダメージを吸収する<#cab944ff>シールド<>を得る。"
         },
         "hamstringer": {
             "name": "ハムストリンガー",
@@ -9298,6 +9410,14 @@
             "name": "Lichtversion von Steraks Pegel",
             "option": "\n<#ff7a3eff>Rettungsanker<>: <#d94c49ff>Fällt dein Leben unter 30%<>, erhältst du <#e8a800ff>4 Sekunden<> lang einen <#cab944ff>Schild<>, der Schaden in Höhe von <#60e84dff>45%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<> absorbiert (<#e8a800ff>90 Sekunden<> Abklingzeit)."
         },
+        "maw_of_malmortius": {
+            "name": "Schlund von Malmortius",
+            "option": "\n<#ff7a3eff>Rettungsanker<>: Fällt <#d94c49ff>dein Leben unter 30%<>, weil du <#a974ffff>magischen Schaden<> erleidest, erhältst du <#e8a800ff>3 Sekunden<> lang einen <#cab944ff>Schild<>, der <#cab944ff>200<> + <#ff9028ff>100%<> deines <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Angriffs<> absorbiert, und <#e8a800ff>8 Sekunden<> lang <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>Omnivampir<> (<#e8a800ff>75 Sekunden<> Abklingzeit)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Lichtversion von Schlund von Malmortius",
+            "option": "\n<#ff7a3eff>Rettungsanker<>: Fällt <#d94c49ff>dein Leben unter 30%<>, weil du <#a974ffff>magischen Schaden<> erleidest, erhältst du <#e8a800ff>3 Sekunden<> lang einen <#cab944ff>Schild<>, der <#cab944ff>200<> + <#ff9028ff>100%<> deines <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Angriffs<> absorbiert, und <#e8a800ff>8 Sekunden<> lang <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>Omnivampir<> (<#e8a800ff>75 Sekunden<> Abklingzeit)."
+        },
         "randuins_omen": {
             "name": "Randuins Omen",
             "option": "\n<#ff7a3eff>Widerstandskraft<>: Du <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heilst dich<> um <#60e84dff>30%<> des durch <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>kritische Treffer<> erlittenen Schadens."
@@ -9369,6 +9489,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Lichtversion von Mantel der Sternennacht",
             "option": "\n<#ff7a3eff>Grenzenlos wie die Sterne<>: Erhöht deine gesamte <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>Magieresistenz<> um <#88ccffff>25%<>. Zusätzlich erhältst du <#92dc7bff>5%<> (<#92dc7bff>+1%<> pro <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> Magieresistenz<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>Skill-Schadensreduktion<>, bis zu maximal <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Kaenischer Rookern",
+            "option": "\n<#ff7a3eff>Magieächtung<>: Erleidest du <#a974ffff>magischen Schaden<>, nachdem du <#e8a800ff>15 Sekunden<> lang keinen erlitten hast, erhältst du <#e8a800ff>5 Sekunden<> lang einen <#cab944ff>Schild<>, der Schaden in Höhe von <#60e84dff>15%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<> absorbiert."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Lichtversion von Kaenischer Rookern",
+            "option": "\n<#ff7a3eff>Magieächtung<>: Erleidest du <#a974ffff>magischen Schaden<>, nachdem du <#e8a800ff>15 Sekunden<> lang keinen erlitten hast, erhältst du <#e8a800ff>5 Sekunden<> lang einen <#cab944ff>Schild<>, der Schaden in Höhe von <#60e84dff>15%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<> absorbiert."
         },
         "hamstringer": {
             "name": "Häcksler",
@@ -10524,6 +10652,14 @@
             "name": "Işıltılı Sterak'ın Güvencesi",
             "option": "\n<#ff7a3eff>Can Simidi<>: <#d94c49ff>Canın 30% altına düşünce<> <#e8a800ff>4 saniye<> boyunca <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>45%<> kadar hasar emen bir <#cab944ff>kalkan<> kazanırsın (bekleme süresi <#e8a800ff>90 saniye<>)."
         },
+        "maw_of_malmortius": {
+            "name": "Malmortius'un Ağzı",
+            "option": "\n<#ff7a3eff>Can Simidi<>: Aldığın <#a974ffff>büyü hasarı<> <#d94c49ff>canını 30% altına düşürürse<> <#e8a800ff>3 saniye<> boyunca <#cab944ff>200<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>saldırı gücünün<> <#ff9028ff>100%<> kadar hasar emen bir <#cab944ff>kalkan<> ve <#e8a800ff>8 saniye<> boyunca <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>mutlak sömürü<> kazanırsın (bekleme süresi <#e8a800ff>75 saniye<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Işıltılı Malmortius'un Ağzı",
+            "option": "\n<#ff7a3eff>Can Simidi<>: Aldığın <#a974ffff>büyü hasarı<> <#d94c49ff>canını 30% altına düşürürse<> <#e8a800ff>3 saniye<> boyunca <#cab944ff>200<> + <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>saldırı gücünün<> <#ff9028ff>100%<> kadar hasar emen bir <#cab944ff>kalkan<> ve <#e8a800ff>8 saniye<> boyunca <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>mutlak sömürü<> kazanırsın (bekleme süresi <#e8a800ff>75 saniye<>)."
+        },
         "randuins_omen": {
             "name": "Randuin'in Alameti",
             "option": "\n<#ff7a3eff>Direnç<>: <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>Kritik vuruşlardan<> aldığın hasarın <#60e84dff>30%<> kadar <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>iyileşirsin<>."
@@ -10595,6 +10731,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Işıltılı Yıldızlı Gece Pelerini",
             "option": "\n<#ff7a3eff>Yıldızlar Gibi Hudutsuz<>: Toplam <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>büyü direncini<> <#88ccffff>25%<> artırır. Ayrıca <#92dc7bff>5%<> (her <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> büyü direnci<> için <#92dc7bff>+1%<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>yetenek hasarı azaltma<> kazanırsın; en fazla <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Kutluyas Rukern",
+            "option": "\n<#ff7a3eff>Büyüboğan<>: <#e8a800ff>15 saniye<> boyunca büyü hasarı almamışken <#a974ffff>büyü hasarı<> alırsan <#e8a800ff>5 saniye<> boyunca <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>15%<> kadar hasar emen bir <#cab944ff>kalkan<> kazanırsın."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Işıltılı Kutluyas Rukern",
+            "option": "\n<#ff7a3eff>Büyüboğan<>: <#e8a800ff>15 saniye<> boyunca büyü hasarı almamışken <#a974ffff>büyü hasarı<> alırsan <#e8a800ff>5 saniye<> boyunca <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>15%<> kadar hasar emen bir <#cab944ff>kalkan<> kazanırsın."
         },
         "hamstringer": {
             "name": "Köstekleyici",
@@ -11750,6 +11894,14 @@
             "name": "Calibrador de Sterak radiante",
             "option": "\n<#ff7a3eff>Salvavidas<>: <#d94c49ff>Bajar del 30% de salud<> otorga un <#cab944ff>escudo<> que absorbe daño equivalente al <#60e84dff>45%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<> durante <#e8a800ff>4 segundos<> (<#e8a800ff>90 segundos<> de enfriamiento)."
         },
+        "maw_of_malmortius": {
+            "name": "Fauces de Malmortius",
+            "option": "\n<#ff7a3eff>Salvavidas<>: Recibir <#a974ffff>daño mágico<> que te deje <#d94c49ff>por debajo del 30% de salud<> otorga un <#cab944ff>escudo<> que absorbe <#cab944ff>200<> + <#ff9028ff>100%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>daño de ataque<> durante <#e8a800ff>3 segundos<> y un <#b7462dff>10%<> de <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omnisucción<> durante <#e8a800ff>8 segundos<> (<#e8a800ff>75 segundos<> de enfriamiento)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Fauces de Malmortius radiantes",
+            "option": "\n<#ff7a3eff>Salvavidas<>: Recibir <#a974ffff>daño mágico<> que te deje <#d94c49ff>por debajo del 30% de salud<> otorga un <#cab944ff>escudo<> que absorbe <#cab944ff>200<> + <#ff9028ff>100%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>daño de ataque<> durante <#e8a800ff>3 segundos<> y un <#b7462dff>10%<> de <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omnisucción<> durante <#e8a800ff>8 segundos<> (<#e8a800ff>75 segundos<> de enfriamiento)."
+        },
         "randuins_omen": {
             "name": "Presagio de Randuin",
             "option": "\n<#ff7a3eff>Adaptabilidad<>: Te <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>curas<> un <#60e84dff>30%<> del daño recibido de <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>impactos críticos<>."
@@ -11821,6 +11973,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Capa de la noche estrellada radiante",
             "option": "\n<#ff7a3eff>Infinito como el firmamento<>: Aumenta tu <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>resistencia mágica<> total un <#88ccffff>25%<>. Además, obtienes un <#92dc7bff>5%<> (<#92dc7bff>+1%<> por cada <#88ccffff>25 de <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> resistencia mágica<>) de <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>reducción de daño de habilidad<>, hasta un máximo del <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Rookern kaénico",
+            "option": "\n<#ff7a3eff>Perdición del mago<>: Recibir <#a974ffff>daño mágico<> tras <#e8a800ff>15 segundos<> sin recibirlo otorga un <#cab944ff>escudo<> que absorbe daño equivalente al <#60e84dff>15%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<> durante <#e8a800ff>5 segundos<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Rookern kaénico radiante",
+            "option": "\n<#ff7a3eff>Perdición del mago<>: Recibir <#a974ffff>daño mágico<> tras <#e8a800ff>15 segundos<> sin recibirlo otorga un <#cab944ff>escudo<> que absorbe daño equivalente al <#60e84dff>15%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<> durante <#e8a800ff>5 segundos<>."
         },
         "hamstringer": {
             "name": "Quematalones",
@@ -12976,6 +13136,14 @@
             "name": "Gage de Sterak de la lumière",
             "option": "\n<#ff7a3eff>Lien vital<>: <#d94c49ff>Passer sous 30% de vos PV<> octroie un <#cab944ff>bouclier<> qui absorbe des dégâts équivalents à <#60e84dff>45%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<> pendant <#e8a800ff>4 secondes<> (délai de récupération : <#e8a800ff>90 secondes<>)."
         },
+        "maw_of_malmortius": {
+            "name": "Gueule de Malmortius",
+            "option": "\n<#ff7a3eff>Lien vital<>: Subir des <#a974ffff>dégâts magiques<> qui vous laissent <#d94c49ff>sous 30% de vos PV<> octroie un <#cab944ff>bouclier<> qui absorbe <#cab944ff>200<> + <#ff9028ff>100%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>dégâts d'attaque<> pendant <#e8a800ff>3 secondes<> et <#b7462dff>10%<> d'<i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omnivampirisme<> pendant <#e8a800ff>8 secondes<> (délai de récupération : <#e8a800ff>75 secondes<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Gueule de Malmortius de la lumière",
+            "option": "\n<#ff7a3eff>Lien vital<>: Subir des <#a974ffff>dégâts magiques<> qui vous laissent <#d94c49ff>sous 30% de vos PV<> octroie un <#cab944ff>bouclier<> qui absorbe <#cab944ff>200<> + <#ff9028ff>100%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>dégâts d'attaque<> pendant <#e8a800ff>3 secondes<> et <#b7462dff>10%<> d'<i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omnivampirisme<> pendant <#e8a800ff>8 secondes<> (délai de récupération : <#e8a800ff>75 secondes<>)."
+        },
         "randuins_omen": {
             "name": "Présage de Randuin",
             "option": "\n<#ff7a3eff>Vigueur<>: Vous vous <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>soignez<> de <#60e84dff>30%<> des dégâts subis des <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>coups critiques<>."
@@ -13047,6 +13215,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Manteau de nuit étoilée de la lumière",
             "option": "\n<#ff7a3eff>Voûte infinie<>: Augmente votre <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>résistance magique<> totale de <#88ccffff>25%<>. De plus, vous gagnez <#92dc7bff>5%<> (<#92dc7bff>+1%<> par tranche de <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> résistance magique<>) de <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>réduction des dégâts de compétence<>, jusqu'à un maximum de <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Rookern kaénique",
+            "option": "\n<#ff7a3eff>Fléau des mages<>: Subir des <#a974ffff>dégâts magiques<> après <#e8a800ff>15 secondes<> sans en subir octroie un <#cab944ff>bouclier<> qui absorbe des dégâts équivalents à <#60e84dff>15%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<> pendant <#e8a800ff>5 secondes<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Rookern kaénique de la lumière",
+            "option": "\n<#ff7a3eff>Fléau des mages<>: Subir des <#a974ffff>dégâts magiques<> après <#e8a800ff>15 secondes<> sans en subir octroie un <#cab944ff>bouclier<> qui absorbe des dégâts équivalents à <#60e84dff>15%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<> pendant <#e8a800ff>5 secondes<>."
         },
         "hamstringer": {
             "name": "Coupe-jarrets",
@@ -14202,6 +14378,14 @@
             "name": "Pegno di Sterak Radioso",
             "option": "\n<#ff7a3eff>Linea vitale<>: <#d94c49ff>Scendere sotto il 30% di salute<> conferisce uno <#cab944ff>scudo<> che assorbe danni pari al <#60e84dff>45%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<> per <#e8a800ff>4 secondi<> (ricarica di <#e8a800ff>90 secondi<>)."
         },
+        "maw_of_malmortius": {
+            "name": "Fauci di Malmortius",
+            "option": "\n<#ff7a3eff>Linea vitale<>: Subire <#a974ffff>danni magici<> che ti lasciano <#d94c49ff>sotto il 30% di salute<> conferisce uno <#cab944ff>scudo<> che assorbe <#cab944ff>200<> + <#ff9028ff>100%<> del tuo <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>attacco<> per <#e8a800ff>3 secondi<> e il <#b7462dff>10%<> di <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>rubavita globale<> per <#e8a800ff>8 secondi<> (ricarica di <#e8a800ff>75 secondi<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Fauci di Malmortius Radiose",
+            "option": "\n<#ff7a3eff>Linea vitale<>: Subire <#a974ffff>danni magici<> che ti lasciano <#d94c49ff>sotto il 30% di salute<> conferisce uno <#cab944ff>scudo<> che assorbe <#cab944ff>200<> + <#ff9028ff>100%<> del tuo <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>attacco<> per <#e8a800ff>3 secondi<> e il <#b7462dff>10%<> di <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>rubavita globale<> per <#e8a800ff>8 secondi<> (ricarica di <#e8a800ff>75 secondi<>)."
+        },
         "randuins_omen": {
             "name": "Orgoglio di Randuin",
             "option": "\n<#ff7a3eff>Resilienza<>: Ti <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>curi<> del <#60e84dff>30%<> dei danni subiti dai <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>colpi critici<>."
@@ -14273,6 +14457,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Mantello della notte stellata Radioso",
             "option": "\n<#ff7a3eff>Senza limiti come le stelle<>: Aumenta la tua <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>resistenza magica<> totale del <#88ccffff>25%<>. Inoltre, ottieni il <#92dc7bff>5%<> (<#92dc7bff>+1%<> ogni <#88ccffff>25 di <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> resistenza magica<>) di <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>riduzione dei danni da abilità<>, fino a un massimo del <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Rookern kaenico",
+            "option": "\n<#ff7a3eff>Castigamaghi<>: Subire <#a974ffff>danni magici<> dopo <#e8a800ff>15 secondi<> senza subirne conferisce uno <#cab944ff>scudo<> che assorbe danni pari al <#60e84dff>15%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<> per <#e8a800ff>5 secondi<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Rookern kaenico Radioso",
+            "option": "\n<#ff7a3eff>Castigamaghi<>: Subire <#a974ffff>danni magici<> dopo <#e8a800ff>15 secondi<> senza subirne conferisce uno <#cab944ff>scudo<> che assorbe danni pari al <#60e84dff>15%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<> per <#e8a800ff>5 secondi<>."
         },
         "hamstringer": {
             "name": "Tendinite",
@@ -15428,6 +15620,14 @@
             "name": "聖光史特拉克手套",
             "option": "\n<#ff7a3eff>命脈<>：<#d94c49ff>生命值低於30%時<>，獲得可吸收自身<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>45%<>傷害的<#cab944ff>護盾<>，持續<#e8a800ff>4秒<>（冷卻時間<#e8a800ff>90秒<>）。"
         },
+        "maw_of_malmortius": {
+            "name": "魔提斯深淵",
+            "option": "\n<#ff7a3eff>命脈<>：受到<#a974ffff>魔法傷害<>使<#d94c49ff>生命值低於30%<>時，獲得可吸收<#cab944ff>200<> + 自身<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>物理攻擊<><#ff9028ff>100%<>傷害的<#cab944ff>護盾<>，持續<#e8a800ff>3秒<>，並獲得<#b7462dff>10%<><i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>全能吸血<>，持續<#e8a800ff>8秒<>（冷卻時間<#e8a800ff>75秒<>）。"
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "聖光魔提斯深淵",
+            "option": "\n<#ff7a3eff>命脈<>：受到<#a974ffff>魔法傷害<>使<#d94c49ff>生命值低於30%<>時，獲得可吸收<#cab944ff>200<> + 自身<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>物理攻擊<><#ff9028ff>100%<>傷害的<#cab944ff>護盾<>，持續<#e8a800ff>3秒<>，並獲得<#b7462dff>10%<><i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>全能吸血<>，持續<#e8a800ff>8秒<>（冷卻時間<#e8a800ff>75秒<>）。"
+        },
         "randuins_omen": {
             "name": "蘭頓之兆",
             "option": "\n<#ff7a3eff>抗壓<>：<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回復<>受到<i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>暴擊<>傷害的<#60e84dff>30%<>。"
@@ -15499,6 +15699,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "聖光星夜斗篷",
             "option": "\n<#ff7a3eff>多如繁星<>：總<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>魔法防禦<>提高<#88ccffff>25%<>。此外，獲得<#92dc7bff>5%<>（每<#88ccffff>25<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> 魔法防禦<>增加<#92dc7bff>1%<>）<i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>技能傷害減免<>，最多<#92dc7bff>25%<>。"
+        },
+        "kaenic_rookern": {
+            "name": "凱尼克欺瞞者",
+            "option": "\n<#ff7a3eff>法師殺手<>：若在<#e8a800ff>15秒<>內未受到魔法傷害，則受到<#a974ffff>魔法傷害<>時獲得可吸收自身<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>15%<>傷害的<#cab944ff>護盾<>，持續<#e8a800ff>5秒<>。"
+        },
+        "radiant_kaenic_rookern": {
+            "name": "聖光凱尼克欺瞞者",
+            "option": "\n<#ff7a3eff>法師殺手<>：若在<#e8a800ff>15秒<>內未受到魔法傷害，則受到<#a974ffff>魔法傷害<>時獲得可吸收自身<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>15%<>傷害的<#cab944ff>護盾<>，持續<#e8a800ff>5秒<>。"
         },
         "hamstringer": {
             "name": "斷筋",
@@ -16654,6 +16862,14 @@
             "name": "Świetlista Gruboskórność Steraka",
             "option": "\n<#ff7a3eff>Linia Życia<>: <#d94c49ff>Spadek zdrowia poniżej 30%<> zapewnia <#cab944ff>tarczę<>, która pochłania obrażenia równe <#60e84dff>45%<> twojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<> na <#e8a800ff>4 sek.<> (czas odnowienia: <#e8a800ff>90 sek.<>)."
         },
+        "maw_of_malmortius": {
+            "name": "Paszcza Malmortiusa",
+            "option": "\n<#ff7a3eff>Linia Życia<>: Otrzymanie <#a974ffff>obrażeń magicznych<>, po których masz <#d94c49ff>mniej niż 30% zdrowia<>, zapewnia na <#e8a800ff>3 sek.<> <#cab944ff>tarczę<>, która pochłania <#cab944ff>200<> + <#ff9028ff>100%<> twoich <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>obrażeń od ataku<>, oraz na <#e8a800ff>8 sek.<> <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>wszechwampiryzmu<> (czas odnowienia: <#e8a800ff>75 sek.<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Świetlista Paszcza Malmortiusa",
+            "option": "\n<#ff7a3eff>Linia Życia<>: Otrzymanie <#a974ffff>obrażeń magicznych<>, po których masz <#d94c49ff>mniej niż 30% zdrowia<>, zapewnia na <#e8a800ff>3 sek.<> <#cab944ff>tarczę<>, która pochłania <#cab944ff>200<> + <#ff9028ff>100%<> twoich <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>obrażeń od ataku<>, oraz na <#e8a800ff>8 sek.<> <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>wszechwampiryzmu<> (czas odnowienia: <#e8a800ff>75 sek.<>)."
+        },
         "randuins_omen": {
             "name": "Omen Randuina",
             "option": "\n<#ff7a3eff>Wytrzymałość<>: <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Leczysz się<> o <#60e84dff>30%<> obrażeń otrzymanych od <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>trafień krytycznych<>."
@@ -16725,6 +16941,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Świetlista Peleryna Gwieździstej Nocy",
             "option": "\n<#ff7a3eff>Bezkresność Gwiazd<>: Zwiększa twoją całkowitą <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>odporność na magię<> o <#88ccffff>25%<>. Dodatkowo zyskujesz <#92dc7bff>5%<> (<#92dc7bff>+1%<> za każde <#88ccffff>25 pkt <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> odporności na magię<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>redukcji obrażeń od umiejętności<>, maksymalnie <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Kaeniczna Powłoka",
+            "option": "\n<#ff7a3eff>Zmora Maga<>: Otrzymanie <#a974ffff>obrażeń magicznych<> po <#e8a800ff>15 sek.<> bez nich zapewnia na <#e8a800ff>5 sek.<> <#cab944ff>tarczę<>, która pochłania obrażenia równe <#60e84dff>15%<> twojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Świetlista Kaeniczna Powłoka",
+            "option": "\n<#ff7a3eff>Zmora Maga<>: Otrzymanie <#a974ffff>obrażeń magicznych<> po <#e8a800ff>15 sek.<> bez nich zapewnia na <#e8a800ff>5 sek.<> <#cab944ff>tarczę<>, która pochłania obrażenia równe <#60e84dff>15%<> twojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<>."
         },
         "hamstringer": {
             "name": "Ścięgnopruj",
@@ -17880,6 +18104,14 @@
             "name": "Radiant Sterak's Gage",
             "option": "\n<#ff7a3eff>Lifeline<>: <#d94c49ff>เมื่อพลังชีวิตลดต่ำกว่า 30%<> จะได้รับ<#cab944ff>โล่ป้องกัน<>ที่ดูดซับดาเมจเท่ากับ <#60e84dff>45%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณ เป็นเวลา <#e8a800ff>4 วินาที<> (คูลดาวน์ <#e8a800ff>90 วินาที<>)"
         },
+        "maw_of_malmortius": {
+            "name": "Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: เมื่อได้รับ<#a974ffff>ดาเมจเวท<>จน<#d94c49ff>พลังชีวิตลดต่ำกว่า 30%<> จะได้รับ<#cab944ff>โล่ป้องกัน<>ที่ดูดซับ <#cab944ff>200<> + <#ff9028ff>100%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>พลังโจมตี<>ของคุณ เป็นเวลา <#e8a800ff>3 วินาที<> และได้รับ<i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>ดูดเลือดต่อความเสียหายที่ทำได้<> <#b7462dff>10%<> เป็นเวลา <#e8a800ff>8 วินาที<> (คูลดาวน์ <#e8a800ff>75 วินาที<>)"
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Radiant Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: เมื่อได้รับ<#a974ffff>ดาเมจเวท<>จน<#d94c49ff>พลังชีวิตลดต่ำกว่า 30%<> จะได้รับ<#cab944ff>โล่ป้องกัน<>ที่ดูดซับ <#cab944ff>200<> + <#ff9028ff>100%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>พลังโจมตี<>ของคุณ เป็นเวลา <#e8a800ff>3 วินาที<> และได้รับ<i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>ดูดเลือดต่อความเสียหายที่ทำได้<> <#b7462dff>10%<> เป็นเวลา <#e8a800ff>8 วินาที<> (คูลดาวน์ <#e8a800ff>75 วินาที<>)"
+        },
         "randuins_omen": {
             "name": "Randuin's Omen",
             "option": "\n<#ff7a3eff>Resilience<>: คุณ<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>ฮีล<> <#60e84dff>30%<> ของดาเมจที่ได้รับจาก<i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>คริติคอล<>"
@@ -17951,6 +18183,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Radiant Cloak of Starry Night",
             "option": "\n<#ff7a3eff>Limitless as the Stars<>: เพิ่ม<i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>ต้านทานเวท<>รวมของคุณขึ้น <#88ccffff>25%<> นอกจากนี้ยังได้รับ<i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>ลดดาเมจจากสกิล<> <#92dc7bff>5%<> (<#92dc7bff>+1%<> ต่อทุก<#88ccffff><i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> ต้านทานเวท 25<>) สูงสุด <#92dc7bff>25%<>"
+        },
+        "kaenic_rookern": {
+            "name": "Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: เมื่อได้รับ<#a974ffff>ดาเมจเวท<>หลังจากไม่ได้รับดาเมจเวทมาเป็นเวลา <#e8a800ff>15 วินาที<> จะได้รับ<#cab944ff>โล่ป้องกัน<>ที่ดูดซับดาเมจเท่ากับ <#60e84dff>15%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณ เป็นเวลา <#e8a800ff>5 วินาที<>"
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Radiant Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: เมื่อได้รับ<#a974ffff>ดาเมจเวท<>หลังจากไม่ได้รับดาเมจเวทมาเป็นเวลา <#e8a800ff>15 วินาที<> จะได้รับ<#cab944ff>โล่ป้องกัน<>ที่ดูดซับดาเมจเท่ากับ <#60e84dff>15%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณ เป็นเวลา <#e8a800ff>5 วินาที<>"
         },
         "hamstringer": {
             "name": "Hamstringer",
@@ -19106,6 +19346,14 @@
             "name": "Radiant Sterak's Gage",
             "option": "\n<#ff7a3eff>Lifeline<>: <#d94c49ff>Onder 30% gezondheid zakken<> geeft <#e8a800ff>4 seconden<> lang een <#cab944ff>schild<> dat schade absorbeert gelijk aan <#60e84dff>45%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale gezondheid<> (<#e8a800ff>90 seconden<> afkoeltijd)."
         },
+        "maw_of_malmortius": {
+            "name": "Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: <#a974ffff>Magische schade<> oplopen waardoor je <#d94c49ff>onder 30% gezondheid<> komt, geeft <#e8a800ff>3 seconden<> lang een <#cab944ff>schild<> dat <#cab944ff>200<> + <#ff9028ff>100%<> van je <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>aanvalsschade<> absorbeert, en <#e8a800ff>8 seconden<> lang <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omnivamp<> (<#e8a800ff>75 seconden<> afkoeltijd)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Radiant Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: <#a974ffff>Magische schade<> oplopen waardoor je <#d94c49ff>onder 30% gezondheid<> komt, geeft <#e8a800ff>3 seconden<> lang een <#cab944ff>schild<> dat <#cab944ff>200<> + <#ff9028ff>100%<> van je <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>aanvalsschade<> absorbeert, en <#e8a800ff>8 seconden<> lang <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omnivamp<> (<#e8a800ff>75 seconden<> afkoeltijd)."
+        },
         "randuins_omen": {
             "name": "Randuin's Omen",
             "option": "\n<#ff7a3eff>Resilience<>: Je <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>geneest<> <#60e84dff>30%<> van de schade die je oploopt door <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>kritieke treffers<>."
@@ -19177,6 +19425,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Radiant Cloak of Starry Night",
             "option": "\n<#ff7a3eff>Limitless as the Stars<>: Verhoogt je totale <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>magieweerstand<> met <#88ccffff>25%<>. Daarnaast krijg je <#92dc7bff>5%<> (<#92dc7bff>+1%<> per <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> magieweerstand<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>vaardigheidsschadereductie<>, tot maximaal <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: <#a974ffff>Magische schade<> oplopen nadat je er <#e8a800ff>15 seconden<> lang geen hebt opgelopen, geeft <#e8a800ff>5 seconden<> lang een <#cab944ff>schild<> dat schade absorbeert gelijk aan <#60e84dff>15%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale gezondheid<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Radiant Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: <#a974ffff>Magische schade<> oplopen nadat je er <#e8a800ff>15 seconden<> lang geen hebt opgelopen, geeft <#e8a800ff>5 seconden<> lang een <#cab944ff>schild<> dat schade absorbeert gelijk aan <#60e84dff>15%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale gezondheid<>."
         },
         "hamstringer": {
             "name": "Hamstringer",
@@ -20332,6 +20588,14 @@
             "name": "Radiant Sterak's Gage",
             "option": "\n<#ff7a3eff>Lifeline<>: <#d94c49ff>Ke emi kou ola ma lalo o 30%<>, loaʻa iā ʻoe he <#cab944ff>pale kaua<> e omo ana i ka pōʻino e like me <#60e84dff>45%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<> no <#e8a800ff>4 kekona<> (manawa kali hou <#e8a800ff>90 kekona<>)."
         },
+        "maw_of_malmortius": {
+            "name": "Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: Ke loaʻa ʻoe i ka <#a974ffff>pōʻino kilokilo<> a <#d94c49ff>emi kou ola ma lalo o 30%<>, loaʻa iā ʻoe he <#cab944ff>pale kaua<> e omo ana i <#cab944ff>200<> + <#ff9028ff>100%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>ikaika hoʻouka<> no <#e8a800ff>3 kekona<> a me <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omo ola piha<> no <#e8a800ff>8 kekona<> (manawa kali hou <#e8a800ff>75 kekona<>)."
+        },
+        "radiant_maw_of_malmortius": {
+            "name": "Radiant Maw of Malmortius",
+            "option": "\n<#ff7a3eff>Lifeline<>: Ke loaʻa ʻoe i ka <#a974ffff>pōʻino kilokilo<> a <#d94c49ff>emi kou ola ma lalo o 30%<>, loaʻa iā ʻoe he <#cab944ff>pale kaua<> e omo ana i <#cab944ff>200<> + <#ff9028ff>100%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>ikaika hoʻouka<> no <#e8a800ff>3 kekona<> a me <#b7462dff>10%<> <i#asset/base/ui/banpick/champion_stat_icon:vamp_0> <#b7462dff>omo ola piha<> no <#e8a800ff>8 kekona<> (manawa kali hou <#e8a800ff>75 kekona<>)."
+        },
         "randuins_omen": {
             "name": "Randuin's Omen",
             "option": "\n<#ff7a3eff>Resilience<>: <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Hoʻōla ʻia ʻoe<> i <#60e84dff>30%<> o ka pōʻino i loaʻa mai nā <i#asset/base/ui/banpick/champion_stat_icon:crit_chance_0> <#d45656ff>kū hōʻino<>."
@@ -20403,6 +20667,14 @@
         "radiant_cloak_of_starry_night": {
             "name": "Radiant Cloak of Starry Night",
             "option": "\n<#ff7a3eff>Limitless as the Stars<>: Hoʻonui i kou <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> <#88ccffff>kūʻē kilokilo<> holoʻokoʻa ma <#88ccffff>25%<>. Eia hou, loaʻa iā ʻoe he <#92dc7bff>5%<> (<#92dc7bff>+1%<> no kēlā me kēia <#88ccffff>25 <i#asset/base/ui/banpick/champion_stat_icon:magic resistance_0> kūʻē kilokilo<>) <i#asset/base/ui/banpick/champion_stat_icon:skill_damage_reduction_0> <#92dc7bff>hoʻēmi pōʻino mākau<>, a hiki i <#92dc7bff>25%<>."
+        },
+        "kaenic_rookern": {
+            "name": "Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: Ke loaʻa ʻoe i ka <#a974ffff>pōʻino kilokilo<> ma hope o <#e8a800ff>15 kekona<> me ka loaʻa ʻole, loaʻa iā ʻoe he <#cab944ff>pale kaua<> e omo ana i ka pōʻino e like me <#60e84dff>15%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<> no <#e8a800ff>5 kekona<>."
+        },
+        "radiant_kaenic_rookern": {
+            "name": "Radiant Kaenic Rookern",
+            "option": "\n<#ff7a3eff>Magebane<>: Ke loaʻa ʻoe i ka <#a974ffff>pōʻino kilokilo<> ma hope o <#e8a800ff>15 kekona<> me ka loaʻa ʻole, loaʻa iā ʻoe he <#cab944ff>pale kaua<> e omo ana i ka pōʻino e like me <#60e84dff>15%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<> no <#e8a800ff>5 kekona<>."
         },
         "hamstringer": {
             "name": "Hamstringer",

@@ -32,7 +32,10 @@ const STOLEN_LEN: usize = PROLOGUE_PUSHES.len();
 
 const ABSOLUTE_JUMP_LEN: usize = 12;
 
-// 0.8.0: still not migrated; the beam search's only caller is `0x16f28a0` (5988 bytes), the
+// 0.8.1: still not migrated; the beam search is `0x2233a50`, its only caller `0x22b8b00` (5839
+// bytes), and the bytes below still match nothing, so the hook stays off.
+//
+// 0.8.0: not migrated; the beam search's only caller is `0x16f28a0` (5988 bytes), the
 // beta's rewritten function, and the bytes below still match nothing.
 //
 // 0.8.0-beta rewrote this function: the beam search's only caller is now `0x1a8de70` (5956 bytes,

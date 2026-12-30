@@ -56,6 +56,7 @@ impl StableItem for CaulfieldsWarhammer {
         vec![
             "eclipse".to_string(),
             "deaths_dance".to_string(),
+            "maw_of_malmortius".to_string(),
             "ravenous_hydra".to_string(),
             "seryldas_grudge".to_string(),
         ]

@@ -8,6 +8,11 @@ const VOIDSPAWN_MOVE_SPEED: usize = 1600;
 const GATE_DURATION_SECONDS: f64 = 120.0;
 const GATE_COOLDOWN_SECONDS: f64 = 120.0;
 const SUMMON_INTERVAL_SECONDS: f64 = 4.0;
+// The portal's picture (`effects/zzrot_void_gate`), bound in
+// `view/effects.view_effects`. One play is eight frames of 0.125 s; it is
+// replayed on that beat for as long as the portal stands.
+const GATE_EFFECT: &str = "riot_void_gate";
+const GATE_PLAY_TICKS: usize = 60;
 const POINT_RUNNER_BUILD_TICKS: usize = (2.0 * TICKS_PER_SECOND) as usize;
 const POINT_RUNNER_RANGE: u64 = 100_000;
 
@@ -22,6 +27,8 @@ pub struct ZzrotPortal {
     summon_remaining: usize,
     summon_count: usize,
     gate_pos: Option<(u64, u64)>,
+    // Ticks until the picture is played again.
+    gate_until_play: usize,
     point_runner_ticks: usize,
     point_runner_buff_cooldown: usize,
 }
@@ -42,6 +49,7 @@ impl ZzrotPortal {
             summon_remaining: 0,
             summon_count: 0,
             gate_pos: None,
+            gate_until_play: 0,
             point_runner_ticks: 0,
             point_runner_buff_cooldown: 0,
         }
@@ -111,6 +119,7 @@ impl StableItem for ZzrotPortal {
         self.summon_remaining = 0;
         self.summon_count = 0;
         self.gate_pos = None;
+        self.gate_until_play = 0;
         self.point_runner_ticks = 0;
         self.point_runner_buff_cooldown = 0;
     }
@@ -136,6 +145,7 @@ impl StableItem for ZzrotPortal {
                 return;
             };
             self.gate_pos = Some(pos);
+            self.gate_until_play = 0;
             self.gate_remaining = ticks(GATE_DURATION_SECONDS);
             self.summon_remaining = ticks(SUMMON_INTERVAL_SECONDS);
             self.summon_count = 0;
@@ -147,6 +157,7 @@ impl StableItem for ZzrotPortal {
         self.gate_cooldown = self.gate_cooldown.saturating_sub(1);
 
         if self.gate_remaining > 0 {
+            self.draw_gate(ctx, player);
             self.gate_remaining -= 1;
             self.summon_remaining = self.summon_remaining.saturating_sub(1);
             if self.summon_remaining == 0 {
@@ -175,6 +186,26 @@ impl StableItem for ZzrotPortal {
 }
 
 impl ZzrotPortal {
+    // Keeps the portal's picture up. It stands through its carrier's death, as
+    // the portal does, so a dead carrier is not ruled out here.
+    fn draw_gate(&mut self, ctx: &mut StableSim<'_>, player: usize) {
+        if self.gate_until_play == 0 {
+            let Some((x, y)) = self.gate_pos else {
+                return;
+            };
+            let Some(carrier) = ctx
+                .get_player(player)
+                .and_then(|p| p.champion())
+                .map(|c| c.id())
+            else {
+                return;
+            };
+            ctx.play_view_effect(GATE_EFFECT, carrier, &InputTargetV1::pos(x, y), 0, 0, 0);
+            self.gate_until_play = GATE_PLAY_TICKS;
+        }
+        self.gate_until_play -= 1;
+    }
+
     fn summon_voidspawn(&mut self, ctx: &mut StableSim<'_>, player: usize) {
         let Some((carrier, team, max_hp, carrier_stat)) = ctx
             .get_player(player)
