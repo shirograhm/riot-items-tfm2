@@ -1461,7 +1461,7 @@ const FIELD_FORMATS: [FieldFormat; 6] = [
     },
 ];
 
-const ROW_FORMATS: [RowFormat; 158] = [
+const ROW_FORMATS: [RowFormat; 156] = [
     row(
         "deaths_dance",
         "effect_delayed_damage_percent",
@@ -2211,17 +2211,6 @@ const ROW_FORMATS: [RowFormat; 158] = [
     .unit(unit::OF_DAMAGE_DEALT),
     row(
         "mercurial_scimitar",
-        "effect_move_speed_mult",
-        label::MOVEMENT_SPEED,
-    ),
-    row(
-        "zzrot_portal",
-        "effect_caster_hp_percent_damage",
-        label::DAMAGE,
-    )
-    .unit(unit::MAX_HP),
-    row(
-        "zzrot_portal",
         "effect_move_speed_mult",
         label::MOVEMENT_SPEED,
     ),

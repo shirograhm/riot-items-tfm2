@@ -1,7 +1,7 @@
 //! The match hook: what runs once per match tick rather than per item. Heal
 //! and Shield Power, the build panels, the balance patches, Shared Riches
-//! (which an item's own `update` cannot pay to a dead carrier), Zz'Rot
-//! Portal's Voidspawns and the end-of-match item capture.
+//! (which an item's own `update` cannot pay to a dead carrier) and the
+//! end-of-match item capture.
 
 use mod_api_stable::*;
 
@@ -28,7 +28,6 @@ impl StableMatchHook for MatchHooks {
         crate::patches::on_match_tick(sim);
         if !sim.is_end() {
             perf::time(Section::MatchRiches, || self.riches.pay(sim));
-            crate::voidspawns::on_match_tick(sim);
         }
         perf::time(Section::MatchCapture, || {
             crate::item_stats::sim::EndOfMatchItems.on_match_tick(sim, rng_seed)

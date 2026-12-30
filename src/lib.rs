@@ -36,7 +36,7 @@ pub(crate) use ui::{
     item_cooldowns, item_counts, item_spend, match_builds, options_row, solo_rank_ui, strategy_ui,
 };
 pub(crate) use utils::{
-    config, extra_stats, game_text, heal_shield_power, own_team_log, perf, upgrade_carry, voidspawns,
+    config, extra_stats, game_text, heal_shield_power, own_team_log, perf, upgrade_carry,
 };
 pub(crate) use vfx::{
     add_stack, immolate_burn, immolate_targets, immolate_wins, mark_immolate, note_immolate, refresh_buff, size_percent, sized_range, Annul,
@@ -56,8 +56,8 @@ fn ticks(seconds: f64) -> usize {
     (seconds * TICKS_PER_SECOND).round() as usize
 }
 
-// A jungle camp or epic monster. Summoned units (Voidspawns, ghouls, bears and
-// the like) and the nexus are none of the three either, so they are told apart
+// A jungle camp or epic monster. Summoned units (ghouls, bears and the
+// like) and the nexus are none of the three either, so they are told apart
 // by kind; a host too old to say calls them monsters.
 fn is_monster(entity: &StableEntity<'_, '_>) -> bool {
     !entity.is_champion()
@@ -753,7 +753,6 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("void_staff" => VoidStaff));
     reg.add_item(configured!("voltaic_cyclosword" => VoltaicCyclosword));
     reg.add_item(configured!("warmogs_armor" => WarmogsArmor));
-    reg.add_item(configured!("zzrot_portal" => ZzrotPortal));
     reg.add_item(configured!("wits_end" => WitsEnd));
     reg.add_item(configured!("youmuus_ghostblade" => YoumuusGhostblade));
     reg.add_item(configured!("yun_tal_wildarrows" => YunTalWildarrows, passive_crit));
@@ -876,7 +875,6 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured_radiant!("radiant_void_staff" => VoidStaff));
     reg.add_item(configured_radiant!("radiant_voltaic_cyclosword" => VoltaicCyclosword));
     reg.add_item(configured_radiant!("radiant_warmogs_armor" => WarmogsArmor));
-    reg.add_item(configured_radiant!("radiant_zzrot_portal" => ZzrotPortal));
     reg.add_item(configured_radiant!("radiant_wits_end" => WitsEnd));
     reg.add_item(configured_radiant!("radiant_youmuus_ghostblade" => YoumuusGhostblade));
     reg.add_item(

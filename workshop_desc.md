@@ -1,4 +1,4 @@
-Overhauls the item system by adding 6 item slots & 276 new items (160 base + 116 Radiant) to Teamfight Manager 2.  
+Overhauls the item system by adding 6 item slots & 274 new items (159 base + 115 Radiant) to Teamfight Manager 2.  
 Also adds custom icons for Armor Penetration, Magic Penetration, Ability Haste, Tenacity, Omnivamp, and Skill Damage Reduction.  
 Champions start each match with 250 gold instead of 500.  
 

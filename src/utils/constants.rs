@@ -16,7 +16,3 @@ pub(crate) const DOT_TICK_RATE: usize = 12;
 
 pub(crate) const AURA_DURATION_TICKS: usize = 60;
 pub(crate) const AURA_REFRESH_TICKS: usize = 20;
-
-// The unit Zz'Rot Portal summons. The name binds the unit to this mod's
-// Voidspawn champion art.
-pub(crate) const VOIDSPAWN_UNIT: &str = "riot_voidspawn";
