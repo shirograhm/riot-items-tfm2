@@ -15,11 +15,6 @@ Saves played with this mod enabled will be corrupted if you play the save with t
 Currently updated for game version 0.8.1. Older game versions need an older build of the mod:  
 Mod v1.2.0+ - 0.8.1  
 Mod v1.1.0 - v1.1.3 - 0.8.0  
-Mod v1.0.13 - 0.7.4  
-Mod v1.0.11 - v1.0.12 - 0.7.3  
-Mod v1.0.10 - 0.7.2  
-Mod v1.0.8 - v1.0.9 - 0.7.1  
-Mod v1.0.7 - 0.7.0  
 
 Manual releases (includes beta releases): https://github.com/shirograhm/riot-items-tfm2/releases
 
