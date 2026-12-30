@@ -47,7 +47,7 @@ impl MawOfMalmortius {
                 &["radiant_maw_of_malmortius"],
             ),
             price: 750,
-            attack: 30,
+            attack: 35,
             magic_resistance: 30,
             skill_cooldown_mult: 10,
             effect_hp_percent_threshold: 30.0,
@@ -67,7 +67,7 @@ impl MawOfMalmortius {
         Self {
             meta: ItemMeta::radiant("radiant_maw_of_malmortius", &["maw_of_malmortius"]),
             price: 1050,
-            attack: 45,
+            attack: 55,
             magic_resistance: 45,
             skill_cooldown_mult: 15,
             // Lifeline itself is unchanged: Radiant buys the stat line only.

@@ -2559,7 +2559,7 @@
   },
   "maw_of_malmortius": {
     "price": 750,
-    "attack": 30,
+    "attack": 35,
     "magic_power": 0,
     "attack_speed_mult": 0,
     "crit_chance": 0,
@@ -2582,7 +2582,7 @@
   },
   "radiant_maw_of_malmortius": {
     "price": 1050,
-    "attack": 45,
+    "attack": 55,
     "magic_power": 0,
     "attack_speed_mult": 0,
     "crit_chance": 0,
