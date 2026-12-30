@@ -21,4 +21,5 @@ items! {
     thornmail,
     unending_despair,
     warmogs_armor,
+    zzrot_portal,
 }

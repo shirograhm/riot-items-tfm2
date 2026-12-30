@@ -924,6 +924,14 @@
             "name": "Radiant Imperial Mandate",
             "option": "\n<#ff7a3eff>Command<>: <#d94c49ff>Immobilizing<> an enemy champion marks them as <#92dc7bff>Vulnerable<> for <#e8a800ff>3 seconds<>, <#d94c49ff>increasing their damage taken<> by <#d94c49ff>9%<>. Subsequent applications refresh this buff."
         },
+        "zzrot_portal": {
+            "name": "Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: In this mod build, damaging an enemy champion opens a gate at the carrier for <#e8a800ff>120 seconds<>. Every <#e8a800ff>4 seconds<> it summons a generic Voidspawn. The first and every fourth Voidspawn's attack deals <#60e84dff>15%<> of the carrier's <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> (<#e8a800ff>120 second<> gate cooldown).\n\n<#ff7a3eff>Point Runner<>: Builds up to <#60e84dff>20% bonus movement speed<> over <#e8a800ff>2 seconds<> near turrets or active Void Gates."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Radiant Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: In this mod build, damaging an enemy champion opens a gate at the carrier for <#e8a800ff>120 seconds<>. Every <#e8a800ff>4 seconds<> it summons a generic Voidspawn. The first and every fourth Voidspawn's attack deals <#60e84dff>15%<> of the carrier's <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> (<#e8a800ff>120 second<> gate cooldown).\n\n<#ff7a3eff>Point Runner<>: Builds up to <#60e84dff>20% bonus movement speed<> over <#e8a800ff>2 seconds<> near turrets or active Void Gates."
+        },
         "zhonyas_hourglass": {
             "name": "Zhonya's Hourglass",
             "option": "\n<#ff7a3eff>Time Stop<>: <#d94c49ff>Falling below 20% health<> puts you in <#92dc7bff>stasis<> for <#e8a800ff>2.5 seconds<>. While in <#92dc7bff>stasis<>, you are untargetable, invulnerable, and unable to act (<#e8a800ff>120 second<> cooldown)."

@@ -294,6 +294,7 @@ Ability Haste works like in League: cooldown = base × 100 / (100 + Ability Hast
 | **Zaz'Zak's Realmspike** | 550G | +200 HP<br>+4 HP Regen | Shared Riches: Gain 4 gold every 5 seconds.<br>Void Explosion: Dealing ability damage to an enemy champion creates an explosion at their location after a 0.5 second delay, dealing 10 (+15% AP) (+3% of the target's max HP) magic damage to enemies hit (10 second cooldown). |
 | **Zeke's Convergence** | 550G | +150 HP<br>+20 Armor<br>+30 MR<br>+10 Ability Haste | Cryocombustion: Gain 15 Ultimate Ability Haste.<br>Frostfire Tempest: Upon casting your ultimate ability, summon a storm of flame and ice around you for 4 seconds. The storm deals 60 magic damage per second to nearby enemies and applies a 40% slow. |
 | **Zhonya's Hourglass** | 750G | +50 AP<br>+35 Armor | Time Stop: Falling below 20% health puts you in stasis for 2.5 seconds. While in stasis, you are untargetable, invulnerable, and unable to act (120 second cooldown). |
+| **Zz'Rot Portal** | 2800G | +55 Armor<br>+55 MR | Mod best-effort gate: damaging an enemy champion opens a gate at the carrier for 120 seconds. Every 4 seconds it summons a generic Voidspawn; the first and every fourth Voidspawn's attack deals 15% of the carrier's maximum health (120 second gate cooldown). Point Runner: builds up to 20% bonus movement speed over 2 seconds near turrets or active gates. True target activation, lane routing, structure-only targeting, champion exclusion, and summon decay require unsupported SDK/API behavior. |
 
 
 #### Tier 5  
@@ -408,6 +409,7 @@ Ability Haste works like in League: cooldown = base × 100 / (100 + Ability Hast
 | **Radiant Zaz'Zak's Realmspike** | 550G | +300 HP<br>+5 HP Regen | Shared Riches: Gain 4 gold every 5 seconds.<br>Void Explosion: Dealing ability damage to an enemy champion creates an explosion at their location after a 0.5 second delay, dealing 10 (+15% AP) (+3% of the target's max HP) magic damage to enemies hit (10 second cooldown). |
 | **Radiant Zeke's Convergence** | 750G | +350 HP<br>+30 Armor<br>+40 MR<br>+15 Ability Haste | Cryocombustion: Gain 15 Ultimate Ability Haste.<br>Frostfire Tempest: Upon casting your ultimate ability, summon a storm of flame and ice around you for 4 seconds. The storm deals 60 magic damage per second to nearby enemies and applies a 40% slow. |
 | **Radiant Zhonya's Hourglass** | 1050G | +80 AP<br>+50 Armor | Time Stop: Falling below 20% health puts you in stasis for 2.5 seconds. While in stasis, you are untargetable, invulnerable, and unable to act (120 second cooldown). |
+| **Radiant Zz'Rot Portal** | 3500G | +55 Armor<br>+55 MR | Mod best-effort gate: damaging an enemy champion opens a gate at the carrier for 120 seconds. Every 4 seconds it summons a generic Voidspawn; the first and every fourth Voidspawn's attack deals 15% of the carrier's maximum health (120 second gate cooldown). Point Runner: builds up to 20% bonus movement speed over 2 seconds near turrets or active gates. True target activation, lane routing, structure-only targeting, champion exclusion, and summon decay require unsupported SDK/API behavior. |
 
 ### Base Items
 
