@@ -1,5 +1,5 @@
 use crate::config::ItemConfig;
-use crate::{apply_config, ticks};
+use crate::{apply_config, item_cooldowns, ticks};
 use mod_api_stable::*;
 
 #[derive(Clone, Debug)]
@@ -129,8 +129,9 @@ impl StableItem for HextechAlternator {
         );
     }
 
-    fn update(&mut self, _ctx: &mut StableSim<'_>, _rng_seed: u64, _player: usize) {
+    fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.cooldown = self.cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, "hextech_alternator", || self.cooldown);
     }
 
     fn tags(&self) -> Vec<ItemTagV1> {

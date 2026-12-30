@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, refresh_buff, sized_range, ticks, ItemMeta};
+use crate::{apply_config, item_cooldowns, refresh_buff, sized_range, ticks, ItemMeta};
 
 // Celestial Opposition: World Atlas's upgrade for a support that stands in
 // front: Blessing of the Mountain, and the Atlas line's gold
@@ -268,6 +268,7 @@ impl StableItem for CelestialOpposition {
     // Runs the cooldown and Blessed.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.cooldown = self.cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.cooldown);
         if self.blessed > 0 {
             self.run_blessed(ctx, player);
         }

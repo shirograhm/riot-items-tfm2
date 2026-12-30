@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, percent_of, sized_range, ticks, Elapsed, ItemMeta};
+use crate::{apply_config, item_cooldowns, percent_of, sized_range, ticks, Elapsed, ItemMeta};
 
 // Life From Death: a takedown on an enemy champion heals the carrier and every
 // allied champion near them. In League the nova opens where the enemy died; an
@@ -171,10 +171,11 @@ impl StableItem for Cryptbloom {
         self.nova(ctx, entity);
     }
 
-    fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, _player: usize) {
+    fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         // By the time gone by, not by one, so the cooldown runs through a death.
         let gone = self.clock.since_last(ctx);
         self.nova_cooldown = self.nova_cooldown.saturating_sub(gone);
+        item_cooldowns::note_lasting(ctx, player, self.meta.key, || self.nova_cooldown);
     }
 
     fn tags(&self) -> Vec<ItemTagV1> {

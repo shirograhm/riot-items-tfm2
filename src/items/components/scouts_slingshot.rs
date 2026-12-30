@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, ticks, BuffMarks, ProcQueue};
+use crate::{apply_config, item_cooldowns, ticks, BuffMarks, ProcQueue};
 
 const COOLDOWN_BUFF: &str = "scouts_slingshot_cooldown";
 
@@ -135,6 +135,9 @@ impl StableItem for ScoutsSlingshot {
 
     // Lands the on-hit damage whose delay has run out.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        item_cooldowns::note(ctx, player, "scouts_slingshot", || {
+            item_cooldowns::buff_left(ctx, player, COOLDOWN_BUFF)
+        });
         self.procs.update(ctx, player);
     }
 

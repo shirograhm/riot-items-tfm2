@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, refresh_buff, ticks, Elapsed, ItemMeta};
+use crate::{apply_config, item_cooldowns, refresh_buff, ticks, Elapsed, ItemMeta};
 
 // One name for both tiers: a champion holds one Scimitar at a time.
 const HASTE_BUFF: &str = "mercurial_scimitar_haste";
@@ -169,6 +169,7 @@ impl StableItem for MercurialScimitar {
         // By the time gone by, not by one, so the cooldown runs through a death.
         let gone = self.clock.since_last(ctx);
         self.quicksilver_cooldown = self.quicksilver_cooldown.saturating_sub(gone);
+        item_cooldowns::note_lasting(ctx, player, self.meta.key, || self.quicksilver_cooldown);
         if self.quicksilver_cooldown == 0 {
             self.quicksilver(ctx, player);
         }

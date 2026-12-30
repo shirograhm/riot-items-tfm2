@@ -2,8 +2,8 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, heal_shield_power, percent_of, percent_of_i32, sized_range, ticks, ItemMeta,
-    AURA_DURATION_TICKS, AURA_REFRESH_TICKS,
+    apply_config, heal_shield_power, item_cooldowns, percent_of, percent_of_i32, sized_range, ticks,
+    ItemMeta, AURA_DURATION_TICKS, AURA_REFRESH_TICKS,
 };
 
 #[derive(Clone, Debug)]
@@ -295,6 +295,7 @@ impl StableItem for LocketOfTheIronSolari {
 
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.devotion_cooldown = self.devotion_cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.devotion_cooldown);
         self.apply_aura(ctx, player);
     }
 

@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, item_counts, ticks, upgrade_carry, BuffMarks, ItemMeta};
+use crate::{apply_config, item_cooldowns, item_counts, ticks, upgrade_carry, BuffMarks, ItemMeta};
 
 // The upgrade line the stacks are noted under (`crate::upgrade_carry`), so
 // they follow the carrier into the Radiant item.
@@ -264,6 +264,9 @@ impl StableItem for YunTalWildarrows {
     // The attack hook is not told which player it runs for, so the stacks are
     // noted, and taken over by a new Radiant instance, from here.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        item_cooldowns::note(ctx, player, self.meta.key, || {
+            item_cooldowns::buff_left(ctx, player, self.yun_tal_flurry_cooldown_buff)
+        });
         self.carry_stacks(ctx, player);
         // The crit chance Practice has granted, in percent, for the number
         // on the item's icon.

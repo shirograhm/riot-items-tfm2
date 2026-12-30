@@ -1,7 +1,10 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, heal_shield_power, percent_of, ticks, BuffMarks, ItemMeta, Lifeline};
+use crate::{
+    apply_config, heal_shield_power, item_cooldowns, percent_of, ticks, BuffMarks, ItemMeta,
+    Lifeline,
+};
 
 // Lifeline: If you would take damage below 30% of your maximum health, you
 // first gain a shield that absorbs damage equal to 45% of your maximum health
@@ -138,6 +141,9 @@ impl StableItem for SteraksGage {
 
     // Takes the bubble down when the shield is used up before its time.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        item_cooldowns::note(ctx, player, self.meta.key, || {
+            item_cooldowns::buff_left(ctx, player, self.cooldown_buff)
+        });
         self.lifeline.update(ctx, player);
     }
 

@@ -1,7 +1,10 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, heal_shield_power, percent_of, refresh_buff, ticks, ItemMeta, Lifeline};
+use crate::{
+    apply_config, heal_shield_power, item_cooldowns, percent_of, refresh_buff, ticks, ItemMeta,
+    Lifeline,
+};
 
 // One name for both tiers: a champion holds one Maw at a time.
 const OMNIVAMP_BUFF: &str = "maw_of_malmortius_omnivamp";
@@ -152,6 +155,7 @@ impl StableItem for MawOfMalmortius {
 
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.lifeline_cooldown = self.lifeline_cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.lifeline_cooldown);
         // Takes the bubble down when the shield is used up before its time.
         self.lifeline.update(ctx, player);
     }

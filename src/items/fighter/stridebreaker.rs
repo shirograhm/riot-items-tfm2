@@ -2,7 +2,7 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, cleave_targets, percent_of, refresh_buff, ticks, ItemMeta,
+    apply_config, cleave_targets, item_cooldowns, percent_of, refresh_buff, ticks, ItemMeta,
     DISTANCE_UNITS_PER_RANGE,
 };
 
@@ -267,8 +267,9 @@ impl StableItem for Stridebreaker {
         self.shockwave(ctx, caster, target);
     }
 
-    fn update(&mut self, _ctx: &mut StableSim<'_>, _rng_seed: u64, _player: usize) {
+    fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.cooldown = self.cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.cooldown);
     }
 
     fn tags(&self) -> Vec<ItemTagV1> {

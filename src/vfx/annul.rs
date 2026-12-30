@@ -48,6 +48,11 @@ impl Annul {
         upgrade_carry::note(self.line, ctx, player, 0);
     }
 
+    // Ticks until the spell shield is back up.
+    pub(crate) fn cooldown(&self) -> usize {
+        self.cooldown
+    }
+
     pub(crate) fn carry(&self) -> u64 {
         let mut carry = self.cooldown as u64;
         if self.up {

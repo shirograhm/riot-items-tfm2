@@ -1,7 +1,9 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, percent_of, percent_of_i32, ticks, BuffMarks, ItemMeta};
+use crate::{
+    apply_config, has_buff, item_cooldowns, percent_of, percent_of_i32, ticks, BuffMarks, ItemMeta,
+};
 
 // Green pluses rising off the carrier while Fortification heals:
 // the `view_effects` binding `effects/protoplasm_heal`, drawn 1.5 seconds long
@@ -210,6 +212,9 @@ impl StableItem for ProtoplasmHarness {
 
     // Pays the Fortification heal out one pulse at a time. Death stops it.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        item_cooldowns::note(ctx, player, self.meta.key, || {
+            item_cooldowns::buff_left(ctx, player, self.cooldown_buff_buff)
+        });
         let Some(mut heal) = self.healing else {
             return;
         };

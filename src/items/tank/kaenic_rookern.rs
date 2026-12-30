@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, heal_shield_power, percent_of, ticks, ItemMeta};
+use crate::{apply_config, heal_shield_power, item_cooldowns, percent_of, ticks, ItemMeta};
 
 // Magebane: Taking magic damage after taking none for 15 seconds grants a
 // shield for 5 seconds that absorbs damage equal to 15% of your maximum health.
@@ -132,8 +132,9 @@ impl StableItem for KaenicRookern {
         self.magebane_cooldown = 0;
     }
 
-    fn update(&mut self, _ctx: &mut StableSim<'_>, _rng_seed: u64, _player: usize) {
+    fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.magebane_cooldown = self.magebane_cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.magebane_cooldown);
     }
 
     // The hit is resolved before this runs, so the shield covers what comes

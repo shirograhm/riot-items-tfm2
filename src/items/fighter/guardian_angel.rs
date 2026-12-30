@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, percent_of, ticks, upgrade_carry, ItemMeta};
+use crate::{apply_config, has_buff, item_cooldowns, percent_of, ticks, upgrade_carry, ItemMeta};
 
 // Rebirth: Upon taking lethal damage, instead resurrect for 4 seconds, healing
 // for 40% of your maximum health. During the duration, you are untargetable,
@@ -279,6 +279,9 @@ impl StableItem for GuardianAngel {
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         let tick = ctx.tick();
         self.inherit_cooldown(ctx, player);
+        item_cooldowns::note_lasting(ctx, player, self.meta.key, || {
+            self.ready_at_tick.saturating_sub(tick)
+        });
         self.pulse_heal(ctx, tick);
         let Some(champion) = ctx.get_player(player).and_then(|p| p.champion()) else {
             return;

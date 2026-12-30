@@ -4032,6 +4032,9 @@ impl StableExtension for StrategyPicker {
         // looks nothing up.
         crate::item_counts::sync(ctx);
 
+        // And how long its cooldown still has to run, over the icon.
+        crate::item_cooldowns::sync(ctx);
+
         // Everything from here to whichever return this frame takes.
         let _editor = perf::Probe::start(Section::FrameEditor);
 

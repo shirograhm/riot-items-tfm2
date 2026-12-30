@@ -2,7 +2,7 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, is_enemy_champion, percent_of, refresh_buff, ticks, ItemMeta,
+    apply_config, is_enemy_champion, item_cooldowns, percent_of, refresh_buff, ticks, ItemMeta,
     BUFF_REFRESH_DURATION_TICKS, BUFF_REFRESH_PERIOD_TICKS, DISTANCE_UNITS_PER_RANGE,
     VOIDSPAWN_UNIT,
 };
@@ -241,6 +241,7 @@ impl StableItem for ZzrotPortal {
 
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.gate_cooldown = self.gate_cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.gate_cooldown);
 
         if self.gate_remaining > 0 {
             self.draw_gate(ctx, player);

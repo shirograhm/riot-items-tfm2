@@ -35,16 +35,19 @@ const NOTE_EVERY: usize = 15;
 // One athlete of the match on screen as the simulation has played it: each
 // a list of changes, oldest first, by the tick they were seen on.
 #[derive(Default)]
-struct Seat {
+pub(super) struct Seat {
     // The items held, in slot order.
     held: Vec<(usize, Vec<String>)>,
     // Each counting item's count.
     counts: Vec<Count>,
+    // Each item's cooldown, as the tick it is over on (`item_cooldowns`).
+    pub(super) cooldowns: Vec<Count>,
 }
 
-struct Count {
+pub(super) struct Count {
     key: &'static str,
-    // A count of the fight the carrier is in, which a death ends.
+    // A count of the fight the carrier is in, or a cooldown, that a death
+    // ends.
     in_combat: bool,
     changes: Vec<(usize, u64)>,
 }
@@ -71,7 +74,7 @@ impl Counts {
     fn forget_from(&mut self, tick: usize) {
         for seat in self.seats.iter_mut().flatten() {
             seat.held.retain(|(at, _)| *at < tick);
-            for count in &mut seat.counts {
+            for count in seat.counts.iter_mut().chain(&mut seat.cooldowns) {
                 count.changes.retain(|(at, _)| *at < tick);
             }
         }
@@ -138,7 +141,8 @@ pub(crate) fn on_match_tick(sim: &StableSim<'_>) {
                 seat.held.push((tick, keys));
             }
             if !alive {
-                for count in seat.counts.iter_mut().filter(|count| count.in_combat) {
+                let kept = seat.counts.iter_mut().chain(&mut seat.cooldowns);
+                for count in kept.filter(|count| count.in_combat) {
                     count.change(tick, 0);
                 }
             }
@@ -149,7 +153,7 @@ pub(crate) fn on_match_tick(sim: &StableSim<'_>) {
 // Notes what `player`'s item `key` stands at, from its `update`; it works only
 // every [`NOTE_EVERY`]th tick of the client's own simulation.
 pub(crate) fn note(ctx: &StableSim<'_>, player: usize, key: &'static str, count: u64) {
-    note_as(ctx, player, key, false, || count);
+    note_as(ctx, player, key, false, |seat| &mut seat.counts, || count);
 }
 
 // Notes a count of the fight the carrier is in, which a death ends. `count` is
@@ -160,7 +164,7 @@ pub(crate) fn note_in_combat(
     key: &'static str,
     count: impl FnOnce() -> u64,
 ) {
-    note_as(ctx, player, key, true, count);
+    note_as(ctx, player, key, true, |seat| &mut seat.counts, count);
 }
 
 // [`note`] for a count that has to be worked out: `count` is only asked for
@@ -171,7 +175,7 @@ pub(crate) fn note_with(
     key: &'static str,
     count: impl FnOnce() -> u64,
 ) {
-    note_as(ctx, player, key, false, count);
+    note_as(ctx, player, key, false, |seat| &mut seat.counts, count);
 }
 
 // What the copies of the buff `name` the champion of `player` wears add up
@@ -207,11 +211,13 @@ pub(crate) fn buff_copies(ctx: &StableSim<'_>, player: usize, name: &str) -> u64
         })
 }
 
-fn note_as(
+// Notes what `count` gives into the list of the player's seat `list` picks.
+pub(super) fn note_as(
     ctx: &StableSim<'_>,
     player: usize,
     key: &'static str,
     in_combat: bool,
+    list: fn(&mut Seat) -> &mut Vec<Count>,
     count: impl FnOnce() -> u64,
 ) {
     let tick = ctx.tick();
@@ -235,7 +241,7 @@ fn note_as(
     };
     let count = count();
     record(ctx.seed(), tick, |counts| {
-        let items = &mut counts.seats[side][lane].counts;
+        let items = list(&mut counts.seats[side][lane]);
         let at = items
             .iter()
             .position(|known| known.key == key)
@@ -289,10 +295,14 @@ fn shown_tick(ctx: &StableClient<'_>) -> Option<usize> {
     Some((seconds as f64 * TICKS_PER_SECOND) as usize)
 }
 
-// The counts as the screen shows the match, where the clock says: (side,
-// lane, slot, count), every item that holds a count above zero in the slot
-// it was in then.
-fn at_clock(ctx: &StableClient<'_>) -> Vec<(usize, usize, usize, u64)> {
+// The counts of one `list` as the screen shows the match, where the clock
+// says: (side, lane, slot, text), every item in the slot it was in then whose
+// count, with the tick on screen, `say` has a text for.
+pub(super) fn at_clock(
+    ctx: &StableClient<'_>,
+    list: fn(&Seat) -> &Vec<Count>,
+    say: fn(u64, usize) -> Option<String>,
+) -> Vec<(usize, usize, usize, String)> {
     let shown = shown_tick(ctx);
     let Ok(counts) = COUNTS.lock() else {
         return Vec::new();
@@ -321,16 +331,16 @@ fn at_clock(ctx: &StableClient<'_>) -> Vec<(usize, usize, usize, u64)> {
             let Some((_, held)) = seat.held.iter().rev().find(|(at, _)| *at <= shown) else {
                 continue;
             };
-            for count in &seat.counts {
+            for count in list(seat) {
                 let Some(&(_, value)) = count.changes.iter().rev().find(|(at, _)| *at <= shown)
                 else {
                     continue;
                 };
-                if value == 0 {
+                let Some(text) = say(value, shown) else {
                     continue;
-                }
+                };
                 if let Some(slot) = held.iter().position(|held| held.as_str() == count.key) {
-                    placed.push((side, lane, slot, value));
+                    placed.push((side, lane, slot, text));
                 }
             }
         }
@@ -370,7 +380,7 @@ const LABEL_SOURCE: &str = r##"count:label {
 
 // Client frames between two looks at the labels: ten a second at sixty
 // frames.
-const SYNC_EVERY: u32 = 6;
+pub(super) const SYNC_EVERY: u32 = 6;
 
 // The labels now showing a number, by path.
 static SHOWN: Mutex<Vec<String>> = Mutex::new(Vec::new());
@@ -390,9 +400,12 @@ fn tree(ctx: &StableClient<'_>, path: &str) -> String {
     }
 }
 
-// The slots to label, by path, and the number each label is to say.
-fn wanted(ctx: &StableClient<'_>) -> Vec<(String, String)> {
-    let placed = at_clock(ctx);
+// The slots to label, by path, and the number each label is to say, for what
+// [`at_clock`] placed.
+pub(super) fn wanted(
+    ctx: &StableClient<'_>,
+    placed: Vec<(usize, usize, usize, String)>,
+) -> Vec<(String, String)> {
     if placed.is_empty() {
         return Vec::new();
     }
@@ -403,7 +416,7 @@ fn wanted(ctx: &StableClient<'_>) -> Vec<(String, String)> {
         }
         let rows = ctx.ui_child_names(host);
         let first = wanted.len();
-        for &(side, lane, slot, count) in &placed {
+        for &(side, lane, slot, ref text) in &placed {
             let row = (0..rows.len())
                 .find(|place| item_spend::row_lane(&rows, *place) == Some(lane))
                 .and_then(|place| rows.get(place));
@@ -417,7 +430,7 @@ fn wanted(ctx: &StableClient<'_>) -> Vec<(String, String)> {
                 });
                 continue;
             };
-            wanted.push((node, count.to_string()));
+            wanted.push((node, text.clone()));
         }
         match_builds::log(&format!("counts.{host}"), || {
             let slots: Vec<&String> = wanted[first..].iter().map(|(path, _)| path).collect();
@@ -436,7 +449,12 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
     if FRAME.fetch_add(1, Ordering::Relaxed) % SYNC_EVERY != 0 {
         return;
     }
-    let wanted = wanted(ctx);
+    let placed = at_clock(
+        ctx,
+        |seat| &seat.counts,
+        |count, _| (count > 0).then(|| count.to_string()),
+    );
+    let wanted = wanted(ctx, placed);
     let Ok(mut shown) = SHOWN.lock() else {
         return;
     };

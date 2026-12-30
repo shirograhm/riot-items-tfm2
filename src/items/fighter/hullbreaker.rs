@@ -204,9 +204,11 @@ impl StableItem for Hullbreaker {
         self.procs.clear();
     }
 
-    // Skipper. Attacks on champions and monsters count toward the fifth; an
-    // attack on a turret never counts, but it can be the fifth, and then it
-    // takes the turret damage. Minions do neither.
+    // Skipper. Attacks on champions and monsters count toward the fifth, and so
+    // do those on the nexus, which is no monster (`is_monster`) but takes the
+    // same damage as one here; an attack on a turret never counts, but it can be
+    // the fifth, and then it takes the turret damage. Minions and summons do
+    // neither.
     fn on_attack(
         &mut self,
         ctx: &mut StableSim<'_>,
@@ -220,10 +222,11 @@ impl StableItem for Hullbreaker {
         if attack_type != AttackTypeV1::BaseAttack {
             return;
         }
-        let Some((counts, is_tower)) = ctx
-            .get_entity(target)
-            .map(|t| (t.is_champion() || is_monster(&t), t.is_tower()))
-        else {
+        let Some((counts, is_tower)) = ctx.get_entity(target).map(|t| {
+            let is_tower = t.is_tower();
+            let is_nexus = !is_tower && t.kind() == Some(EntityKindV1::Nexus);
+            (t.is_champion() || is_monster(&t) || is_nexus, is_tower)
+        }) else {
             return;
         };
         if !counts && !is_tower {
