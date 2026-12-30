@@ -2,8 +2,8 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, is_enemy_champion, item_cooldowns, percent_of, refresh_buff, ticks, ItemMeta,
-    BUFF_REFRESH_DURATION_TICKS, BUFF_REFRESH_PERIOD_TICKS, DISTANCE_UNITS_PER_RANGE,
+    apply_config, is_enemy_champion, item_cooldowns, percent_of, refresh_buff, ticks, voidspawns,
+    ItemMeta, BUFF_REFRESH_DURATION_TICKS, BUFF_REFRESH_PERIOD_TICKS, DISTANCE_UNITS_PER_RANGE,
     VOIDSPAWN_UNIT,
 };
 
@@ -31,9 +31,12 @@ pub struct ZzrotPortal {
     effect_duration_seconds: f64,
     effect_cooldown_seconds: f64,
     effect_summon_interval_seconds: f64,
-    // How long a Voidspawn lives, its share (%) of the carrier's health and
-    // resistances, and the share of their maximum health its attacks deal.
+    // How long a Voidspawn lives at full strength and how long it then takes to
+    // waste away (`utils/voidspawns.rs`, which also sends it at a structure),
+    // its share (%) of the carrier's health and resistances, and the share of
+    // their maximum health its attacks deal.
     effect_summon_duration_seconds: f64,
+    effect_summon_decay_seconds: f64,
     effect_summon_stat_percent: f64,
     effect_caster_hp_percent_damage: f64,
     // Point Runner: the bonus once built up, how long that takes, and from how
@@ -45,7 +48,9 @@ pub struct ZzrotPortal {
     gate_cooldown: usize,
     gate_remaining: usize,
     summon_remaining: usize,
-    summon_count: usize,
+    // The Voidspawn summoned last tick. It is marked a tick later, once it is
+    // in the match.
+    unmarked: Option<usize>,
     gate_pos: Option<(u64, u64)>,
     // Ticks until the picture is played again.
     gate_until_play: usize,
@@ -72,10 +77,11 @@ impl ZzrotPortal {
             magic_resistance: 55,
             effect_duration_seconds: 120.0,
             effect_cooldown_seconds: 120.0,
-            effect_summon_interval_seconds: 4.0,
-            effect_summon_duration_seconds: 120.0,
+            effect_summon_interval_seconds: 10.0,
+            effect_summon_duration_seconds: 15.0,
+            effect_summon_decay_seconds: 5.0,
             effect_summon_stat_percent: 30.0,
-            effect_caster_hp_percent_damage: 15.0,
+            effect_caster_hp_percent_damage: 2.0,
             effect_move_speed_mult: 20,
             effect_charge_seconds: 2.0,
             effect_max_distance: 100,
@@ -83,7 +89,7 @@ impl ZzrotPortal {
             gate_cooldown: 0,
             gate_remaining: 0,
             summon_remaining: 0,
-            summon_count: 0,
+            unmarked: None,
             gate_pos: None,
             gate_until_play: 0,
             point_runner_ticks: 0,
@@ -124,6 +130,7 @@ impl ZzrotPortal {
                 effect_cooldown_seconds,
                 effect_summon_interval_seconds,
                 effect_summon_duration_seconds,
+                effect_summon_decay_seconds,
                 effect_summon_stat_percent,
                 effect_caster_hp_percent_damage,
                 effect_move_speed_mult,
@@ -196,7 +203,7 @@ impl StableItem for ZzrotPortal {
         self.gate_cooldown = 0;
         self.gate_remaining = 0;
         self.summon_remaining = 0;
-        self.summon_count = 0;
+        self.unmarked = None;
         self.gate_pos = None;
         self.gate_until_play = 0;
         self.point_runner_ticks = 0;
@@ -234,7 +241,6 @@ impl StableItem for ZzrotPortal {
             self.gate_until_play = 0;
             self.gate_remaining = duration;
             self.summon_remaining = self.summon_interval();
-            self.summon_count = 0;
             self.gate_cooldown = ticks(self.effect_cooldown_seconds);
         }
     }
@@ -242,6 +248,15 @@ impl StableItem for ZzrotPortal {
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.gate_cooldown = self.gate_cooldown.saturating_sub(1);
         item_cooldowns::note(ctx, player, self.meta.key, || self.gate_cooldown);
+
+        if let Some(voidspawn) = self.unmarked.take() {
+            voidspawns::mark(
+                ctx,
+                voidspawn,
+                ticks(self.effect_summon_duration_seconds),
+                ticks(self.effect_summon_decay_seconds),
+            );
+        }
 
         if self.gate_remaining > 0 {
             self.draw_gate(ctx, player);
@@ -306,12 +321,6 @@ impl ZzrotPortal {
             return;
         };
 
-        self.summon_count += 1;
-        let attack = if self.summon_count == 1 || self.summon_count % 4 == 0 {
-            percent_of(max_hp, self.effect_caster_hp_percent_damage)
-        } else {
-            0
-        };
         let stat = StatV1 {
             hp: percent_of(max_hp, self.effect_summon_stat_percent).max(1),
             defence: percent_of(
@@ -325,16 +334,18 @@ impl ZzrotPortal {
             move_speed: VOIDSPAWN_MOVE_SPEED,
             ..Default::default()
         };
-        ctx.spawn_unit(
+        let life =
+            ticks(self.effect_summon_duration_seconds) + ticks(self.effect_summon_decay_seconds);
+        self.unmarked = ctx.spawn_unit(
             VOIDSPAWN_UNIT,
             carrier,
             team,
             x,
             y,
-            ticks(self.effect_summon_duration_seconds).max(1) as u64,
+            life.max(1) as u64,
             &stat,
             &UnitAttackV1 {
-                attack,
+                attack: percent_of(max_hp, self.effect_caster_hp_percent_damage),
                 ..Default::default()
             },
         );

@@ -36,7 +36,7 @@ pub(crate) use ui::{
     item_cooldowns, item_counts, item_spend, match_builds, options_row, solo_rank_ui, strategy_ui,
 };
 pub(crate) use utils::{
-    config, extra_stats, game_text, heal_shield_power, own_team_log, perf, upgrade_carry,
+    config, extra_stats, game_text, heal_shield_power, own_team_log, perf, upgrade_carry, voidspawns,
 };
 pub(crate) use vfx::{
     add_stack, immolate_burn, immolate_targets, immolate_wins, mark_immolate, note_immolate, refresh_buff, size_percent, sized_range, Annul,

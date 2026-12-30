@@ -114,6 +114,7 @@ const FROZEN: &[&str] = &[
     "effect_max_skill_damaged_reduce",
     "effect_summon_interval_seconds",
     "effect_summon_duration_seconds",
+    "effect_summon_decay_seconds",
     "effect_summon_stat_percent",
 ];
 

@@ -19,3 +19,4 @@ pub(crate) mod proc_queue;
 pub(crate) mod shared_riches;
 pub(crate) mod unit_kills;
 pub(crate) mod upgrade_carry;
+pub(crate) mod voidspawns;
