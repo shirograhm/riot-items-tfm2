@@ -12,6 +12,7 @@ items! {
     hollow_radiance,
     iceborn_gauntlet,
     jaksho_the_protean,
+    kaenic_rookern,
     philosophers_stone,
     protectors_vow,
     randuins_omen,

@@ -16,7 +16,7 @@ use std::ffi::c_void;
 use std::mem;
 use std::ptr;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Mutex, OnceLock};
+use std::sync::OnceLock;
 
 extern crate game_core;
 use game_core::{ChampionInfoSheet, ItemInfo, LogisticSGDAgent, Position};
@@ -32,7 +32,10 @@ const STOLEN_LEN: usize = PROLOGUE_PUSHES.len();
 
 const ABSOLUTE_JUMP_LEN: usize = 12;
 
-// 0.8.0: still not migrated; the beam search's only caller is `0x16f28a0` (5988 bytes), the
+// 0.8.1: still not migrated; the beam search is `0x2233a50`, its only caller `0x22b8b00` (5839
+// bytes), and the bytes below still match nothing, so the hook stays off.
+//
+// 0.8.0: not migrated; the beam search's only caller is `0x16f28a0` (5988 bytes), the
 // beta's rewritten function, and the bytes below still match nothing.
 //
 // 0.8.0-beta rewrote this function: the beam search's only caller is now `0x1a8de70` (5956 bytes,
@@ -95,8 +98,9 @@ type OriginalFn = unsafe fn(
 ) -> Vec<Vec<usize>>;
 
 static ORIGINAL: OnceLock<OriginalFn> = OnceLock::new();
-static INSTALL_LOCK: Mutex<()> = Mutex::new(());
-static INSTALLED: AtomicBool = AtomicBool::new(false);
+// Set by the first attempt, whatever came of it: the game's code does not
+// change while it runs, so a search that failed once fails every time.
+static TRIED: AtomicBool = AtomicBool::new(false);
 
 // Contents of `hook-target.json`. Both fields are optional; `rva` wins.
 #[derive(serde::Deserialize, Default)]
@@ -244,25 +248,36 @@ unsafe fn verify(
     Ok((start, end))
 }
 
-unsafe fn find_signature(base: *mut u8, signature: &[u8]) -> Result<*mut u8, String> {
+unsafe fn find_signature(
+    base: *mut u8,
+    functions: &[(u32, u32)],
+    signature: &[u8],
+) -> Result<*mut u8, String> {
     let (text, text_len) = section(base, b".text")?;
     if text_len < signature.len() {
         return Err(".text is smaller than the signature".to_string());
     }
-    let bytes = std::slice::from_raw_parts(text, text_len);
+    // The target must be a function start (`verify`), so only those are looked
+    // at: a walk over every byte of the game's code takes far longer.
+    let text_start = text.offset_from(base) as usize;
+    let last = text_start + text_len - signature.len();
     let mut first = None;
     let mut count = 0usize;
-    for (offset, window) in bytes.windows(signature.len()).enumerate() {
-        if window == signature {
+    for &(start, _) in functions {
+        let start = start as usize;
+        if start < text_start || start > last {
+            continue;
+        }
+        if std::slice::from_raw_parts(base.add(start), signature.len()) == signature {
             count += 1;
-            first.get_or_insert(offset);
+            first.get_or_insert(start);
             if count > 1 {
                 break;
             }
         }
     }
     match (first, count) {
-        (Some(offset), 1) => Ok(text.add(offset)),
+        (Some(start), 1) => Ok(base.add(start)),
         (_, n) => Err(format!("signature matched {n} times, need exactly 1")),
     }
 }
@@ -284,12 +299,12 @@ unsafe fn locate_target(base: *mut u8, functions: &[(u32, u32)]) -> Result<*mut 
                 signature.len()
             ));
         }
-        let target = find_signature(base, &signature)?;
+        let target = find_signature(base, functions, &signature)?;
         verify(base, functions, target)?;
         return Ok(target);
     }
 
-    let target = find_signature(base, &FALLBACK_SIGNATURE).map_err(|error| {
+    let target = find_signature(base, functions, &FALLBACK_SIGNATURE).map_err(|error| {
         format!(
             "{error}; the built-in signature is for game 0.7.4 and this build differs — \
              re-run tools/find_item_build_hook.py and ship the hook-target.json it writes"
@@ -619,14 +634,12 @@ fn enforce_smart_build(
     );
 }
 
-pub fn install_hook() -> Result<usize, String> {
-    let _install_guard = INSTALL_LOCK
-        .lock()
-        .map_err(|error| format!("install lock poisoned: {error}"))?;
-    if INSTALLED.load(Ordering::SeqCst) {
-        return Err("hook already installed".to_string());
-    }
+// `None` when it has been tried before in this run of the game.
+pub fn install_hook() -> Option<Result<usize, String>> {
+    (!TRIED.swap(true, Ordering::SeqCst)).then(install)
+}
 
+fn install() -> Result<usize, String> {
     unsafe {
         let base = module_base()?;
         let functions = pdata_functions(base)?;
@@ -636,7 +649,6 @@ pub fn install_hook() -> Result<usize, String> {
             .set(original)
             .map_err(|_| "original trampoline was already set".to_string())?;
         let warnings = patch_target(target)?;
-        INSTALLED.store(true, Ordering::SeqCst);
         for warning in warnings {
             eprintln!("riot_items_tfm2: post_patch_warning warning={warning}");
         }

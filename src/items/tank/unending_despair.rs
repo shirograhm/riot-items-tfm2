@@ -146,7 +146,7 @@ impl StableItem for UnendingDespair {
             return;
         };
 
-        let heal_amount = self.effect_bonus_flat_heal as usize
+        let heal_amount = self.effect_bonus_flat_heal.max(0) as usize
             + percent_of(max_hp, self.effect_caster_hp_percent_heal);
 
         ctx.heal(caster, caster, heal_amount);

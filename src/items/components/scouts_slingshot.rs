@@ -1,7 +1,9 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, ticks, ProcQueue};
+use crate::{apply_config, item_cooldowns, ticks, BuffMarks, ProcQueue};
+
+const COOLDOWN_BUFF: &str = "scouts_slingshot_cooldown";
 
 #[derive(Clone, Debug)]
 pub struct ScoutsSlingshot {
@@ -10,6 +12,7 @@ pub struct ScoutsSlingshot {
     effect_bonus_flat_damage: usize,
     effect_cooldown_seconds: f64,
     // Non-vital stats (internals)
+    cooldown: BuffMarks,
     procs: ProcQueue,
 }
 
@@ -21,6 +24,7 @@ impl Default for ScoutsSlingshot {
             effect_bonus_flat_damage: 40,
             effect_cooldown_seconds: 20.0,
             // Non-vital stats (internals)
+            cooldown: BuffMarks::default(),
             procs: ProcQueue::new(),
         }
     }
@@ -103,9 +107,6 @@ impl StableItem for ScoutsSlingshot {
         _is_crit: bool,
     ) {
         // Damaging an enemy champion deals 40 bonus magic damage (20 second cooldown).
-        let Some(caster_ref) = ctx.get_entity(caster) else {
-            return;
-        };
         let Some(target_ref) = ctx.get_entity(target) else {
             return;
         };
@@ -113,15 +114,15 @@ impl StableItem for ScoutsSlingshot {
             return;
         }
 
-        let is_cooldown_ticking = has_buff(&caster_ref, "scouts_slingshot_cooldown");
+        // Its own damage comes back through here a few ticks later, before the
+        // cooldown's buff can be seen.
+        let is_cooldown_ticking = self.cooldown.holds(ctx, caster, COOLDOWN_BUFF);
 
         if !is_cooldown_ticking {
-            ctx.add_buff(
+            self.cooldown.add(
+                ctx,
                 caster,
-                &BuffV1::timed(
-                    "scouts_slingshot_cooldown",
-                    ticks(self.effect_cooldown_seconds),
-                ),
+                &BuffV1::timed(COOLDOWN_BUFF, ticks(self.effect_cooldown_seconds)),
             );
             self.procs
                 .push_magic(ctx, target, self.effect_bonus_flat_damage);
@@ -134,6 +135,9 @@ impl StableItem for ScoutsSlingshot {
 
     // Lands the on-hit damage whose delay has run out.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        item_cooldowns::note(ctx, player, "scouts_slingshot", || {
+            item_cooldowns::buff_left(ctx, player, COOLDOWN_BUFF)
+        });
         self.procs.update(ctx, player);
     }
 

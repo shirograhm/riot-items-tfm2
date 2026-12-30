@@ -1,7 +1,10 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, percent_of, refresh_buff, ticks, ItemMeta, DISTANCE_UNITS_PER_RANGE};
+use crate::{
+    apply_config, item_cooldowns, percent_of, refresh_buff, ticks, ItemMeta,
+    DISTANCE_UNITS_PER_RANGE,
+};
 
 // Lightning Bolt's slow, shared by both tiers.
 const SLOW_BUFF: &str = "hextech_gunblade_slow";
@@ -220,8 +223,9 @@ impl StableItem for HextechGunblade {
         );
     }
 
-    fn update(&mut self, _ctx: &mut StableSim<'_>, _rng_seed: u64, _player: usize) {
+    fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.cooldown = self.cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.cooldown);
     }
 
     fn tags(&self) -> Vec<ItemTagV1> {

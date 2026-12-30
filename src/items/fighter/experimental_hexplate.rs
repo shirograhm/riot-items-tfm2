@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, refresh_buff, ticks, Elapsed, ItemMeta};
+use crate::{apply_config, item_cooldowns, refresh_buff, ticks, Elapsed, ItemMeta};
 const OVERDRIVE_BUFF: &str = "experimental_hexplate_overdrive";
 
 #[derive(Clone, Debug)]
@@ -149,6 +149,7 @@ impl StableItem for ExperimentalHexplate {
         // and the cooldown is to keep running through the death.
         let gone = self.clock.since_last(ctx);
         self.cooldown_ticks = self.cooldown_ticks.saturating_sub(gone);
+        item_cooldowns::note_lasting(ctx, player, self.meta.key, || self.cooldown_ticks);
 
         let ult_cooldown = ctx
             .get_player(player)

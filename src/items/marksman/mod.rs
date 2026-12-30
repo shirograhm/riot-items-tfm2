@@ -13,6 +13,7 @@ items! {
     infinity_edge,
     kraken_slayer,
     lord_dominiks_regards,
+    mercurial_scimitar,
     mirage_blade,
     mortal_reminder,
     navori_flickerblade,

@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, percent_of, refresh_buff, sized_range, ticks, ItemMeta};
+use crate::{apply_config, item_cooldowns, percent_of, refresh_buff, sized_range, ticks, ItemMeta};
 
 // Inspire's speed: shared by both tiers, so two carriers refresh it rather
 // than stacking it. Also the `view_buffs` binding of the pale gold swirl at
@@ -235,8 +235,9 @@ impl StableItem for ShurelyasBattlesong {
         self.inspire(ctx, caster);
     }
 
-    fn update(&mut self, _ctx: &mut StableSim<'_>, _rng_seed: u64, _player: usize) {
+    fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.cooldown = self.cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.cooldown);
     }
 
     fn tags(&self) -> Vec<ItemTagV1> {

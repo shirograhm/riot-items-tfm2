@@ -12,6 +12,7 @@ items! {
     frozen_mallet,
     guardian_angel,
     hullbreaker,
+    maw_of_malmortius,
     overlords_bloodmail,
     ravenous_hydra,
     spear_of_shojin,

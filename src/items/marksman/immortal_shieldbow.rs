@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, heal_shield_power, percent_of, ticks, ItemMeta, Lifeline};
+use crate::{apply_config, heal_shield_power, item_cooldowns, percent_of, ticks, ItemMeta, Lifeline};
 
 // Lifeline: Falling below 30% health grants a shield for 3 seconds that absorbs
 // 330 - 605 (based on level) damage (90 second cooldown).
@@ -90,7 +90,8 @@ impl ImmortalShieldbow {
     // Scales linearly from min (level 1) to max (level 12).
     fn shield_amount(&self, level: usize) -> usize {
         let per_level =
-            ((self.effect_max_shield - self.effect_min_shield) as f64 / 11.0).round() as usize;
+            (self.effect_max_shield.saturating_sub(self.effect_min_shield) as f64 / 11.0).round()
+                as usize;
         self.effect_min_shield + level.saturating_sub(1) * per_level
     }
 }
@@ -145,6 +146,7 @@ impl StableItem for ImmortalShieldbow {
 
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.lifeline_cooldown = self.lifeline_cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.lifeline_cooldown);
         // Takes the bubble down when the shield is used up before its time.
         self.lifeline.update(ctx, player);
     }

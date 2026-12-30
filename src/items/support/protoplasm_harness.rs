@@ -1,7 +1,9 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, percent_of, percent_of_i32, ticks, ItemMeta};
+use crate::{
+    apply_config, has_buff, item_cooldowns, percent_of, percent_of_i32, ticks, BuffMarks, ItemMeta,
+};
 
 // Green pluses rising off the carrier while Fortification heals:
 // the `view_effects` binding `effects/protoplasm_heal`, drawn 1.5 seconds long
@@ -25,6 +27,7 @@ pub struct ProtoplasmHarness {
     effect_heal_interval_seconds: f64,
     effect_cooldown_seconds: f64,
     // Non-vital stats (internals)
+    cooldown: BuffMarks,
     healing: Option<PendingHeal>,
 }
 
@@ -50,6 +53,7 @@ impl ProtoplasmHarness {
             effect_heal_interval_seconds: 0.25,
             effect_cooldown_seconds: 30.0,
             // Non-vital stats (internals)
+            cooldown: BuffMarks::default(),
             healing: None,
         }
     }
@@ -166,8 +170,12 @@ impl StableItem for ProtoplasmHarness {
         let Some(entity_ref) = ctx.get_entity(entity) else {
             return;
         };
+        // Not on the hit that kills, which would spend the cooldown on a body.
+        if !entity_ref.is_alive() {
+            return;
+        }
         let has_harness_buff: bool = has_buff(&entity_ref, self.buff_buff);
-        let has_cooldown_buff: bool = has_buff(&entity_ref, self.cooldown_buff_buff);
+        let has_cooldown_buff: bool = self.cooldown.holds(ctx, entity, self.cooldown_buff_buff);
         let hp_threshold = percent_of(entity_ref.hp().1, self.effect_hp_percent_threshold);
 
         if !has_harness_buff && !has_cooldown_buff && (entity_ref.hp().0 <= hp_threshold) {
@@ -190,7 +198,8 @@ impl StableItem for ProtoplasmHarness {
                 until_next: interval,
             });
             ctx.play_view_effect(HEAL_EFFECT, entity, &InputTargetV1::target(entity), 0, 0, 0);
-            ctx.add_buff(
+            self.cooldown.add(
+                ctx,
                 entity,
                 &BuffV1::timed(self.cooldown_buff_buff, ticks(self.effect_cooldown_seconds)),
             );
@@ -203,6 +212,9 @@ impl StableItem for ProtoplasmHarness {
 
     // Pays the Fortification heal out one pulse at a time. Death stops it.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        item_cooldowns::note(ctx, player, self.meta.key, || {
+            item_cooldowns::buff_left(ctx, player, self.cooldown_buff_buff)
+        });
         let Some(mut heal) = self.healing else {
             return;
         };

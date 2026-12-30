@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, percent_of, refresh_buff, ticks, Elapsed, ItemMeta};
+use crate::{apply_config, item_cooldowns, percent_of, refresh_buff, ticks, Elapsed, ItemMeta};
 
 // Opening Barrage's attack speed. The base item and its Radiant share the
 // name, so an upgrade mid-window replaces it rather than stacking a second one.
@@ -166,6 +166,7 @@ impl StableItem for FiendhunterBolts {
         // and the cooldown is to keep running through the death.
         let gone = self.clock.since_last(ctx);
         self.cooldown_ticks = self.cooldown_ticks.saturating_sub(gone);
+        item_cooldowns::note_lasting(ctx, player, self.meta.key, || self.cooldown_ticks);
         self.window_ticks = self.window_ticks.saturating_sub(1);
         if self.window_ticks == 0 {
             self.empowered_attacks = 0;

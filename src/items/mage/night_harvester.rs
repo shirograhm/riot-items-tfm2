@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, percent_of, ticks, ItemMeta, ProcQueue};
+use crate::{apply_config, percent_of, ticks, BuffMarks, ItemMeta, ProcQueue};
 
 #[derive(Clone, Debug)]
 pub struct NightHarvester {
@@ -19,6 +19,7 @@ pub struct NightHarvester {
     effect_duration_seconds: f64,
     effect_cooldown_seconds: f64,
     // Non-vital stats (internals)
+    cooldown: BuffMarks,
     procs: ProcQueue,
 }
 
@@ -43,6 +44,7 @@ impl NightHarvester {
             effect_duration_seconds: 2.0,
             effect_cooldown_seconds: 45.0,
             // Non-vital stats (internals)
+            cooldown: BuffMarks::default(),
             procs: ProcQueue::new(),
         }
     }
@@ -168,12 +170,13 @@ impl StableItem for NightHarvester {
         let bonus_damage = self.effect_bonus_flat_damage
             + percent_of(caster_ref.stat().magic_power, self.effect_ap_percent_damage);
 
-        let is_cooldown_ticking = has_buff(&target_ref, self.cooldown_buff);
+        let is_cooldown_ticking = self.cooldown.holds(ctx, target, self.cooldown_buff);
         if is_cooldown_ticking {
             return;
         }
 
-        ctx.add_buff(
+        self.cooldown.add(
+            ctx,
             target,
             &BuffV1::timed(self.cooldown_buff, ticks(self.effect_cooldown_seconds)),
         );

@@ -1,7 +1,10 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, refresh_buff, ticks, ItemMeta, SelfCastWatch, ADAPTIVE_FORCE_AD_RATIO};
+use crate::{
+    apply_config, item_cooldowns, refresh_buff, ticks, ItemMeta, SelfCastWatch,
+    ADAPTIVE_FORCE_AD_RATIO,
+};
 
 // Dream Maker: World Atlas's upgrade for a support that keeps its allies up,
 // with the Atlas line's gold ([`crate::SharedRiches`]).
@@ -238,6 +241,7 @@ impl StableItem for DreamMaker {
         } else {
             self.cooldown = self.cooldown.saturating_sub(1);
         }
+        item_cooldowns::note(ctx, player, self.meta.key, || self.cooldown);
         // Of the allies a self-cast healed, the nearest to the carrier.
         let healed = self.self_cast.poll(ctx);
         if !healed.is_empty() {

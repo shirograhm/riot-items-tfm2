@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, percent_of, ticks, ItemMeta};
+use crate::{apply_config, item_cooldowns, percent_of, ticks, ItemMeta};
 
 // Time Stop: Falling below 20% health puts you in stasis for 2.5 seconds. While
 // in stasis, you are untargetable, invulnerable, and unable to act (120 second
@@ -151,6 +151,7 @@ impl StableItem for ZhonyasHourglass {
     // carrier gets nothing and keeps the cooldown.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.time_stop_cooldown = self.time_stop_cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.time_stop_cooldown);
         if !std::mem::take(&mut self.time_stop_pending) || self.time_stop_cooldown > 0 {
             return;
         }

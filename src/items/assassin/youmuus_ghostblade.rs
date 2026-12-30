@@ -1,7 +1,9 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, apply_lethality, is_enemy_champion, refresh_buff, ticks, ItemMeta};
+use crate::{
+    apply_config, apply_lethality, is_enemy_champion, item_cooldowns, refresh_buff, ticks, ItemMeta,
+};
 
 // Haunt's movement speed while out of combat, and Wraith Step's burst. One
 // name each for both tiers: a champion holds one Ghostblade at a time.
@@ -183,6 +185,7 @@ impl StableItem for YoumuusGhostblade {
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.idle_ticks = self.idle_ticks.saturating_add(1);
         self.wraith_step_cooldown = self.wraith_step_cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.wraith_step_cooldown);
         self.haunt_left = self.haunt_left.saturating_sub(1);
         if self.idle_ticks < ticks(self.effect_out_of_combat_seconds)
             || self.haunt_left > HAUNT_REFRESH_AT

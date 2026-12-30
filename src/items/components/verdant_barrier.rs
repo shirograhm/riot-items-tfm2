@@ -1,5 +1,5 @@
 use crate::config::ItemConfig;
-use crate::{apply_config, Annul};
+use crate::{apply_config, item_cooldowns, Annul};
 use mod_api_stable::*;
 
 // Annul: Grants a Spell Shield that blocks the next enemy Ability (40 second
@@ -89,6 +89,7 @@ impl StableItem for VerdantBarrier {
 
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.annul.update(ctx, player);
+        item_cooldowns::note(ctx, player, "verdant_barrier", || self.annul.cooldown());
     }
 
     fn on_damaged(

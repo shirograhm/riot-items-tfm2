@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, enemies_near, percent_of, ticks, ItemMeta};
+use crate::{apply_config, enemies_near, item_cooldowns, percent_of, ticks, ItemMeta};
 
 // Zaz'Zak's Realmspike: World Atlas's upgrade for a support that fights with
 // its abilities: Void Explosion, and the Atlas line's gold
@@ -263,6 +263,7 @@ impl StableItem for ZazzaksRealmspike {
     // Runs the cooldown and the marked spots.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
         self.cooldown = self.cooldown.saturating_sub(1);
+        item_cooldowns::note(ctx, player, self.meta.key, || self.cooldown);
         self.run_blasts(ctx, player);
     }
 

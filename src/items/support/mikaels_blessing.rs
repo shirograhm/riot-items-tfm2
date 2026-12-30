@@ -1,7 +1,10 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, heal_shield_power, percent_of, sized_range, ticks, Elapsed, ItemMeta};
+use crate::{
+    apply_config, heal_shield_power, item_cooldowns, percent_of, sized_range, ticks, Elapsed,
+    ItemMeta,
+};
 
 const PURIFY_POLL_TICKS: usize = 6;
 const PURIFY_EFFECT: &str = "riot_mikaels_purify";
@@ -219,6 +222,7 @@ impl StableItem for MikaelsBlessing {
         // and the cooldown is to keep running through the death.
         let gone = self.clock.since_last(ctx);
         self.purify_cooldown = self.purify_cooldown.saturating_sub(gone);
+        item_cooldowns::note_lasting(ctx, player, self.meta.key, || self.purify_cooldown);
         self.purify(ctx, player);
     }
 

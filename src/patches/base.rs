@@ -303,7 +303,7 @@ impl Base {
                 whole: HashSet::new(),
             };
             for (field, &number) in numbers {
-                let Some(rule) = fields::rule(field) else {
+                let Some(rule) = fields::rule_for(key, field) else {
                     continue;
                 };
                 let known = *config_fields

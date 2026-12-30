@@ -2,6 +2,7 @@
 use mod_api_stable::*;
 use std::cell::Cell;
 
+use crate::heal_shield_power::game_of;
 use crate::{PROC_STAGGER_MAX_TICKS, PROC_STAGGER_STEP_TICKS};
 
 #[derive(Clone, Copy, Debug)]
@@ -14,6 +15,9 @@ struct PendingProc {
 
 #[derive(Clone, Copy)]
 struct ProcSlot {
+    // The match (`game_of`): one thread runs several, whose unit ids and ticks
+    // overlap.
+    game: usize,
     target: usize,
     landing_tick: usize,
 }
@@ -23,17 +27,26 @@ thread_local! {
 }
 
 fn reserve_landing(ctx: &mut StableSim<'_>, target: usize) -> usize {
+    let game = game_of(ctx);
     let now = ctx.tick();
     let earliest = now + PROC_STAGGER_STEP_TICKS;
+    let latest = earliest + PROC_STAGGER_MAX_TICKS;
 
     let landing = LAST_PROC.with(|cell| {
         let landing = match cell.get() {
-            Some(prev) if prev.target == target && prev.landing_tick >= earliest => {
-                (prev.landing_tick + PROC_STAGGER_STEP_TICKS).min(earliest + PROC_STAGGER_MAX_TICKS)
+            // Past `latest`, the slot is from a match that stood at this address
+            // before.
+            Some(prev)
+                if prev.game == game
+                    && prev.target == target
+                    && (earliest..=latest).contains(&prev.landing_tick) =>
+            {
+                (prev.landing_tick + PROC_STAGGER_STEP_TICKS).min(latest)
             }
             _ => earliest,
         };
         cell.set(Some(ProcSlot {
+            game,
             target,
             landing_tick: landing,
         }));

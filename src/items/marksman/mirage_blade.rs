@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, apply_tiered_adaptive_force, has_buff, ticks, ItemMeta};
+use crate::{apply_config, apply_tiered_adaptive_force, refresh_buff, ticks, BuffMarks, ItemMeta};
 
 #[derive(Clone, Debug)]
 pub struct MirageBlade {
@@ -9,13 +9,15 @@ pub struct MirageBlade {
     adaptive_force_buff: &'static str,
     // The previous tier's buff and its Adaptive Force: on a holder of that item
     // this one only tops up the difference. `None` on the base variant.
-    upgrades_from: Option<(&'static str, i32)>,
+    upgrades_from: Option<&'static str>,
     price: usize,
     attack_speed_mult: i32,
     move_speed_mult: i32,
     adaptive_force: i32,
     effect_move_speed_mult: i32,
     effect_duration_seconds: f64,
+    // Non-vital stats (internals)
+    force: BuffMarks,
 }
 
 impl MirageBlade {
@@ -34,6 +36,8 @@ impl MirageBlade {
             adaptive_force: 30,
             effect_move_speed_mult: 20,
             effect_duration_seconds: 2.0,
+            // Non-vital stats (internals)
+            force: BuffMarks::default(),
         }
     }
 
@@ -41,7 +45,7 @@ impl MirageBlade {
         Self {
             meta: ItemMeta::radiant("radiant_mirage_blade", &["mirage_blade"]),
             adaptive_force_buff: "radiant_mirage_blade_adaptive_force",
-            upgrades_from: Some(("mirage_blade_adaptive_force", 30)),
+            upgrades_from: Some("mirage_blade_adaptive_force"),
             price: 1050,
             attack_speed_mult: 60,
             move_speed_mult: 15,
@@ -125,6 +129,7 @@ impl StableItem for MirageBlade {
             self.adaptive_force,
             self.adaptive_force_buff,
             self.upgrades_from,
+            &mut self.force,
         );
     }
 
@@ -135,6 +140,7 @@ impl StableItem for MirageBlade {
             self.adaptive_force,
             self.adaptive_force_buff,
             self.upgrades_from,
+            &mut self.force,
         );
     }
 
@@ -154,12 +160,10 @@ impl StableItem for MirageBlade {
         };
         let champion_id = champion_ref.id();
 
-        let is_buff_applied = has_buff(&champion_ref, "mirage_blade_move_speed");
-        if is_buff_applied {
-            ctx.entity_remove_buff(champion_id, "mirage_blade_move_speed");
-        }
-        ctx.add_buff(
+        refresh_buff(
+            ctx,
             champion_id,
+            "mirage_blade_move_speed",
             &BuffV1 {
                 move_speed_mult: self.effect_move_speed_mult,
                 ..BuffV1::timed(

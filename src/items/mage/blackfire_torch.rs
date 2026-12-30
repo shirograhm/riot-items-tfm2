@@ -353,8 +353,7 @@ impl StableItem for BlackfireTorch {
         }
         // Summons (ghouls, bears and the like) are neither champions nor
         // monsters: they burn like minions.
-        let monster = is_monster(&target_ref)
-            && !matches!(target_ref.kind(), Some(EntityKindV1::Summon));
+        let monster = is_monster(&target_ref);
         let blackfire = monster || target_ref.is_champion();
         let flames = flames_for(&target_ref);
         self.apply_burn(ctx, target, monster, blackfire, flames);

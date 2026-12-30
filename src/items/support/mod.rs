@@ -10,6 +10,7 @@ items! {
     dream_maker,
     echoes_of_helia,
     imperial_mandate,
+    knights_vow,
     locket_of_the_iron_solari,
     mikaels_blessing,
     moonstone_renewer,

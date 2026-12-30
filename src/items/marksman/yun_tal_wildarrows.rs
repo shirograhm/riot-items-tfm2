@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, item_counts, ticks, upgrade_carry, ItemMeta};
+use crate::{apply_config, item_cooldowns, item_counts, ticks, upgrade_carry, BuffMarks, ItemMeta};
 
 // The upgrade line the stacks are noted under (`crate::upgrade_carry`), so
 // they follow the carrier into the Radiant item.
@@ -31,6 +31,7 @@ pub struct YunTalWildarrows {
     carry: upgrade_carry::StackCarry,
     // The tick the last basic attack was counted on.
     counted_at: Option<usize>,
+    flurry_cooldown: BuffMarks,
 }
 
 impl YunTalWildarrows {
@@ -58,6 +59,7 @@ impl YunTalWildarrows {
             attack_count: 0,
             carry: upgrade_carry::StackCarry::default(),
             counted_at: None,
+            flurry_cooldown: BuffMarks::default(),
         }
     }
 
@@ -209,10 +211,12 @@ impl StableItem for YunTalWildarrows {
         if attack_type != AttackTypeV1::BaseAttack {
             return;
         }
-        let Some(caster_ref) = ctx.get_entity(caster) else {
+        if ctx.get_entity(caster).is_none() {
             return;
-        };
-        let is_flurry_on_cooldown = has_buff(&caster_ref, self.yun_tal_flurry_cooldown_buff);
+        }
+        let is_flurry_on_cooldown =
+            self.flurry_cooldown
+                .holds(ctx, caster, self.yun_tal_flurry_cooldown_buff);
 
         // Practice: every third base attack grants permanent crit chance,
         // capped. Attacks are counted, not hits: an attack's several hits all
@@ -246,7 +250,8 @@ impl StableItem for YunTalWildarrows {
                     )
                 },
             );
-            ctx.add_buff(
+            self.flurry_cooldown.add(
+                ctx,
                 caster,
                 &BuffV1::timed(
                     self.yun_tal_flurry_cooldown_buff,
@@ -259,6 +264,9 @@ impl StableItem for YunTalWildarrows {
     // The attack hook is not told which player it runs for, so the stacks are
     // noted, and taken over by a new Radiant instance, from here.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        item_cooldowns::note(ctx, player, self.meta.key, || {
+            item_cooldowns::buff_left(ctx, player, self.yun_tal_flurry_cooldown_buff)
+        });
         self.carry_stacks(ctx, player);
         // The crit chance Practice has granted, in percent, for the number
         // on the item's icon.

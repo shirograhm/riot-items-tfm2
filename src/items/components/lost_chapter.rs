@@ -58,6 +58,7 @@ impl StableItem for LostChapter {
         vec![
             "angels_fang".to_string(),
             "blackfire_torch".to_string(),
+            "horizon_focus".to_string(),
             "malignance".to_string(),
             "morellonomicon".to_string(),
             "night_harvester".to_string(),

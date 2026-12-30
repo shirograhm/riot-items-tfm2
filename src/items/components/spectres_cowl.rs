@@ -62,6 +62,7 @@ impl StableItem for SpectresCowl {
             "abyssal_mask".to_string(),
             "cloak_of_starry_night".to_string(),
             "hollow_radiance".to_string(),
+            "kaenic_rookern".to_string(),
             "spirit_visage".to_string(),
         ]
     }
