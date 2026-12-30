@@ -42,9 +42,9 @@ pub(crate) fn mark_immolate(ctx: &mut StableSim<'_>, entity: usize) {
 static IMMOLATE_BURNS: Mutex<Vec<(&'static str, usize, f64)>> = Mutex::new(Vec::new());
 
 thread_local! {
-    // The (tick, player) whose burn has already landed, so a second copy of
+    // The (match, tick, player) whose burn has already landed, so a second copy of
     // the winning item does not burn again on the same tick.
-    static IMMOLATE_CLAIMED: Cell<Option<(usize, usize)>> = const { Cell::new(None) };
+    static IMMOLATE_CLAIMED: Cell<Option<(usize, usize, usize)>> = const { Cell::new(None) };
 }
 
 pub(crate) fn note_immolate(key: &'static str, flat: usize, hp_percent: f64) {
@@ -78,7 +78,7 @@ fn immolate_strongest(keys: &[String], key: &str, max_hp: usize) -> bool {
 // claims the tick for `player`.
 pub(crate) fn immolate_wins(ctx: &StableSim<'_>, player: usize, key: &str, max_hp: usize) -> bool {
     let keys = ctx.get_player(player).map(|p| p.item_keys()).unwrap_or_default();
-    let burn = (ctx.tick(), player);
+    let burn = (crate::heal_shield_power::game_of(ctx), ctx.tick(), player);
     immolate_strongest(&keys, key, max_hp)
         && IMMOLATE_CLAIMED.with(|claimed| claimed.replace(Some(burn)) != Some(burn))
 }
@@ -119,18 +119,7 @@ pub(crate) fn immolate_burn_between(
     champion_damage: usize,
     other_damage: usize,
 ) {
-    let (beyond_sq, reach_sq) = (beyond * beyond, reach * reach);
-    let targets: Vec<(usize, bool)> = (0..ctx.entity_count())
-        .filter_map(|index| ctx.entity_at(index))
-        .filter(|e| e.is_alive() && !e.is_tower() && e.team() != caster_team)
-        .map(|e| (e.id(), e.is_champion()))
-        .filter(|&(id, _)| {
-            let distance_sq = ctx.distance_sq(caster, id);
-            distance_sq <= reach_sq && (beyond == 0 || distance_sq > beyond_sq)
-        })
-        .collect();
-
-    for (target, is_champion) in targets {
+    for (target, is_champion) in immolate_targets(ctx, caster, caster_team, beyond, reach) {
         let damage = if is_champion {
             champion_damage
         } else {
@@ -140,6 +129,27 @@ pub(crate) fn immolate_burn_between(
             ctx.deal_damage(caster, target, 0, damage, AttackTypeV1::Item);
         }
     }
+}
+
+// Who an Immolate burns: every enemy unit but towers, past `beyond` and within
+// `reach`, and whether it is a champion.
+pub(crate) fn immolate_targets(
+    ctx: &StableSim<'_>,
+    caster: usize,
+    caster_team: usize,
+    beyond: u64,
+    reach: u64,
+) -> Vec<(usize, bool)> {
+    let (beyond_sq, reach_sq) = (beyond * beyond, reach * reach);
+    (0..ctx.entity_count())
+        .filter_map(|index| ctx.entity_at(index))
+        .filter(|e| e.is_alive() && !e.is_tower() && e.team() != caster_team)
+        .map(|e| (e.id(), e.is_champion()))
+        .filter(|&(id, _)| {
+            let distance_sq = ctx.distance_sq(caster, id);
+            distance_sq <= reach_sq && (beyond == 0 || distance_sq > beyond_sq)
+        })
+        .collect()
 }
 
 pub(crate) fn add_stack(ctx: &mut StableSim<'_>, entity: usize, buff: &BuffV1, max: usize) -> usize {

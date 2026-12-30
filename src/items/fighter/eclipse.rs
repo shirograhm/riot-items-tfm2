@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, heal_shield_power, percent_of, ticks, ItemMeta};
+use crate::{apply_config, has_buff, heal_shield_power, percent_of, ticks, BuffMarks, ItemMeta};
 
 #[derive(Clone, Debug)]
 pub struct Eclipse {
@@ -17,6 +17,8 @@ pub struct Eclipse {
     effect_duration_seconds: f64,
     effect_shield_seconds: f64,
     effect_cooldown_seconds: f64,
+    // Non-vital stats (internals)
+    cooldown: BuffMarks,
 }
 
 impl Eclipse {
@@ -34,6 +36,8 @@ impl Eclipse {
             effect_duration_seconds: 2.0,
             effect_shield_seconds: 2.0,
             effect_cooldown_seconds: 6.0,
+            // Non-vital stats (internals)
+            cooldown: BuffMarks::default(),
         }
     }
 
@@ -160,7 +164,7 @@ impl StableItem for Eclipse {
             };
             (
                 has_buff(&target_ref, self.mark_buff),
-                has_buff(&target_ref, self.cooldown_buff),
+                self.cooldown.holds(ctx, target, self.cooldown_buff),
                 target_ref.hp().1,
                 caster_ref.stat().attack,
             )
@@ -197,7 +201,8 @@ impl StableItem for Eclipse {
 
         // The cooldown rides the target, not the carrier: Ever Rising Moon is
         // spent per champion hit, so a second enemy can be procced immediately.
-        ctx.add_buff(
+        self.cooldown.add(
+            ctx,
             target,
             &BuffV1::timed(self.cooldown_buff, ticks(self.effect_cooldown_seconds)),
         );

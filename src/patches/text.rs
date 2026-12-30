@@ -1461,7 +1461,7 @@ const FIELD_FORMATS: [FieldFormat; 6] = [
     },
 ];
 
-const ROW_FORMATS: [RowFormat; 151] = [
+const ROW_FORMATS: [RowFormat; 158] = [
     row(
         "deaths_dance",
         "effect_delayed_damage_percent",
@@ -2187,6 +2187,44 @@ const ROW_FORMATS: [RowFormat; 151] = [
         label::CRIT_CHANCE,
     )
     .unit(unit::PER_STACK),
+    row(
+        "horizon_focus",
+        "effect_percent_bonus_damage",
+        label::BONUS_DAMAGE,
+    ),
+    row(
+        "horizon_focus",
+        "effect_duration_seconds",
+        label::MARK_DURATION,
+    )
+    .unit(unit::SECONDS),
+    row(
+        "knights_vow",
+        "effect_damaged_reduce",
+        label::DAMAGE_REDUCTION,
+    ),
+    row(
+        "knights_vow",
+        "effect_bonus_hp_percent_of_damage",
+        label::HEALING,
+    )
+    .unit(unit::OF_DAMAGE_DEALT),
+    row(
+        "mercurial_scimitar",
+        "effect_move_speed_mult",
+        label::MOVEMENT_SPEED,
+    ),
+    row(
+        "zzrot_portal",
+        "effect_caster_hp_percent_damage",
+        label::DAMAGE,
+    )
+    .unit(unit::MAX_HP),
+    row(
+        "zzrot_portal",
+        "effect_move_speed_mult",
+        label::MOVEMENT_SPEED,
+    ),
 ];
 
 // A row of a passive's numbers that make one amount, a flat part and its shares
@@ -2204,7 +2242,13 @@ struct AmountFormat {
 // The placeholders of an amount's numbers, in the order of its fields.
 const AMOUNT_SLOTS: [&str; 3] = ["{A}", "{B}", "{C}"];
 
-const AMOUNT_FORMATS: [AmountFormat; 29] = [
+const AMOUNT_FORMATS: [AmountFormat; 30] = [
+    AmountFormat {
+        item: "cryptbloom",
+        fields: &["effect_bonus_flat_heal", "effect_ap_percent_heal"],
+        label: label::HEALING,
+        amount: ("amount_flat_ap", "[{A}] + [{B}% AP]"),
+    },
     AmountFormat {
         item: "deaths_dance",
         fields: &["effect_bonus_flat_heal", "effect_kill_heal_missing_percent"],

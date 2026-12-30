@@ -85,7 +85,9 @@ impl Hamstringer {
     }
 
     fn bleed_damage(&self, level: usize, crit_chance: usize) -> usize {
-        let per_level = ((self.effect_max_bonus_damage - self.effect_min_bonus_damage) as f64
+        let per_level = (self
+            .effect_max_bonus_damage
+            .saturating_sub(self.effect_min_bonus_damage) as f64
             / LEVEL_STEPS)
             .round() as usize;
         self.effect_min_bonus_damage

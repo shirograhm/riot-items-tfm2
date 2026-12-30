@@ -55,6 +55,7 @@ impl StableItem for GlacialBuckler {
     fn next_tier(&self) -> Vec<String> {
         vec![
             "frozen_heart".to_string(),
+            "knights_vow".to_string(),
             "protectors_vow".to_string(),
         ]
     }

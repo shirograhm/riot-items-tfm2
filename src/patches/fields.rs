@@ -112,7 +112,15 @@ const FROZEN: &[&str] = &[
     "effect_hp_percent_threshold",
     "effect_magic_resistance_per_reduce",
     "effect_max_skill_damaged_reduce",
+    "effect_summon_interval_seconds",
+    "effect_summon_duration_seconds",
+    "effect_summon_stat_percent",
 ];
+
+// Numbers a patch never moves on one item, as (base item, field): Zz'Rot
+// Portal's cooldown runs out under the gate it counts from, so a shorter one
+// changes nothing.
+const FROZEN_ON: &[(&str, &str)] = &[("zzrot_portal", "effect_cooldown_seconds")];
 
 // Fields where the smaller number is the stronger item.
 const LOWER_IS_STRONGER: &[&str] = &["effect_cooldown_seconds", "effect_out_of_combat_seconds"];
@@ -171,6 +179,9 @@ pub(crate) fn rule(field: &str) -> Option<Rule> {
 pub(crate) fn rule_for(item: &str, field: &str) -> Option<Rule> {
     let mut rule = rule(field)?;
     let slug = crate::build_config::base_slug(item);
+    if FROZEN_ON.contains(&(slug, field)) {
+        return None;
+    }
     if REVERSED
         .iter()
         .any(|&(known, reversed)| known == slug && reversed == field)

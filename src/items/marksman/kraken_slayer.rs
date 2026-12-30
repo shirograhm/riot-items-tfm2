@@ -178,7 +178,7 @@ impl StableItem for KrakenSlayer {
             return;
         }
 
-        if self.attack_count == self.effect_attack_interval - 1 {
+        if self.attack_count + 1 >= self.effect_attack_interval {
             let final_damage = bring_it_down_damage(
                 ctx,
                 target,

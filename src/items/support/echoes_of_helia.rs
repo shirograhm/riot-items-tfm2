@@ -83,8 +83,9 @@ impl EchoesOfHelia {
 
     pub fn save_charges(&mut self, level: usize, damage: f64) {
         let stack_gain = (damage * (self.effect_damage_conversion / 100.0)) as usize;
-        let limit_per_level = (self.effect_max_stacks - self.effect_min_stacks) as f64 / 11.0;
-        let max_limit = self.effect_min_stacks + (level - 1) * limit_per_level.round() as usize;
+        let limit_per_level = self.effect_max_stacks.saturating_sub(self.effect_min_stacks) as f64 / 11.0;
+        let max_limit = self.effect_min_stacks
+            + level.saturating_sub(1) * limit_per_level.round() as usize;
 
         if self.charge_stored + stack_gain > max_limit {
             self.charge_stored = max_limit;

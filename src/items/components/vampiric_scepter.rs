@@ -60,6 +60,7 @@ impl StableItem for VampiricScepter {
             "blade_of_the_ruined_king".to_string(),
             "endless_hunger".to_string(),
             "hextech_gunblade".to_string(),
+            "mercurial_scimitar".to_string(),
         ]
     }
 

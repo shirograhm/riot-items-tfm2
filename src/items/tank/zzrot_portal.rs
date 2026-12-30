@@ -1,20 +1,25 @@
 use mod_api_stable::*;
 
+use crate::config::ItemConfig;
 use crate::{
-    is_enemy_champion, percent_of, ticks, ItemMeta, TICKS_PER_SECOND, VOIDSPAWN_UNIT,
+    apply_config, is_enemy_champion, percent_of, refresh_buff, ticks, ItemMeta,
+    BUFF_REFRESH_DURATION_TICKS, BUFF_REFRESH_PERIOD_TICKS, DISTANCE_UNITS_PER_RANGE,
+    VOIDSPAWN_UNIT,
 };
 
 const VOIDSPAWN_MOVE_SPEED: usize = 1600;
-const GATE_DURATION_SECONDS: f64 = 120.0;
-const GATE_COOLDOWN_SECONDS: f64 = 120.0;
-const SUMMON_INTERVAL_SECONDS: f64 = 4.0;
+// The least time between two Voidspawns, whatever the config says: at none, a
+// gate would fill the map in seconds.
+const MIN_SUMMON_INTERVAL_SECONDS: f64 = 1.0;
 // The portal's picture (`effects/zzrot_void_gate`), bound in
 // `view/effects.view_effects`. One play is eight frames of 0.125 s; it is
 // replayed on that beat for as long as the portal stands.
 const GATE_EFFECT: &str = "riot_void_gate";
 const GATE_PLAY_TICKS: usize = 60;
-const POINT_RUNNER_BUILD_TICKS: usize = (2.0 * TICKS_PER_SECOND) as usize;
-const POINT_RUNNER_RANGE: u64 = 100_000;
+const POINT_RUNNER_BUFF: &str = "zzrot_point_runner";
+// The steps the bonus move speed is built up in.
+const POINT_RUNNER_STEPS: usize = 5;
+const STRUCTURE_CHECK_TICKS: usize = 6;
 
 #[derive(Clone, Debug)]
 pub struct ZzrotPortal {
@@ -22,6 +27,21 @@ pub struct ZzrotPortal {
     price: usize,
     defence: i32,
     magic_resistance: i32,
+    // Void Gate: how long it stands, and how long after it opened another may.
+    effect_duration_seconds: f64,
+    effect_cooldown_seconds: f64,
+    effect_summon_interval_seconds: f64,
+    // How long a Voidspawn lives, its share (%) of the carrier's health and
+    // resistances, and the share of their maximum health its attacks deal.
+    effect_summon_duration_seconds: f64,
+    effect_summon_stat_percent: f64,
+    effect_caster_hp_percent_damage: f64,
+    // Point Runner: the bonus once built up, how long that takes, and from how
+    // far a turret or the gate counts.
+    effect_move_speed_mult: i32,
+    effect_charge_seconds: f64,
+    effect_max_distance: usize,
+    // Non-vital stats (internals)
     gate_cooldown: usize,
     gate_remaining: usize,
     summon_remaining: usize,
@@ -30,7 +50,13 @@ pub struct ZzrotPortal {
     // Ticks until the picture is played again.
     gate_until_play: usize,
     point_runner_ticks: usize,
+    // The bonus last put up, and the ticks until it is put up again.
+    point_runner_bonus: i32,
     point_runner_buff_cooldown: usize,
+    // Whether a tower was in range at the last look, and the ticks until the
+    // next.
+    near_structure: bool,
+    structure_check: usize,
 }
 
 impl ZzrotPortal {
@@ -41,9 +67,19 @@ impl ZzrotPortal {
                 &["aegis_of_the_legion"],
                 &["radiant_zzrot_portal"],
             ),
-            price: 2800,
+            price: 700,
             defence: 55,
             magic_resistance: 55,
+            effect_duration_seconds: 120.0,
+            effect_cooldown_seconds: 120.0,
+            effect_summon_interval_seconds: 4.0,
+            effect_summon_duration_seconds: 120.0,
+            effect_summon_stat_percent: 30.0,
+            effect_caster_hp_percent_damage: 15.0,
+            effect_move_speed_mult: 20,
+            effect_charge_seconds: 2.0,
+            effect_max_distance: 100,
+            // Non-vital stats (internals)
             gate_cooldown: 0,
             gate_remaining: 0,
             summon_remaining: 0,
@@ -51,26 +87,65 @@ impl ZzrotPortal {
             gate_pos: None,
             gate_until_play: 0,
             point_runner_ticks: 0,
+            point_runner_bonus: 0,
             point_runner_buff_cooldown: 0,
+            near_structure: false,
+            structure_check: 0,
         }
     }
 
     pub fn radiant() -> Self {
         Self {
             meta: ItemMeta::radiant("radiant_zzrot_portal", &["zzrot_portal"]),
-            price: 3500,
-            defence: 55,
-            magic_resistance: 55,
+            price: 1000,
+            defence: 75,
+            magic_resistance: 75,
             ..Self::base()
         }
     }
 
-    pub fn with_config(_cfg: &crate::config::ItemConfig) -> Self {
-        Self::base()
+    pub fn with_config(cfg: &ItemConfig) -> Self {
+        Self::base().configured(cfg)
     }
 
-    pub fn radiant_with_config(_cfg: &crate::config::ItemConfig) -> Self {
-        Self::radiant()
+    pub fn radiant_with_config(cfg: &ItemConfig) -> Self {
+        Self::radiant().configured(cfg)
+    }
+
+    fn configured(mut self, cfg: &ItemConfig) -> Self {
+        apply_config!(
+            self,
+            cfg,
+            [
+                price,
+                defence,
+                magic_resistance,
+                effect_duration_seconds,
+                effect_cooldown_seconds,
+                effect_summon_interval_seconds,
+                effect_summon_duration_seconds,
+                effect_summon_stat_percent,
+                effect_caster_hp_percent_damage,
+                effect_move_speed_mult,
+                effect_charge_seconds,
+                effect_max_distance
+            ]
+        );
+        self
+    }
+
+    fn summon_interval(&self) -> usize {
+        ticks(
+            self.effect_summon_interval_seconds
+                .max(MIN_SUMMON_INTERVAL_SECONDS),
+        )
+    }
+
+    fn in_point_runner_range(&self, from: (u64, u64), to: (u64, u64)) -> bool {
+        let range = (self.effect_max_distance * DISTANCE_UNITS_PER_RANGE) as u64;
+        let dx = from.0.abs_diff(to.0);
+        let dy = from.1.abs_diff(to.1);
+        dx * dx + dy * dy <= range * range
     }
 }
 
@@ -86,6 +161,10 @@ impl StableItem for ZzrotPortal {
     }
 
     fn key(&self) -> String {
+        self.meta.key.to_string()
+    }
+
+    fn icon(&self) -> String {
         self.meta.key.to_string()
     }
 
@@ -121,7 +200,10 @@ impl StableItem for ZzrotPortal {
         self.gate_pos = None;
         self.gate_until_play = 0;
         self.point_runner_ticks = 0;
+        self.point_runner_bonus = 0;
         self.point_runner_buff_cooldown = 0;
+        self.near_structure = false;
+        self.structure_check = 0;
     }
 
     fn on_attack(
@@ -141,15 +223,19 @@ impl StableItem for ZzrotPortal {
             return;
         }
         if is_enemy_champion(ctx, caster, target) {
+            let duration = ticks(self.effect_duration_seconds);
+            if duration == 0 {
+                return;
+            }
             let Some(pos) = ctx.get_entity(caster).map(|c| c.pos()) else {
                 return;
             };
             self.gate_pos = Some(pos);
             self.gate_until_play = 0;
-            self.gate_remaining = ticks(GATE_DURATION_SECONDS);
-            self.summon_remaining = ticks(SUMMON_INTERVAL_SECONDS);
+            self.gate_remaining = duration;
+            self.summon_remaining = self.summon_interval();
             self.summon_count = 0;
-            self.gate_cooldown = ticks(GATE_COOLDOWN_SECONDS);
+            self.gate_cooldown = ticks(self.effect_cooldown_seconds);
         }
     }
 
@@ -161,7 +247,7 @@ impl StableItem for ZzrotPortal {
             self.gate_remaining -= 1;
             self.summon_remaining = self.summon_remaining.saturating_sub(1);
             if self.summon_remaining == 0 {
-                self.summon_remaining = ticks(SUMMON_INTERVAL_SECONDS);
+                self.summon_remaining = self.summon_interval();
                 self.summon_voidspawn(ctx, player);
             }
             if self.gate_remaining == 0 {
@@ -186,8 +272,8 @@ impl StableItem for ZzrotPortal {
 }
 
 impl ZzrotPortal {
-    // Keeps the portal's picture up. It stands through its carrier's death, as
-    // the portal does, so a dead carrier is not ruled out here.
+    // Keeps the portal's picture up. The engine runs no `update` while the
+    // carrier is dead and `on_spawn` closes the gate, so both end with them.
     fn draw_gate(&mut self, ctx: &mut StableSim<'_>, player: usize) {
         if self.gate_until_play == 0 {
             let Some((x, y)) = self.gate_pos else {
@@ -221,14 +307,20 @@ impl ZzrotPortal {
 
         self.summon_count += 1;
         let attack = if self.summon_count == 1 || self.summon_count % 4 == 0 {
-            percent_of(max_hp, 15.0)
+            percent_of(max_hp, self.effect_caster_hp_percent_damage)
         } else {
             0
         };
         let stat = StatV1 {
-            hp: percent_of(max_hp, 30.0),
-            defence: percent_of(carrier_stat.defence as usize, 30.0),
-            magic_resistance: percent_of(carrier_stat.magic_resistance as usize, 30.0),
+            hp: percent_of(max_hp, self.effect_summon_stat_percent).max(1),
+            defence: percent_of(
+                carrier_stat.defence as usize,
+                self.effect_summon_stat_percent,
+            ),
+            magic_resistance: percent_of(
+                carrier_stat.magic_resistance as usize,
+                self.effect_summon_stat_percent,
+            ),
             move_speed: VOIDSPAWN_MOVE_SPEED,
             ..Default::default()
         };
@@ -238,7 +330,7 @@ impl ZzrotPortal {
             team,
             x,
             y,
-            ticks(120.0) as u64,
+            ticks(self.effect_summon_duration_seconds).max(1) as u64,
             &stat,
             &UnitAttackV1 {
                 attack,
@@ -255,44 +347,47 @@ impl ZzrotPortal {
             .map(|c| (c.id(), c.pos()))
         else {
             self.point_runner_ticks = 0;
+            self.point_runner_bonus = 0;
             return;
         };
 
-        let near_structure = (0..ctx.entity_count()).any(|index| {
-            ctx.entity_at(index).is_some_and(|entity| {
-                if !entity.is_tower() {
-                    return false;
-                }
-                let (x, y) = entity.pos();
-                let dx = pos.0.abs_diff(x);
-                let dy = pos.1.abs_diff(y);
-                dx * dx + dy * dy <= POINT_RUNNER_RANGE * POINT_RUNNER_RANGE
-            })
-        });
+        // Towers never move and the carrier crosses the range slowly, so the walk
+        // over every unit is not made each tick.
+        if self.structure_check == 0 {
+            self.structure_check = STRUCTURE_CHECK_TICKS;
+            self.near_structure = (0..ctx.entity_count())
+                .filter_map(|index| ctx.entity_at(index))
+                .any(|entity| {
+                    entity.is_tower()
+                        && entity.is_alive()
+                        && self.in_point_runner_range(pos, entity.pos())
+                });
+        }
+        self.structure_check -= 1;
+
         let near_gate = self
             .gate_pos
-            .is_some_and(|gate| pos.0.abs_diff(gate.0) * pos.0.abs_diff(gate.0)
-                + pos.1.abs_diff(gate.1) * pos.1.abs_diff(gate.1)
-                <= POINT_RUNNER_RANGE * POINT_RUNNER_RANGE);
-
-        if near_structure || near_gate {
-            self.point_runner_ticks =
-                (self.point_runner_ticks + 1).min(POINT_RUNNER_BUILD_TICKS);
-        } else {
+            .is_some_and(|gate| self.in_point_runner_range(pos, gate));
+        self.point_runner_buff_cooldown = self.point_runner_buff_cooldown.saturating_sub(1);
+        if !self.near_structure && !near_gate {
             self.point_runner_ticks = 0;
+            self.point_runner_bonus = 0;
+            return;
         }
+        let build_ticks = ticks(self.effect_charge_seconds).max(1);
+        self.point_runner_ticks = (self.point_runner_ticks + 1).min(build_ticks);
 
-        self.point_runner_buff_cooldown =
-            self.point_runner_buff_cooldown.saturating_sub(1);
-        if self.point_runner_ticks > 0 && self.point_runner_buff_cooldown == 0 {
-            let bonus = (20 * self.point_runner_ticks / POINT_RUNNER_BUILD_TICKS) as i32;
-            let mut buff = BuffV1::timed("zzrot_point_runner", 60);
-            buff.move_speed_mult = bonus;
-            ctx.add_buff(
-                entity,
-                &buff,
-            );
-            self.point_runner_buff_cooldown = 58;
+        // The bonus climbs in steps, each put up as it is reached; at the top it
+        // is only kept from running out.
+        let step = POINT_RUNNER_STEPS * self.point_runner_ticks / build_ticks;
+        let bonus = self.effect_move_speed_mult * step as i32 / POINT_RUNNER_STEPS as i32;
+        if bonus == 0 || (bonus == self.point_runner_bonus && self.point_runner_buff_cooldown > 0) {
+            return;
         }
+        let mut buff = BuffV1::timed(POINT_RUNNER_BUFF, BUFF_REFRESH_DURATION_TICKS);
+        buff.move_speed_mult = bonus;
+        refresh_buff(ctx, entity, POINT_RUNNER_BUFF, &buff);
+        self.point_runner_bonus = bonus;
+        self.point_runner_buff_cooldown = BUFF_REFRESH_PERIOD_TICKS;
     }
 }

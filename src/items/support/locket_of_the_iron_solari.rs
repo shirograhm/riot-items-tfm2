@@ -118,7 +118,8 @@ impl LocketOfTheIronSolari {
     // the same eleven-step ramp `rite_of_ruin` uses for Salvage the Wreckage.
     fn shield_amount(&self, level: usize) -> usize {
         let per_level =
-            ((self.effect_max_shield - self.effect_min_shield) as f64 / 11.0).round() as usize;
+            (self.effect_max_shield.saturating_sub(self.effect_min_shield) as f64 / 11.0).round()
+                as usize;
         self.effect_min_shield + level.saturating_sub(1) * per_level
     }
 

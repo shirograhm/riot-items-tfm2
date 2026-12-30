@@ -1,6 +1,6 @@
 use mod_api_stable::*;
 
-use crate::{apply_config, config::ItemConfig, has_buff, percent_of_i32, ticks, ItemMeta};
+use crate::{apply_config, config::ItemConfig, percent_of_i32, ticks, BuffMarks, ItemMeta};
 
 #[derive(Clone, Debug)]
 pub struct SunderedSky {
@@ -14,6 +14,8 @@ pub struct SunderedSky {
     effect_bonus_flat_heal: i32,
     effect_caster_hp_percent_heal: f64,
     effect_cooldown_seconds: f64,
+    // Non-vital stats (internals)
+    cooldown: BuffMarks,
 }
 
 impl SunderedSky {
@@ -29,6 +31,8 @@ impl SunderedSky {
             effect_bonus_flat_heal: 60,
             effect_caster_hp_percent_heal: 6.0,
             effect_cooldown_seconds: 20.0,
+            // Non-vital stats (internals)
+            cooldown: BuffMarks::default(),
         }
     }
 
@@ -144,21 +148,22 @@ impl StableItem for SunderedSky {
             return;
         }
         // Check cooldown buff on target
-        let is_cooldown_ticking = has_buff(&target_ref, self.cooldown_buff);
+        let is_cooldown_ticking = self.cooldown.holds(ctx, target, self.cooldown_buff);
         if is_cooldown_ticking {
             return;
         }
 
-        let missing_health = (caster_ref.hp().1 - caster_ref.hp().0) as i32;
+        let missing_health = caster_ref.hp().1.saturating_sub(caster_ref.hp().0) as i32;
         let heal_amount = self.effect_bonus_flat_heal
             + percent_of_i32(missing_health, self.effect_caster_hp_percent_heal);
 
         let ratio = 1.0 + (self.effect_percent_bonus_damage / 100.0);
         *damage = (*damage as f64 * ratio).round() as usize;
-        ctx.heal(caster, caster, heal_amount as usize);
+        ctx.heal(caster, caster, heal_amount.max(0) as usize);
 
         // Trigger cooldown per target
-        ctx.add_buff(
+        self.cooldown.add(
+            ctx,
             target,
             &BuffV1::timed(self.cooldown_buff, ticks(self.effect_cooldown_seconds)),
         );

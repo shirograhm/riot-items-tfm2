@@ -942,11 +942,11 @@
         },
         "zzrot_portal": {
             "name": "Zz'Rot Portal",
-            "option": "\n<#ff7a3eff>Void Gate<>: In this mod build, damaging an enemy champion opens a gate at the carrier for <#e8a800ff>120 seconds<>. Every <#e8a800ff>4 seconds<> it summons a generic Voidspawn. The first and every fourth Voidspawn's attack deals <#60e84dff>15%<> of the carrier's <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> (<#e8a800ff>120 second<> gate cooldown).\n\n<#ff7a3eff>Point Runner<>: Builds up to <#60e84dff>20% bonus movement speed<> over <#e8a800ff>2 seconds<> near turrets or active Void Gates."
+            "option": "\n<#ff7a3eff>Void Gate<>: Damaging an enemy champion opens a <#92dc7bff>Void Gate<> at your location for <#e8a800ff>120 seconds<> (<#e8a800ff>120 second<> cooldown). Every <#e8a800ff>4 seconds<>, the gate summons a <#92dc7bff>Voidspawn<>. The attacks of the first and every fourth <#92dc7bff>Voidspawn<> deal <#60e84dff>15%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<>.\n\n<#ff7a3eff>Point Runner<>: While near a turret or your <#92dc7bff>Void Gate<>, gain up to <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<>, building up over <#e8a800ff>2 seconds<>."
         },
         "radiant_zzrot_portal": {
             "name": "Radiant Zz'Rot Portal",
-            "option": "\n<#ff7a3eff>Void Gate<>: In this mod build, damaging an enemy champion opens a gate at the carrier for <#e8a800ff>120 seconds<>. Every <#e8a800ff>4 seconds<> it summons a generic Voidspawn. The first and every fourth Voidspawn's attack deals <#60e84dff>15%<> of the carrier's <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<> (<#e8a800ff>120 second<> gate cooldown).\n\n<#ff7a3eff>Point Runner<>: Builds up to <#60e84dff>20% bonus movement speed<> over <#e8a800ff>2 seconds<> near turrets or active Void Gates."
+            "option": "\n<#ff7a3eff>Void Gate<>: Damaging an enemy champion opens a <#92dc7bff>Void Gate<> at your location for <#e8a800ff>120 seconds<> (<#e8a800ff>120 second<> cooldown). Every <#e8a800ff>4 seconds<>, the gate summons a <#92dc7bff>Voidspawn<>. The attacks of the first and every fourth <#92dc7bff>Voidspawn<> deal <#60e84dff>15%<> of your <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximum health<>.\n\n<#ff7a3eff>Point Runner<>: While near a turret or your <#92dc7bff>Void Gate<>, gain up to <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<>, building up over <#e8a800ff>2 seconds<>."
         },
         "zhonyas_hourglass": {
             "name": "Zhonya's Hourglass",
@@ -1247,6 +1247,38 @@
         "radiant_shurelyas_battlesong": {
             "name": "Radiant Shurelya's Battlesong",
             "option": "\n<#ff7a3eff>Inspiring Speech<>: Damaging an enemy champion <#d94c49ff>at or below 50% health<> grants you and allies within <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<> for <#e8a800ff>4 seconds<> (<#e8a800ff>55 second<> cooldown)."
+        },
+        "cryptbloom": {
+            "name": "Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: Scoring a <#e8a800ff>takedown<> on an enemy champion <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heals<> you and allied champions within <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> for <#60e84dff>100<> + <#a974ffff>20%<> of your <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Ability Power<> (<#e8a800ff>60 second<> cooldown)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Radiant Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: Scoring a <#e8a800ff>takedown<> on an enemy champion <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heals<> you and allied champions within <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> for <#60e84dff>100<> + <#a974ffff>20%<> of your <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Ability Power<> (<#e8a800ff>60 second<> cooldown)."
+        },
+        "horizon_focus": {
+            "name": "Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: Damaging an enemy champion with an Ability from at least <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> away marks them for <#e8a800ff>6 seconds<>. You deal <#e8a800ff>10% bonus damage<> to marked champions."
+        },
+        "radiant_horizon_focus": {
+            "name": "Radiant Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: Damaging an enemy champion with an Ability from at least <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> away marks them for <#e8a800ff>6 seconds<>. You deal <#e8a800ff>10% bonus damage<> to marked champions."
+        },
+        "knights_vow": {
+            "name": "Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: The allied champion within <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> with the highest <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Attack Damage<> or <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Ability Power<> becomes <#92dc7bff>Worthy<>.\n\n<#ff7a3eff>Sacrifice<>: While you are <#d94c49ff>above 30% health<>, <#e8a800ff>14%<> of the damage your <#92dc7bff>Worthy<> ally takes is redirected to you. You <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heal<> for <#60e84dff>12%<> of the damage they deal to champions."
+        },
+        "radiant_knights_vow": {
+            "name": "Radiant Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: The allied champion within <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> range<> with the highest <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Attack Damage<> or <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Ability Power<> becomes <#92dc7bff>Worthy<>.\n\n<#ff7a3eff>Sacrifice<>: While you are <#d94c49ff>above 30% health<>, <#e8a800ff>14%<> of the damage your <#92dc7bff>Worthy<> ally takes is redirected to you. You <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heal<> for <#60e84dff>12%<> of the damage they deal to champions."
+        },
+        "mercurial_scimitar": {
+            "name": "Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: When you are <#d94c49ff>crowd controlled<>, cleanse yourself of all crowd control effects and gain <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<> for <#e8a800ff>2 seconds<> (<#e8a800ff>90 second<> cooldown)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Radiant Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: When you are <#d94c49ff>crowd controlled<>, cleanse yourself of all crowd control effects and gain <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>bonus movement speed<> for <#e8a800ff>2 seconds<> (<#e8a800ff>90 second<> cooldown)."
         }
     },
     "vi": {
@@ -2489,6 +2521,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Vương Miện Shurelya Ánh Sáng",
             "option": "\n<#ff7a3eff>Lời Nói Truyền Lửa<>: Khi gây sát thương cho tướng địch <#d94c49ff>có máu bằng hoặc dưới 50%<>, bạn và các đồng minh trong phạm vi <#ff86c2ff>100<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> nhận <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>tốc độ di chuyển cộng thêm<> trong <#e8a800ff>4 giây<> (hồi chiêu <#e8a800ff>55 giây<>)."
+        },
+        "cryptbloom": {
+            "name": "Hoa Tử Linh",
+            "option": "\n<#ff7a3eff>Sự Sống Từ Cái Chết<>: Tham gia <#e8a800ff>hạ gục<> một tướng địch sẽ <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>hồi máu<> cho bạn và các tướng đồng minh trong phạm vi <#ff86c2ff>100<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> một lượng bằng <#60e84dff>100<> + <#a974ffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>SMPT<> của bạn (hồi chiêu <#e8a800ff>60 giây<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Hoa Tử Linh Ánh Sáng",
+            "option": "\n<#ff7a3eff>Sự Sống Từ Cái Chết<>: Tham gia <#e8a800ff>hạ gục<> một tướng địch sẽ <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>hồi máu<> cho bạn và các tướng đồng minh trong phạm vi <#ff86c2ff>100<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> một lượng bằng <#60e84dff>100<> + <#a974ffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>SMPT<> của bạn (hồi chiêu <#e8a800ff>60 giây<>)."
+        },
+        "horizon_focus": {
+            "name": "Kính Nhắm Ma Pháp",
+            "option": "\n<#ff7a3eff>Siêu Xạ<>: Gây sát thương kỹ năng lên tướng địch từ khoảng cách ít nhất <#ff86c2ff>60<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> sẽ đánh dấu chúng trong <#e8a800ff>6 giây<>. Bạn gây thêm <#e8a800ff>10% sát thương<> lên các tướng bị đánh dấu."
+        },
+        "radiant_horizon_focus": {
+            "name": "Kính Nhắm Ma Pháp Ánh Sáng",
+            "option": "\n<#ff7a3eff>Siêu Xạ<>: Gây sát thương kỹ năng lên tướng địch từ khoảng cách ít nhất <#ff86c2ff>60<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> sẽ đánh dấu chúng trong <#e8a800ff>6 giây<>. Bạn gây thêm <#e8a800ff>10% sát thương<> lên các tướng bị đánh dấu."
+        },
+        "knights_vow": {
+            "name": "Lời Thề Hiệp Sĩ",
+            "option": "\n<#ff7a3eff>Thề Nguyện<>: Tướng đồng minh trong phạm vi <#ff86c2ff>125<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> có <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>SMCK<> hoặc <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>SMPT<> cao nhất trở thành <#92dc7bff>Xứng Đáng<>.\n\n<#ff7a3eff>Hy Sinh<>: Khi bạn <#d94c49ff>trên 30% máu<>, <#e8a800ff>14%<> sát thương mà đồng minh <#92dc7bff>Xứng Đáng<> phải nhận sẽ chuyển sang bạn. Bạn <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>hồi máu<> bằng <#60e84dff>12%<> sát thương họ gây lên tướng."
+        },
+        "radiant_knights_vow": {
+            "name": "Lời Thề Hiệp Sĩ Ánh Sáng",
+            "option": "\n<#ff7a3eff>Thề Nguyện<>: Tướng đồng minh trong phạm vi <#ff86c2ff>125<> <i#asset/base/ui/banpick/champion_stat_icon:range_0> có <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>SMCK<> hoặc <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>SMPT<> cao nhất trở thành <#92dc7bff>Xứng Đáng<>.\n\n<#ff7a3eff>Hy Sinh<>: Khi bạn <#d94c49ff>trên 30% máu<>, <#e8a800ff>14%<> sát thương mà đồng minh <#92dc7bff>Xứng Đáng<> phải nhận sẽ chuyển sang bạn. Bạn <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>hồi máu<> bằng <#60e84dff>12%<> sát thương họ gây lên tướng."
+        },
+        "mercurial_scimitar": {
+            "name": "Đao Thủy Ngân",
+            "option": "\n<#ff7a3eff>Thủy Ngân<>: Khi bị <#d94c49ff>khống chế<>, bạn loại bỏ mọi hiệu ứng khống chế khỏi bản thân và nhận <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>tốc độ di chuyển cộng thêm<> trong <#e8a800ff>2 giây<> (hồi chiêu <#e8a800ff>90 giây<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Đao Thủy Ngân Ánh Sáng",
+            "option": "\n<#ff7a3eff>Thủy Ngân<>: Khi bị <#d94c49ff>khống chế<>, bạn loại bỏ mọi hiệu ứng khống chế khỏi bản thân và nhận <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>tốc độ di chuyển cộng thêm<> trong <#e8a800ff>2 giây<> (hồi chiêu <#e8a800ff>90 giây<>)."
+        },
+        "zzrot_portal": {
+            "name": "Thông Đạo Zz'rot",
+            "option": "\n<#ff7a3eff>Cổng Hư Không<>: Gây sát thương lên tướng địch sẽ mở một <#92dc7bff>Cổng Hư Không<> tại vị trí của bạn trong <#e8a800ff>120 giây<> (hồi chiêu <#e8a800ff>120 giây<>). Mỗi <#e8a800ff>4 giây<>, cổng triệu hồi một <#92dc7bff>Bọ Hư Không<>. Đòn đánh của <#92dc7bff>Bọ Hư Không<> đầu tiên và của mỗi con thứ tư gây sát thương bằng <#60e84dff>15%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn.\n\n<#ff7a3eff>Chạy Đà<>: Khi ở gần trụ hoặc <#92dc7bff>Cổng Hư Không<> của bạn, nhận tối đa <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>tốc độ di chuyển cộng thêm<>, tăng dần trong <#e8a800ff>2 giây<>."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Thông Đạo Zz'rot Ánh Sáng",
+            "option": "\n<#ff7a3eff>Cổng Hư Không<>: Gây sát thương lên tướng địch sẽ mở một <#92dc7bff>Cổng Hư Không<> tại vị trí của bạn trong <#e8a800ff>120 giây<> (hồi chiêu <#e8a800ff>120 giây<>). Mỗi <#e8a800ff>4 giây<>, cổng triệu hồi một <#92dc7bff>Bọ Hư Không<>. Đòn đánh của <#92dc7bff>Bọ Hư Không<> đầu tiên và của mỗi con thứ tư gây sát thương bằng <#60e84dff>15%<> <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>máu tối đa<> của bạn.\n\n<#ff7a3eff>Chạy Đà<>: Khi ở gần trụ hoặc <#92dc7bff>Cổng Hư Không<> của bạn, nhận tối đa <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>tốc độ di chuyển cộng thêm<>, tăng dần trong <#e8a800ff>2 giây<>."
         }
     },
     "zh-hans": {
@@ -3731,6 +3803,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "光明版舒瑞娅的战歌",
             "option": "\n<#ff7a3eff>鼓舞演讲<>：对<#d94c49ff>生命值不高于50%<>的敌方英雄造成伤害时，你和 <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>范围内的友军获得 <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>额外移动速度<>，持续 <#e8a800ff>4秒<>（冷却 <#e8a800ff>55秒<>）。"
+        },
+        "cryptbloom": {
+            "name": "墓园花",
+            "option": "\n<#ff7a3eff>向死而生<>：<#e8a800ff>参与击杀<>敌方英雄时，为你和 <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>范围内的友方英雄<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回复<> <#60e84dff>100<> + 你 <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>法术强度<>的 <#a974ffff>20%<> 的生命值（冷却 <#e8a800ff>60秒<>）。"
+        },
+        "radiant_cryptbloom": {
+            "name": "光明版墓园花",
+            "option": "\n<#ff7a3eff>向死而生<>：<#e8a800ff>参与击杀<>敌方英雄时，为你和 <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>范围内的友方英雄<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回复<> <#60e84dff>100<> + 你 <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>法术强度<>的 <#a974ffff>20%<> 的生命值（冷却 <#e8a800ff>60秒<>）。"
+        },
+        "horizon_focus": {
+            "name": "视界专注",
+            "option": "\n<#ff7a3eff>超距射击<>：在至少 <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>外用技能对敌方英雄造成伤害时，将其标记 <#e8a800ff>6秒<>。你对被标记的英雄造成 <#e8a800ff>10% 额外伤害<>。"
+        },
+        "radiant_horizon_focus": {
+            "name": "光明版视界专注",
+            "option": "\n<#ff7a3eff>超距射击<>：在至少 <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>外用技能对敌方英雄造成伤害时，将其标记 <#e8a800ff>6秒<>。你对被标记的英雄造成 <#e8a800ff>10% 额外伤害<>。"
+        },
+        "knights_vow": {
+            "name": "骑士之誓",
+            "option": "\n<#ff7a3eff>誓约<>：<#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>范围内 <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻击力<>或 <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>法术强度<>最高的友方英雄成为<#92dc7bff>守护对象<>。\n\n<#ff7a3eff>献身<>：当你的<#d94c49ff>生命值高于30%<>时，<#92dc7bff>守护对象<>受到伤害的 <#e8a800ff>14%<> 会转移给你。你<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回复<>相当于其对英雄所造成伤害 <#60e84dff>12%<> 的生命值。"
+        },
+        "radiant_knights_vow": {
+            "name": "光明版骑士之誓",
+            "option": "\n<#ff7a3eff>誓约<>：<#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>范围内 <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻击力<>或 <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>法术强度<>最高的友方英雄成为<#92dc7bff>守护对象<>。\n\n<#ff7a3eff>献身<>：当你的<#d94c49ff>生命值高于30%<>时，<#92dc7bff>守护对象<>受到伤害的 <#e8a800ff>14%<> 会转移给你。你<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回复<>相当于其对英雄所造成伤害 <#60e84dff>12%<> 的生命值。"
+        },
+        "mercurial_scimitar": {
+            "name": "水银弯刀",
+            "option": "\n<#ff7a3eff>水银<>：当你<#d94c49ff>受到控制<>时，移除自身的所有控制效果，并获得 <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>额外移动速度<>，持续 <#e8a800ff>2秒<>（冷却 <#e8a800ff>90秒<>）。"
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "光明版水银弯刀",
+            "option": "\n<#ff7a3eff>水银<>：当你<#d94c49ff>受到控制<>时，移除自身的所有控制效果，并获得 <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>额外移动速度<>，持续 <#e8a800ff>2秒<>（冷却 <#e8a800ff>90秒<>）。"
+        },
+        "zzrot_portal": {
+            "name": "兹若特传送门",
+            "option": "\n<#ff7a3eff>虚空之门<>：对敌方英雄造成伤害时，在你的位置开启一扇<#92dc7bff>虚空之门<>，持续 <#e8a800ff>120秒<>（冷却 <#e8a800ff>120秒<>）。传送门每 <#e8a800ff>4秒<> 召唤一只<#92dc7bff>虚空兽<>。第一只以及每第四只<#92dc7bff>虚空兽<>的攻击造成相当于你<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<> <#60e84dff>15%<> 的伤害。\n\n<#ff7a3eff>据点冲刺<>：在防御塔或你的<#92dc7bff>虚空之门<>附近时，获得至多 <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>额外移动速度<>，在 <#e8a800ff>2秒<>内逐渐提升。"
+        },
+        "radiant_zzrot_portal": {
+            "name": "光明版兹若特传送门",
+            "option": "\n<#ff7a3eff>虚空之门<>：对敌方英雄造成伤害时，在你的位置开启一扇<#92dc7bff>虚空之门<>，持续 <#e8a800ff>120秒<>（冷却 <#e8a800ff>120秒<>）。传送门每 <#e8a800ff>4秒<> 召唤一只<#92dc7bff>虚空兽<>。第一只以及每第四只<#92dc7bff>虚空兽<>的攻击造成相当于你<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<> <#60e84dff>15%<> 的伤害。\n\n<#ff7a3eff>据点冲刺<>：在防御塔或你的<#92dc7bff>虚空之门<>附近时，获得至多 <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>额外移动速度<>，在 <#e8a800ff>2秒<>内逐渐提升。"
         }
     },
     "pt-BR": {
@@ -4973,6 +5085,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Hino Bélico de Shurelya Radiante",
             "option": "\n<#ff7a3eff>Discurso Inspirador<>: Causar dano a um campeão inimigo <#d94c49ff>com 50% de Vida ou menos<> concede a você e aos aliados dentro de <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>Velocidade de Movimento bônus<> por <#e8a800ff>4 segundos<> (recarga de <#e8a800ff>55 segundos<>)."
+        },
+        "cryptbloom": {
+            "name": "Criptoflora",
+            "option": "\n<#ff7a3eff>Vida Após a Morte<>: Participar de um <#e8a800ff>abate<> de um campeão inimigo <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> você e os campeões aliados dentro de <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> em <#60e84dff>100<> + <#a974ffff>20%<> do seu <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Poder de Habilidade<> (recarga de <#e8a800ff>60 segundos<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Criptoflora Radiante",
+            "option": "\n<#ff7a3eff>Vida Após a Morte<>: Participar de um <#e8a800ff>abate<> de um campeão inimigo <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> você e os campeões aliados dentro de <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> em <#60e84dff>100<> + <#a974ffff>20%<> do seu <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Poder de Habilidade<> (recarga de <#e8a800ff>60 segundos<>)."
+        },
+        "horizon_focus": {
+            "name": "Foco do Horizonte",
+            "option": "\n<#ff7a3eff>Hiperdisparo<>: Causar dano a um campeão inimigo com uma Habilidade a pelo menos <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> de distância o marca por <#e8a800ff>6 segundos<>. Você causa <#e8a800ff>10% de dano bônus<> a campeões marcados."
+        },
+        "radiant_horizon_focus": {
+            "name": "Foco do Horizonte Radiante",
+            "option": "\n<#ff7a3eff>Hiperdisparo<>: Causar dano a um campeão inimigo com uma Habilidade a pelo menos <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> de distância o marca por <#e8a800ff>6 segundos<>. Você causa <#e8a800ff>10% de dano bônus<> a campeões marcados."
+        },
+        "knights_vow": {
+            "name": "Juramento do Cavaleiro",
+            "option": "\n<#ff7a3eff>Promessa<>: O campeão aliado dentro de <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> com o maior <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Dano de Ataque<> ou <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Poder de Habilidade<> se torna <#92dc7bff>Digno<>.\n\n<#ff7a3eff>Sacrifício<>: Enquanto você estiver <#d94c49ff>acima de 30% de Vida<>, <#e8a800ff>14%<> do dano que o aliado <#92dc7bff>Digno<> sofre é redirecionado para você. Você se <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> em <#60e84dff>12%<> do dano que ele causa a campeões."
+        },
+        "radiant_knights_vow": {
+            "name": "Juramento do Cavaleiro Radiante",
+            "option": "\n<#ff7a3eff>Promessa<>: O campeão aliado dentro de <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> com o maior <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Dano de Ataque<> ou <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Poder de Habilidade<> se torna <#92dc7bff>Digno<>.\n\n<#ff7a3eff>Sacrifício<>: Enquanto você estiver <#d94c49ff>acima de 30% de Vida<>, <#e8a800ff>14%<> do dano que o aliado <#92dc7bff>Digno<> sofre é redirecionado para você. Você se <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> em <#60e84dff>12%<> do dano que ele causa a campeões."
+        },
+        "mercurial_scimitar": {
+            "name": "Cimitarra de Mercúrio",
+            "option": "\n<#ff7a3eff>Mercúrio<>: Ao sofrer <#d94c49ff>Controle de Grupo<>, remove todos os efeitos de Controle de Grupo de você e concede <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>Velocidade de Movimento bônus<> por <#e8a800ff>2 segundos<> (recarga de <#e8a800ff>90 segundos<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Cimitarra de Mercúrio Radiante",
+            "option": "\n<#ff7a3eff>Mercúrio<>: Ao sofrer <#d94c49ff>Controle de Grupo<>, remove todos os efeitos de Controle de Grupo de você e concede <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>Velocidade de Movimento bônus<> por <#e8a800ff>2 segundos<> (recarga de <#e8a800ff>90 segundos<>)."
+        },
+        "zzrot_portal": {
+            "name": "Portal de Zz'rot",
+            "option": "\n<#ff7a3eff>Portal do Vazio<>: Causar dano a um campeão inimigo abre um <#92dc7bff>Portal do Vazio<> na sua posição por <#e8a800ff>120 segundos<> (recarga de <#e8a800ff>120 segundos<>). A cada <#e8a800ff>4 segundos<>, o portal invoca uma <#92dc7bff>Criatura do Vazio<>. Os ataques da primeira e de cada quarta <#92dc7bff>Criatura do Vazio<> causam <#60e84dff>15%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<>.\n\n<#ff7a3eff>Corredor<>: Perto de uma torre ou do seu <#92dc7bff>Portal do Vazio<>, receba até <#ffffffff>20%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>Velocidade de Movimento bônus<>, que aumenta ao longo de <#e8a800ff>2 segundos<>."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Portal de Zz'rot Radiante",
+            "option": "\n<#ff7a3eff>Portal do Vazio<>: Causar dano a um campeão inimigo abre um <#92dc7bff>Portal do Vazio<> na sua posição por <#e8a800ff>120 segundos<> (recarga de <#e8a800ff>120 segundos<>). A cada <#e8a800ff>4 segundos<>, o portal invoca uma <#92dc7bff>Criatura do Vazio<>. Os ataques da primeira e de cada quarta <#92dc7bff>Criatura do Vazio<> causam <#60e84dff>15%<> da sua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>Vida Máxima<>.\n\n<#ff7a3eff>Corredor<>: Perto de uma torre ou do seu <#92dc7bff>Portal do Vazio<>, receba até <#ffffffff>20%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>Velocidade de Movimento bônus<>, que aumenta ao longo de <#e8a800ff>2 segundos<>."
         }
     },
     "ru": {
@@ -6215,6 +6367,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Лучезарная Боевая песнь Шурелии",
             "option": "\n<#ff7a3eff>Воодушевляющая речь<>: Нанесение урона вражескому чемпиону, чьё <#d94c49ff>здоровье не выше 50%<>, даёт вам и союзникам в пределах <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<> <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>дополнительной скорости передвижения<> на <#e8a800ff>4 секунды<> (перезарядка <#e8a800ff>55 секунд<>)."
+        },
+        "cryptbloom": {
+            "name": "Могильный цветок",
+            "option": "\n<#ff7a3eff>Жизнь из смерти<>: <#e8a800ff>Участие в убийстве<> вражеского чемпиона <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>восстанавливает<> вам и союзным чемпионам в пределах <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<> <#60e84dff>100<> + <#a974ffff>20%<> от вашей <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Силы умений<> здоровья (перезарядка <#e8a800ff>60 секунд<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Лучезарный Могильный цветок",
+            "option": "\n<#ff7a3eff>Жизнь из смерти<>: <#e8a800ff>Участие в убийстве<> вражеского чемпиона <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>восстанавливает<> вам и союзным чемпионам в пределах <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<> <#60e84dff>100<> + <#a974ffff>20%<> от вашей <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Силы умений<> здоровья (перезарядка <#e8a800ff>60 секунд<>)."
+        },
+        "horizon_focus": {
+            "name": "Хекстековый прицел",
+            "option": "\n<#ff7a3eff>Гипервыстрел<>: Нанесение урона умением вражескому чемпиону с расстояния не менее <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<> помечает его на <#e8a800ff>6 секунд<>. Вы наносите <#e8a800ff>10% дополнительного урона<> помеченным чемпионам."
+        },
+        "radiant_horizon_focus": {
+            "name": "Лучезарный Хекстековый прицел",
+            "option": "\n<#ff7a3eff>Гипервыстрел<>: Нанесение урона умением вражескому чемпиону с расстояния не менее <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<> помечает его на <#e8a800ff>6 секунд<>. Вы наносите <#e8a800ff>10% дополнительного урона<> помеченным чемпионам."
+        },
+        "knights_vow": {
+            "name": "Клятва рыцаря",
+            "option": "\n<#ff7a3eff>Обет<>: Союзный чемпион в пределах <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<> с наибольшей <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Силой атаки<> или <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Силой умений<> становится <#92dc7bff>Достойным<>.\n\n<#ff7a3eff>Жертва<>: Пока у вас <#d94c49ff>больше 30% здоровья<>, <#e8a800ff>14%<> урона, получаемого <#92dc7bff>Достойным<> союзником, перенаправляется на вас. Вы <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>восстанавливаете здоровье<> в размере <#60e84dff>12%<> от урона, который он наносит чемпионам."
+        },
+        "radiant_knights_vow": {
+            "name": "Лучезарная Клятва рыцаря",
+            "option": "\n<#ff7a3eff>Обет<>: Союзный чемпион в пределах <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> дальности<> с наибольшей <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Силой атаки<> или <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Силой умений<> становится <#92dc7bff>Достойным<>.\n\n<#ff7a3eff>Жертва<>: Пока у вас <#d94c49ff>больше 30% здоровья<>, <#e8a800ff>14%<> урона, получаемого <#92dc7bff>Достойным<> союзником, перенаправляется на вас. Вы <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>восстанавливаете здоровье<> в размере <#60e84dff>12%<> от урона, который он наносит чемпионам."
+        },
+        "mercurial_scimitar": {
+            "name": "Ртутный ятаган",
+            "option": "\n<#ff7a3eff>Ртуть<>: Попадая под <#d94c49ff>эффект контроля<>, вы снимаете с себя все эффекты контроля и получаете <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>дополнительной скорости передвижения<> на <#e8a800ff>2 секунды<> (перезарядка <#e8a800ff>90 секунд<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Лучезарный Ртутный ятаган",
+            "option": "\n<#ff7a3eff>Ртуть<>: Попадая под <#d94c49ff>эффект контроля<>, вы снимаете с себя все эффекты контроля и получаете <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>дополнительной скорости передвижения<> на <#e8a800ff>2 секунды<> (перезарядка <#e8a800ff>90 секунд<>)."
+        },
+        "zzrot_portal": {
+            "name": "Портал Зз'Рота",
+            "option": "\n<#ff7a3eff>Врата Бездны<>: Нанесение урона вражескому чемпиону открывает <#92dc7bff>врата Бездны<> на вашем месте на <#e8a800ff>120 секунд<> (перезарядка <#e8a800ff>120 секунд<>). Раз в <#e8a800ff>4 сек.<> врата призывают <#92dc7bff>порождение Бездны<>. Атаки первого и каждого четвертого <#92dc7bff>порождения Бездны<> наносят <#60e84dff>15%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<>.\n\n<#ff7a3eff>Спурт<>: Рядом с башней или вашими <#92dc7bff>вратами Бездны<> вы получаете до <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>дополнительной скорости передвижения<>, которая нарастает в течение <#e8a800ff>2 сек.<>"
+        },
+        "radiant_zzrot_portal": {
+            "name": "Лучезарный Портал Зз'Рота",
+            "option": "\n<#ff7a3eff>Врата Бездны<>: Нанесение урона вражескому чемпиону открывает <#92dc7bff>врата Бездны<> на вашем месте на <#e8a800ff>120 секунд<> (перезарядка <#e8a800ff>120 секунд<>). Раз в <#e8a800ff>4 сек.<> врата призывают <#92dc7bff>порождение Бездны<>. Атаки первого и каждого четвертого <#92dc7bff>порождения Бездны<> наносят <#60e84dff>15%<> от вашего <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>максимального здоровья<>.\n\n<#ff7a3eff>Спурт<>: Рядом с башней или вашими <#92dc7bff>вратами Бездны<> вы получаете до <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>дополнительной скорости передвижения<>, которая нарастает в течение <#e8a800ff>2 сек.<>"
         }
     },
     "ko": {
@@ -7457,6 +7649,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "찬란한 슈렐리아의 군가",
             "option": "\n<#ff7a3eff>고무적인 연설<>: <#d94c49ff>체력이 50% 이하인<> 적 챔피언에게 피해를 입히면 자신과 <i#asset/base/ui/banpick/champion_stat_icon:range_0> <#ff86c2ff>사거리 100<> 안의 아군의 <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>이동 속도<>가 <#e8a800ff>4초<> 동안 <#ffffffff>30%<> 추가로 증가합니다. 재사용 대기시간은 <#e8a800ff>55초<>입니다."
+        },
+        "cryptbloom": {
+            "name": "무덤꽃",
+            "option": "\n<#ff7a3eff>죽음에서 피어난 생명<>: 적 챔피언 <#e8a800ff>처치에 관여<>하면 자신과 <i#asset/base/ui/banpick/champion_stat_icon:range_0> <#ff86c2ff>사거리 100<> 안의 아군 챔피언이 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>주문력<>의 <#a974ffff>20%<>만큼 <#60e84dff>체력을 회복<>합니다. 재사용 대기시간은 <#e8a800ff>60초<>입니다."
+        },
+        "radiant_cryptbloom": {
+            "name": "찬란한 무덤꽃",
+            "option": "\n<#ff7a3eff>죽음에서 피어난 생명<>: 적 챔피언 <#e8a800ff>처치에 관여<>하면 자신과 <i#asset/base/ui/banpick/champion_stat_icon:range_0> <#ff86c2ff>사거리 100<> 안의 아군 챔피언이 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>주문력<>의 <#a974ffff>20%<>만큼 <#60e84dff>체력을 회복<>합니다. 재사용 대기시간은 <#e8a800ff>60초<>입니다."
+        },
+        "horizon_focus": {
+            "name": "지평선의 초점",
+            "option": "\n<#ff7a3eff>초장거리 사격<>: <i#asset/base/ui/banpick/champion_stat_icon:range_0> <#ff86c2ff>사거리 60<> 이상 떨어진 적 챔피언에게 스킬로 피해를 입히면 <#e8a800ff>6초<> 동안 표식을 남깁니다. 표식이 남은 챔피언에게 <#e8a800ff>10%의 추가 피해<>를 입힙니다."
+        },
+        "radiant_horizon_focus": {
+            "name": "찬란한 지평선의 초점",
+            "option": "\n<#ff7a3eff>초장거리 사격<>: <i#asset/base/ui/banpick/champion_stat_icon:range_0> <#ff86c2ff>사거리 60<> 이상 떨어진 적 챔피언에게 스킬로 피해를 입히면 <#e8a800ff>6초<> 동안 표식을 남깁니다. 표식이 남은 챔피언에게 <#e8a800ff>10%의 추가 피해<>를 입힙니다."
+        },
+        "knights_vow": {
+            "name": "기사의 맹세",
+            "option": "\n<#ff7a3eff>서약<>: <i#asset/base/ui/banpick/champion_stat_icon:range_0> <#ff86c2ff>사거리 125<> 안에서 <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>공격력<> 또는 <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>주문력<>이 가장 높은 아군 챔피언이 <#92dc7bff>보호 대상<>이 됩니다.\n\n<#ff7a3eff>희생<>: 자신의 <#d94c49ff>체력이 30%보다 높으면<> <#92dc7bff>보호 대상<>이 받는 피해의 <#e8a800ff>14%<>를 대신 받습니다. 보호 대상이 챔피언에게 입힌 피해의 <#60e84dff>12%<>만큼 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>체력을 회복<>합니다."
+        },
+        "radiant_knights_vow": {
+            "name": "찬란한 기사의 맹세",
+            "option": "\n<#ff7a3eff>서약<>: <i#asset/base/ui/banpick/champion_stat_icon:range_0> <#ff86c2ff>사거리 125<> 안에서 <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>공격력<> 또는 <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>주문력<>이 가장 높은 아군 챔피언이 <#92dc7bff>보호 대상<>이 됩니다.\n\n<#ff7a3eff>희생<>: 자신의 <#d94c49ff>체력이 30%보다 높으면<> <#92dc7bff>보호 대상<>이 받는 피해의 <#e8a800ff>14%<>를 대신 받습니다. 보호 대상이 챔피언에게 입힌 피해의 <#60e84dff>12%<>만큼 <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>체력을 회복<>합니다."
+        },
+        "mercurial_scimitar": {
+            "name": "헤르메스의 시미터",
+            "option": "\n<#ff7a3eff>수은<>: <#d94c49ff>군중 제어<> 효과에 걸리면 자신에게 걸린 모든 군중 제어 효과를 제거하고 <#e8a800ff>2초<> 동안 <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>이동 속도<>가 <#ffffffff>30%<> 추가로 증가합니다. 재사용 대기시간은 <#e8a800ff>90초<>입니다."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "찬란한 헤르메스의 시미터",
+            "option": "\n<#ff7a3eff>수은<>: <#d94c49ff>군중 제어<> 효과에 걸리면 자신에게 걸린 모든 군중 제어 효과를 제거하고 <#e8a800ff>2초<> 동안 <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>이동 속도<>가 <#ffffffff>30%<> 추가로 증가합니다. 재사용 대기시간은 <#e8a800ff>90초<>입니다."
+        },
+        "zzrot_portal": {
+            "name": "즈롯 차원문",
+            "option": "\n<#ff7a3eff>공허의 문<>: 적 챔피언에게 피해를 입히면 현재 위치에 <#e8a800ff>120초<> 동안 <#92dc7bff>공허의 문<>을 엽니다. 재사용 대기시간은 <#e8a800ff>120초<>입니다. 문은 <#e8a800ff>4초<>마다 <#92dc7bff>공허 생물<>을 소환합니다. 첫 번째와 매 네 번째 <#92dc7bff>공허 생물<>의 공격은 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>15%<>만큼 피해를 입힙니다.\n\n<#ff7a3eff>단거리 주자<>: 포탑이나 자신의 <#92dc7bff>공허의 문<> 근처에 있으면 <#e8a800ff>2초<>에 걸쳐 최대 <#ffffffff>20%<>의 <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>추가 이동 속도<>를 얻습니다."
+        },
+        "radiant_zzrot_portal": {
+            "name": "찬란한 즈롯 차원문",
+            "option": "\n<#ff7a3eff>공허의 문<>: 적 챔피언에게 피해를 입히면 현재 위치에 <#e8a800ff>120초<> 동안 <#92dc7bff>공허의 문<>을 엽니다. 재사용 대기시간은 <#e8a800ff>120초<>입니다. 문은 <#e8a800ff>4초<>마다 <#92dc7bff>공허 생물<>을 소환합니다. 첫 번째와 매 네 번째 <#92dc7bff>공허 생물<>의 공격은 <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>최대 체력<>의 <#60e84dff>15%<>만큼 피해를 입힙니다.\n\n<#ff7a3eff>단거리 주자<>: 포탑이나 자신의 <#92dc7bff>공허의 문<> 근처에 있으면 <#e8a800ff>2초<>에 걸쳐 최대 <#ffffffff>20%<>의 <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>추가 이동 속도<>를 얻습니다."
         }
     },
     "ja": {
@@ -8699,6 +8931,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "レディアント シュレリアの戦歌",
             "option": "\n<#ff7a3eff>感動的スピーチ<>: <#d94c49ff>体力が50%以下<>の敵チャンピオンにダメージを与えると、自身と<#ff86c2ff>100の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内の味方が<#e8a800ff>4秒間<><#ffffffff>30%<>の<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>増加移動速度<>を得る(クールダウン<#e8a800ff>55秒<>)。"
+        },
+        "cryptbloom": {
+            "name": "クリプトブルーム",
+            "option": "\n<#ff7a3eff>死からの生<>: 敵チャンピオンの<#e8a800ff>キルまたはアシスト<>を獲得すると、自身と<#ff86c2ff>100の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内の味方チャンピオンが<#60e84dff>100<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法力<>の<#a974ffff>20%<>分<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>体力を回復する<>(クールダウン<#e8a800ff>60秒<>)。"
+        },
+        "radiant_cryptbloom": {
+            "name": "レディアント クリプトブルーム",
+            "option": "\n<#ff7a3eff>死からの生<>: 敵チャンピオンの<#e8a800ff>キルまたはアシスト<>を獲得すると、自身と<#ff86c2ff>100の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内の味方チャンピオンが<#60e84dff>100<> + 自身の<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法力<>の<#a974ffff>20%<>分<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>体力を回復する<>(クールダウン<#e8a800ff>60秒<>)。"
+        },
+        "horizon_focus": {
+            "name": "ホライゾン フォーカス",
+            "option": "\n<#ff7a3eff>ハイパーショット<>: <#ff86c2ff>60の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>以上離れた敵チャンピオンにスキルでダメージを与えると、<#e8a800ff>6秒間<>マークする。マークしたチャンピオンに<#e8a800ff>10%の追加ダメージ<>を与える。"
+        },
+        "radiant_horizon_focus": {
+            "name": "レディアント ホライゾン フォーカス",
+            "option": "\n<#ff7a3eff>ハイパーショット<>: <#ff86c2ff>60の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>以上離れた敵チャンピオンにスキルでダメージを与えると、<#e8a800ff>6秒間<>マークする。マークしたチャンピオンに<#e8a800ff>10%の追加ダメージ<>を与える。"
+        },
+        "knights_vow": {
+            "name": "騎士の誓い",
+            "option": "\n<#ff7a3eff>誓約<>: <#ff86c2ff>125の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内で<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻撃力<>または<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法力<>が最も高い味方チャンピオンが<#92dc7bff>誓いの相手<>になる。\n\n<#ff7a3eff>自己犠牲<>: 自身の<#d94c49ff>体力が30%を超えている<>間、<#92dc7bff>誓いの相手<>が受けるダメージの<#e8a800ff>14%<>を代わりに受ける。その味方がチャンピオンに与えたダメージの<#60e84dff>12%<>分、自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>体力を回復する<>。"
+        },
+        "radiant_knights_vow": {
+            "name": "レディアント 騎士の誓い",
+            "option": "\n<#ff7a3eff>誓約<>: <#ff86c2ff>125の<i#asset/base/ui/banpick/champion_stat_icon:range_0> 射程<>内で<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>攻撃力<>または<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法力<>が最も高い味方チャンピオンが<#92dc7bff>誓いの相手<>になる。\n\n<#ff7a3eff>自己犠牲<>: 自身の<#d94c49ff>体力が30%を超えている<>間、<#92dc7bff>誓いの相手<>が受けるダメージの<#e8a800ff>14%<>を代わりに受ける。その味方がチャンピオンに与えたダメージの<#60e84dff>12%<>分、自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>体力を回復する<>。"
+        },
+        "mercurial_scimitar": {
+            "name": "マーキュリアル シミター",
+            "option": "\n<#ff7a3eff>クイックシルバー<>: <#d94c49ff>行動妨害効果<>を受けると、自身からすべての行動妨害効果を解除し、<#e8a800ff>2秒間<><#ffffffff>30%<>の<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>増加移動速度<>を得る(クールダウン<#e8a800ff>90秒<>)。"
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "レディアント マーキュリアル シミター",
+            "option": "\n<#ff7a3eff>クイックシルバー<>: <#d94c49ff>行動妨害効果<>を受けると、自身からすべての行動妨害効果を解除し、<#e8a800ff>2秒間<><#ffffffff>30%<>の<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>増加移動速度<>を得る(クールダウン<#e8a800ff>90秒<>)。"
+        },
+        "zzrot_portal": {
+            "name": "ジ＝ロット・ポータル",
+            "option": "\n<#ff7a3eff>ヴォイドゲート<>: 敵チャンピオンにダメージを与えると、自分の位置に<#e8a800ff>120秒間<><#92dc7bff>ヴォイドゲート<>を開く(クールダウン<#e8a800ff>120秒<>)。ゲートは<#e8a800ff>4秒<>ごとに<#92dc7bff>ヴォイドスポーン<>を召喚する。最初と四匹目ごとの<#92dc7bff>ヴォイドスポーン<>の攻撃は、自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>15%<>のダメージを与える。\n\n<#ff7a3eff>ポイントランナー<>: タワーまたは自分の<#92dc7bff>ヴォイドゲート<>の近くにいると、<#e8a800ff>2秒<>かけて最大<#ffffffff>20%<>の<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>増加移動速度<>を得る。"
+        },
+        "radiant_zzrot_portal": {
+            "name": "レディアント ジ＝ロット・ポータル",
+            "option": "\n<#ff7a3eff>ヴォイドゲート<>: 敵チャンピオンにダメージを与えると、自分の位置に<#e8a800ff>120秒間<><#92dc7bff>ヴォイドゲート<>を開く(クールダウン<#e8a800ff>120秒<>)。ゲートは<#e8a800ff>4秒<>ごとに<#92dc7bff>ヴォイドスポーン<>を召喚する。最初と四匹目ごとの<#92dc7bff>ヴォイドスポーン<>の攻撃は、自身の<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大体力<>の<#60e84dff>15%<>のダメージを与える。\n\n<#ff7a3eff>ポイントランナー<>: タワーまたは自分の<#92dc7bff>ヴォイドゲート<>の近くにいると、<#e8a800ff>2秒<>かけて最大<#ffffffff>20%<>の<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>増加移動速度<>を得る。"
         }
     },
     "de": {
@@ -9941,6 +10213,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Lichtversion von Shurelyas Kampfhymne",
             "option": "\n<#ff7a3eff>Inspirierende Rede<>: Wenn du einem gegnerischen Champion mit <#d94c49ff>höchstens 50% Leben<> Schaden zufügst, erhalten du und Verbündete innerhalb von <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> <#e8a800ff>4 Sekunden<> lang <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>zusätzliches Lauftempo<> (<#e8a800ff>55 Sekunden<> Abklingzeit)."
+        },
+        "cryptbloom": {
+            "name": "Kryptablüte",
+            "option": "\n<#ff7a3eff>Leben aus dem Tod<>: Eine <#e8a800ff>Kill-Beteiligung<> an einem gegnerischen Champion <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heilt<> dich und verbündete Champions innerhalb von <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> um <#60e84dff>100<> + <#a974ffff>20%<> deiner <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Zauberkraft<> (<#e8a800ff>60 Sekunden<> Abklingzeit)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Lichtversion von Kryptablüte",
+            "option": "\n<#ff7a3eff>Leben aus dem Tod<>: Eine <#e8a800ff>Kill-Beteiligung<> an einem gegnerischen Champion <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heilt<> dich und verbündete Champions innerhalb von <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> um <#60e84dff>100<> + <#a974ffff>20%<> deiner <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Zauberkraft<> (<#e8a800ff>60 Sekunden<> Abklingzeit)."
+        },
+        "horizon_focus": {
+            "name": "Horizontfokus",
+            "option": "\n<#ff7a3eff>Hyperschuss<>: Wenn du einem gegnerischen Champion aus mindestens <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> Entfernung mit einer Fähigkeit Schaden zufügst, wird er <#e8a800ff>6 Sekunden<> lang markiert. Du verursachst <#e8a800ff>10% zusätzlichen Schaden<> an markierten Champions."
+        },
+        "radiant_horizon_focus": {
+            "name": "Lichtversion von Horizontfokus",
+            "option": "\n<#ff7a3eff>Hyperschuss<>: Wenn du einem gegnerischen Champion aus mindestens <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> Entfernung mit einer Fähigkeit Schaden zufügst, wird er <#e8a800ff>6 Sekunden<> lang markiert. Du verursachst <#e8a800ff>10% zusätzlichen Schaden<> an markierten Champions."
+        },
+        "knights_vow": {
+            "name": "Ritterschwur",
+            "option": "\n<#ff7a3eff>Gelöbnis<>: Der verbündete Champion innerhalb von <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> mit dem höchsten Wert an <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Angriff<> oder <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Zauberkraft<> wird <#92dc7bff>würdig<>.\n\n<#ff7a3eff>Aufopferung<>: Solange du <#d94c49ff>über 30% Leben<> hast, werden <#e8a800ff>14%<> des Schadens, den dein <#92dc7bff>würdiger<> Verbündeter erleidet, auf dich umgeleitet. Du <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heilst dich<> um <#60e84dff>12%<> des Schadens, den er Champions zufügt."
+        },
+        "radiant_knights_vow": {
+            "name": "Lichtversion von Ritterschwur",
+            "option": "\n<#ff7a3eff>Gelöbnis<>: Der verbündete Champion innerhalb von <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> Reichweite<> mit dem höchsten Wert an <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>Angriff<> oder <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>Zauberkraft<> wird <#92dc7bff>würdig<>.\n\n<#ff7a3eff>Aufopferung<>: Solange du <#d94c49ff>über 30% Leben<> hast, werden <#e8a800ff>14%<> des Schadens, den dein <#92dc7bff>würdiger<> Verbündeter erleidet, auf dich umgeleitet. Du <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>heilst dich<> um <#60e84dff>12%<> des Schadens, den er Champions zufügt."
+        },
+        "mercurial_scimitar": {
+            "name": "Flinker Krummsäbel",
+            "option": "\n<#ff7a3eff>Quecksilber<>: Wirst du von <#d94c49ff>Massenkontrolle<> getroffen, befreist du dich von allen Massenkontrolleffekten und erhältst <#e8a800ff>2 Sekunden<> lang <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>zusätzliches Lauftempo<> (<#e8a800ff>90 Sekunden<> Abklingzeit)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Lichtversion von Flinker Krummsäbel",
+            "option": "\n<#ff7a3eff>Quecksilber<>: Wirst du von <#d94c49ff>Massenkontrolle<> getroffen, befreist du dich von allen Massenkontrolleffekten und erhältst <#e8a800ff>2 Sekunden<> lang <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>zusätzliches Lauftempo<> (<#e8a800ff>90 Sekunden<> Abklingzeit)."
+        },
+        "zzrot_portal": {
+            "name": "Zz'Rot-Portal",
+            "option": "\n<#ff7a3eff>Leerentor<>: Wenn du einem gegnerischen Champion Schaden zufügst, öffnet sich an deiner Position <#e8a800ff>120 Sekunden<> lang ein <#92dc7bff>Leerentor<> (<#e8a800ff>120 Sekunden<> Abklingzeit). Alle <#e8a800ff>4 Sekunden<> beschwört das Tor eine <#92dc7bff>Leerenbrut<>. Die Angriffe der ersten und jeder vierten <#92dc7bff>Leerenbrut<> verursachen Schaden in Höhe von <#60e84dff>15%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<>.\n\n<#ff7a3eff>Zielläufer<>: In der Nähe eines Turms oder deines <#92dc7bff>Leerentors<> erhältst du bis zu <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>zusätzliches Lauftempo<>, das sich über <#e8a800ff>2 Sekunden<> aufbaut."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Lichtversion von Zz'Rot-Portal",
+            "option": "\n<#ff7a3eff>Leerentor<>: Wenn du einem gegnerischen Champion Schaden zufügst, öffnet sich an deiner Position <#e8a800ff>120 Sekunden<> lang ein <#92dc7bff>Leerentor<> (<#e8a800ff>120 Sekunden<> Abklingzeit). Alle <#e8a800ff>4 Sekunden<> beschwört das Tor eine <#92dc7bff>Leerenbrut<>. Die Angriffe der ersten und jeder vierten <#92dc7bff>Leerenbrut<> verursachen Schaden in Höhe von <#60e84dff>15%<> deines <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximalen Lebens<>.\n\n<#ff7a3eff>Zielläufer<>: In der Nähe eines Turms oder deines <#92dc7bff>Leerentors<> erhältst du bis zu <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>zusätzliches Lauftempo<>, das sich über <#e8a800ff>2 Sekunden<> aufbaut."
         }
     },
     "tr": {
@@ -11183,6 +11495,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Işıltılı Shurelya'nın Savaş Şarkısı",
             "option": "\n<#ff7a3eff>İlham Ver<>: <#d94c49ff>Canı 50% veya altında olan<> bir rakip şampiyona hasar vermek sana ve <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki dostlara <#e8a800ff>4 saniye<> boyunca <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ek hareket hızı<> kazandırır (bekleme süresi <#e8a800ff>55 saniye<>)."
+        },
+        "cryptbloom": {
+            "name": "Mezar Çiçeği",
+            "option": "\n<#ff7a3eff>Ölümden Doğan Yaşam<>: Bir rakip şampiyonun <#e8a800ff>skoruna katılmak<>, seni ve <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki dost şampiyonları <#60e84dff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>yetenek gücünün<> <#a974ffff>20%<> kadar <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>iyileştirir<> (bekleme süresi <#e8a800ff>60 saniye<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Işıltılı Mezar Çiçeği",
+            "option": "\n<#ff7a3eff>Ölümden Doğan Yaşam<>: Bir rakip şampiyonun <#e8a800ff>skoruna katılmak<>, seni ve <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki dost şampiyonları <#60e84dff>100<> + <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>yetenek gücünün<> <#a974ffff>20%<> kadar <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>iyileştirir<> (bekleme süresi <#e8a800ff>60 saniye<>)."
+        },
+        "horizon_focus": {
+            "name": "Ufuk Odağı",
+            "option": "\n<#ff7a3eff>Hiperatış<>: Bir rakip şampiyona en az <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> uzaktan bir yetenekle hasar vermek onu <#e8a800ff>6 saniye<> boyunca işaretler. İşaretli şampiyonlara <#e8a800ff>10% ek hasar<> verirsin."
+        },
+        "radiant_horizon_focus": {
+            "name": "Işıltılı Ufuk Odağı",
+            "option": "\n<#ff7a3eff>Hiperatış<>: Bir rakip şampiyona en az <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> uzaktan bir yetenekle hasar vermek onu <#e8a800ff>6 saniye<> boyunca işaretler. İşaretli şampiyonlara <#e8a800ff>10% ek hasar<> verirsin."
+        },
+        "knights_vow": {
+            "name": "Şövalye Yemini",
+            "option": "\n<#ff7a3eff>Ant<>: <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki, <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>saldırı gücü<> veya <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>yetenek gücü<> en yüksek olan dost şampiyon <#92dc7bff>Layık<> olur.\n\n<#ff7a3eff>Fedakârlık<>: <#d94c49ff>Canın 30% üzerindeyken<> <#92dc7bff>Layık<> dostunun aldığı hasarın <#e8a800ff>14%<> kadarı sana yönlendirilir. Onun şampiyonlara verdiği hasarın <#60e84dff>12%<> kadarı <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>can yenilersin<>."
+        },
+        "radiant_knights_vow": {
+            "name": "Işıltılı Şövalye Yemini",
+            "option": "\n<#ff7a3eff>Ant<>: <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> menzil<> içindeki, <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>saldırı gücü<> veya <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>yetenek gücü<> en yüksek olan dost şampiyon <#92dc7bff>Layık<> olur.\n\n<#ff7a3eff>Fedakârlık<>: <#d94c49ff>Canın 30% üzerindeyken<> <#92dc7bff>Layık<> dostunun aldığı hasarın <#e8a800ff>14%<> kadarı sana yönlendirilir. Onun şampiyonlara verdiği hasarın <#60e84dff>12%<> kadarı <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>can yenilersin<>."
+        },
+        "mercurial_scimitar": {
+            "name": "Cıvalı Pala",
+            "option": "\n<#ff7a3eff>Cıva<>: <#d94c49ff>Kitle kontrolüne<> maruz kaldığında kendini tüm kitle kontrolü etkilerinden arındırır ve <#e8a800ff>2 saniye<> boyunca <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ek hareket hızı<> kazanırsın (bekleme süresi <#e8a800ff>90 saniye<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Işıltılı Cıvalı Pala",
+            "option": "\n<#ff7a3eff>Cıva<>: <#d94c49ff>Kitle kontrolüne<> maruz kaldığında kendini tüm kitle kontrolü etkilerinden arındırır ve <#e8a800ff>2 saniye<> boyunca <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ek hareket hızı<> kazanırsın (bekleme süresi <#e8a800ff>90 saniye<>)."
+        },
+        "zzrot_portal": {
+            "name": "Zz'Rot Kapısı",
+            "option": "\n<#ff7a3eff>Hiçlik Kapısı<>: Bir rakip şampiyona hasar vermek, bulunduğun yerde <#e8a800ff>120 saniye<> boyunca bir <#92dc7bff>Hiçlik Kapısı<> açar (<#e8a800ff>120 saniye<> bekleme süresi). Kapı her <#e8a800ff>4 saniyede<> bir <#92dc7bff>Hiçlik Haşeresi<> çağırır. İlk ve her dördüncü <#92dc7bff>Hiçlik Haşeresinin<> saldırıları, <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>15%<> kadarı hasar verir.\n\n<#ff7a3eff>Akıncı<>: Bir kulenin veya kendi <#92dc7bff>Hiçlik Kapının<> yakınındayken <#e8a800ff>2 saniye<> içinde artarak en fazla <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ilave hareket hızı<> kazanırsın."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Işıltılı Zz'Rot Kapısı",
+            "option": "\n<#ff7a3eff>Hiçlik Kapısı<>: Bir rakip şampiyona hasar vermek, bulunduğun yerde <#e8a800ff>120 saniye<> boyunca bir <#92dc7bff>Hiçlik Kapısı<> açar (<#e8a800ff>120 saniye<> bekleme süresi). Kapı her <#e8a800ff>4 saniyede<> bir <#92dc7bff>Hiçlik Haşeresi<> çağırır. İlk ve her dördüncü <#92dc7bff>Hiçlik Haşeresinin<> saldırıları, <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>azami canının<> <#60e84dff>15%<> kadarı hasar verir.\n\n<#ff7a3eff>Akıncı<>: Bir kulenin veya kendi <#92dc7bff>Hiçlik Kapının<> yakınındayken <#e8a800ff>2 saniye<> içinde artarak en fazla <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ilave hareket hızı<> kazanırsın."
         }
     },
     "es-ES": {
@@ -12425,6 +12777,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Canción de batalla de Shurelya radiante",
             "option": "\n<#ff7a3eff>Discurso inspirador<>: Dañar a un campeón enemigo <#d94c49ff>con un 50% de salud o menos<> te otorga a ti y a los aliados a <#ff86c2ff>100 de <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> un <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocidad de movimiento adicional<> durante <#e8a800ff>4 segundos<> (<#e8a800ff>55 segundos<> de enfriamiento)."
+        },
+        "cryptbloom": {
+            "name": "Flor críptica",
+            "option": "\n<#ff7a3eff>Vida desde la muerte<>: <#e8a800ff>Participar en el asesinato<> de un campeón enemigo te <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> a ti y a los campeones aliados a <#ff86c2ff>100 de <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> <#60e84dff>100<> + un <#a974ffff>20%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>poder de habilidad<> (<#e8a800ff>60 segundos<> de enfriamiento)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Flor críptica radiante",
+            "option": "\n<#ff7a3eff>Vida desde la muerte<>: <#e8a800ff>Participar en el asesinato<> de un campeón enemigo te <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> a ti y a los campeones aliados a <#ff86c2ff>100 de <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> <#60e84dff>100<> + un <#a974ffff>20%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>poder de habilidad<> (<#e8a800ff>60 segundos<> de enfriamiento)."
+        },
+        "horizon_focus": {
+            "name": "Foco del horizonte",
+            "option": "\n<#ff7a3eff>Hiperdisparo<>: Dañar a un campeón enemigo con una habilidad desde al menos <#ff86c2ff>60 de <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> lo marca durante <#e8a800ff>6 segundos<>. Infliges un <#e8a800ff>10% de daño adicional<> a los campeones marcados."
+        },
+        "radiant_horizon_focus": {
+            "name": "Foco del horizonte radiante",
+            "option": "\n<#ff7a3eff>Hiperdisparo<>: Dañar a un campeón enemigo con una habilidad desde al menos <#ff86c2ff>60 de <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> lo marca durante <#e8a800ff>6 segundos<>. Infliges un <#e8a800ff>10% de daño adicional<> a los campeones marcados."
+        },
+        "knights_vow": {
+            "name": "Voto del caballero",
+            "option": "\n<#ff7a3eff>Promesa<>: El campeón aliado a <#ff86c2ff>125 de <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> con más <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>daño de ataque<> o <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>poder de habilidad<> se vuelve <#92dc7bff>Digno<>.\n\n<#ff7a3eff>Sacrificio<>: Mientras estés <#d94c49ff>por encima del 30% de salud<>, un <#e8a800ff>14%<> del daño que recibe tu aliado <#92dc7bff>Digno<> se redirige a ti. Te <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>curas<> un <#60e84dff>12%<> del daño que inflige a campeones."
+        },
+        "radiant_knights_vow": {
+            "name": "Voto del caballero radiante",
+            "option": "\n<#ff7a3eff>Promesa<>: El campeón aliado a <#ff86c2ff>125 de <i#asset/base/ui/banpick/champion_stat_icon:range_0> alcance<> con más <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>daño de ataque<> o <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>poder de habilidad<> se vuelve <#92dc7bff>Digno<>.\n\n<#ff7a3eff>Sacrificio<>: Mientras estés <#d94c49ff>por encima del 30% de salud<>, un <#e8a800ff>14%<> del daño que recibe tu aliado <#92dc7bff>Digno<> se redirige a ti. Te <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>curas<> un <#60e84dff>12%<> del daño que inflige a campeones."
+        },
+        "mercurial_scimitar": {
+            "name": "Cimitarra mercurial",
+            "option": "\n<#ff7a3eff>Mercurio<>: Al sufrir un <#d94c49ff>efecto de control de masas<>, te limpias de todos los efectos de control de masas y obtienes un <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocidad de movimiento adicional<> durante <#e8a800ff>2 segundos<> (<#e8a800ff>90 segundos<> de enfriamiento)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Cimitarra mercurial radiante",
+            "option": "\n<#ff7a3eff>Mercurio<>: Al sufrir un <#d94c49ff>efecto de control de masas<>, te limpias de todos los efectos de control de masas y obtienes un <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocidad de movimiento adicional<> durante <#e8a800ff>2 segundos<> (<#e8a800ff>90 segundos<> de enfriamiento)."
+        },
+        "zzrot_portal": {
+            "name": "Portal Zz'Rot",
+            "option": "\n<#ff7a3eff>Puerta del Vacío<>: Dañar a un campeón enemigo abre una <#92dc7bff>Puerta del Vacío<> en tu posición durante <#e8a800ff>120 segundos<> (<#e8a800ff>120 segundos<> de enfriamiento). Cada <#e8a800ff>4 segundos<>, la puerta invoca una <#92dc7bff>criatura del Vacío<>. Los ataques de la primera y de cada cuarta <#92dc7bff>criatura del Vacío<> infligen un <#60e84dff>15%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<>.\n\n<#ff7a3eff>Corredor entre Puntos<>: Cerca de una torreta o de tu <#92dc7bff>Puerta del Vacío<>, obtienes hasta un <#ffffffff>20%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocidad de movimiento adicional<>, que aumenta a lo largo de <#e8a800ff>2 segundos<>."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Portal Zz'Rot radiante",
+            "option": "\n<#ff7a3eff>Puerta del Vacío<>: Dañar a un campeón enemigo abre una <#92dc7bff>Puerta del Vacío<> en tu posición durante <#e8a800ff>120 segundos<> (<#e8a800ff>120 segundos<> de enfriamiento). Cada <#e8a800ff>4 segundos<>, la puerta invoca una <#92dc7bff>criatura del Vacío<>. Los ataques de la primera y de cada cuarta <#92dc7bff>criatura del Vacío<> infligen un <#60e84dff>15%<> de tu <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salud máxima<>.\n\n<#ff7a3eff>Corredor entre Puntos<>: Cerca de una torreta o de tu <#92dc7bff>Puerta del Vacío<>, obtienes hasta un <#ffffffff>20%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocidad de movimiento adicional<>, que aumenta a lo largo de <#e8a800ff>2 segundos<>."
         }
     },
     "fr": {
@@ -13667,6 +14059,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Chant de guerre de Shurelya de la lumière",
             "option": "\n<#ff7a3eff>Discours exaltant<>: Infliger des dégâts à un champion ennemi <#d94c49ff>à 50% de ses PV ou moins<> vous octroie, ainsi qu'aux alliés à <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<>, <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>vitesse de déplacement supplémentaire<> pendant <#e8a800ff>4 secondes<> (délai de récupération : <#e8a800ff>55 secondes<>)."
+        },
+        "cryptbloom": {
+            "name": "Cryptofleur",
+            "option": "\n<#ff7a3eff>Vie après la mort<>: <#e8a800ff>Participer à l'élimination<> d'un champion ennemi vous <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>soigne<>, ainsi que les champions alliés à <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<>, de <#60e84dff>100<> + <#a974ffff>20%<> de votre <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>puissance<> (délai de récupération : <#e8a800ff>60 secondes<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Cryptofleur de la lumière",
+            "option": "\n<#ff7a3eff>Vie après la mort<>: <#e8a800ff>Participer à l'élimination<> d'un champion ennemi vous <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>soigne<>, ainsi que les champions alliés à <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<>, de <#60e84dff>100<> + <#a974ffff>20%<> de votre <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>puissance<> (délai de récupération : <#e8a800ff>60 secondes<>)."
+        },
+        "horizon_focus": {
+            "name": "Focalisation de l'horizon",
+            "option": "\n<#ff7a3eff>Hypertir<>: Infliger des dégâts à un champion ennemi avec une compétence à au moins <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<> le marque pendant <#e8a800ff>6 secondes<>. Vous infligez <#e8a800ff>10% de dégâts supplémentaires<> aux champions marqués."
+        },
+        "radiant_horizon_focus": {
+            "name": "Focalisation de l'horizon de la lumière",
+            "option": "\n<#ff7a3eff>Hypertir<>: Infliger des dégâts à un champion ennemi avec une compétence à au moins <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<> le marque pendant <#e8a800ff>6 secondes<>. Vous infligez <#e8a800ff>10% de dégâts supplémentaires<> aux champions marqués."
+        },
+        "knights_vow": {
+            "name": "Serment du chevalier",
+            "option": "\n<#ff7a3eff>Promesse<>: Le champion allié à <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<> ayant le plus de <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>dégâts d'attaque<> ou de <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>puissance<> devient <#92dc7bff>digne<>.\n\n<#ff7a3eff>Sacrifice<>: Tant que vous êtes <#d94c49ff>au-dessus de 30% de vos PV<>, <#e8a800ff>14%<> des dégâts subis par votre allié <#92dc7bff>digne<> sont redirigés vers vous. Vous vous <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>soignez<> de <#60e84dff>12%<> des dégâts qu'il inflige aux champions."
+        },
+        "radiant_knights_vow": {
+            "name": "Serment du chevalier de la lumière",
+            "option": "\n<#ff7a3eff>Promesse<>: Le champion allié à <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> de portée<> ayant le plus de <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>dégâts d'attaque<> ou de <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>puissance<> devient <#92dc7bff>digne<>.\n\n<#ff7a3eff>Sacrifice<>: Tant que vous êtes <#d94c49ff>au-dessus de 30% de vos PV<>, <#e8a800ff>14%<> des dégâts subis par votre allié <#92dc7bff>digne<> sont redirigés vers vous. Vous vous <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>soignez<> de <#60e84dff>12%<> des dégâts qu'il inflige aux champions."
+        },
+        "mercurial_scimitar": {
+            "name": "Cimeterre mercuriel",
+            "option": "\n<#ff7a3eff>Vif-argent<>: Quand vous subissez un <#d94c49ff>effet de contrôle<>, vous vous purgez de tous les effets de contrôle et gagnez <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>vitesse de déplacement supplémentaire<> pendant <#e8a800ff>2 secondes<> (délai de récupération : <#e8a800ff>90 secondes<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Cimeterre mercuriel de la lumière",
+            "option": "\n<#ff7a3eff>Vif-argent<>: Quand vous subissez un <#d94c49ff>effet de contrôle<>, vous vous purgez de tous les effets de contrôle et gagnez <#ffffffff>30%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>vitesse de déplacement supplémentaire<> pendant <#e8a800ff>2 secondes<> (délai de récupération : <#e8a800ff>90 secondes<>)."
+        },
+        "zzrot_portal": {
+            "name": "Portail de Zz'Rot",
+            "option": "\n<#ff7a3eff>Portail du Néant<>: Infliger des dégâts à un champion ennemi ouvre un <#92dc7bff>Portail du Néant<> à votre position pendant <#e8a800ff>120 secondes<> (délai de récupération de <#e8a800ff>120 secondes<>). Toutes les <#e8a800ff>4 secondes<>, le portail invoque une <#92dc7bff>engeance du Néant<>. Les attaques de la première et de chaque quatrième <#92dc7bff>engeance du Néant<> infligent <#60e84dff>15%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<>.\n\n<#ff7a3eff>Coureur<>: Près d'une tourelle ou de votre <#92dc7bff>Portail du Néant<>, vous gagnez jusqu'à <#ffffffff>20%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>vitesse de déplacement bonus<>, qui augmente en <#e8a800ff>2 secondes<>."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Portail de Zz'Rot de la lumière",
+            "option": "\n<#ff7a3eff>Portail du Néant<>: Infliger des dégâts à un champion ennemi ouvre un <#92dc7bff>Portail du Néant<> à votre position pendant <#e8a800ff>120 secondes<> (délai de récupération de <#e8a800ff>120 secondes<>). Toutes les <#e8a800ff>4 secondes<>, le portail invoque une <#92dc7bff>engeance du Néant<>. Les attaques de la première et de chaque quatrième <#92dc7bff>engeance du Néant<> infligent <#60e84dff>15%<> de vos <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>PV max<>.\n\n<#ff7a3eff>Coureur<>: Près d'une tourelle ou de votre <#92dc7bff>Portail du Néant<>, vous gagnez jusqu'à <#ffffffff>20%<> de <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>vitesse de déplacement bonus<>, qui augmente en <#e8a800ff>2 secondes<>."
         }
     },
     "it": {
@@ -14909,6 +15341,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Canto di guerra di Shurelya Radioso",
             "option": "\n<#ff7a3eff>Discorso esaltante<>: Danneggiare un campione nemico <#d94c49ff>al 50% della salute o meno<> conferisce a te e agli alleati entro <#ff86c2ff>100 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<> il <#ffffffff>30%<> di <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocità di movimento bonus<> per <#e8a800ff>4 secondi<> (ricarica di <#e8a800ff>55 secondi<>)."
+        },
+        "cryptbloom": {
+            "name": "Criptofiore",
+            "option": "\n<#ff7a3eff>Vita dalla morte<>: Una <#e8a800ff>partecipazione all'uccisione<> di un campione nemico <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> te e i campioni alleati entro <#ff86c2ff>100 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<> di <#60e84dff>100<> + <#a974ffff>20%<> del tuo <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>potere magico<> (ricarica di <#e8a800ff>60 secondi<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Criptofiore Radioso",
+            "option": "\n<#ff7a3eff>Vita dalla morte<>: Una <#e8a800ff>partecipazione all'uccisione<> di un campione nemico <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>cura<> te e i campioni alleati entro <#ff86c2ff>100 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<> di <#60e84dff>100<> + <#a974ffff>20%<> del tuo <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>potere magico<> (ricarica di <#e8a800ff>60 secondi<>)."
+        },
+        "horizon_focus": {
+            "name": "Fuoco dell'orizzonte",
+            "option": "\n<#ff7a3eff>Ipercolpo<>: Danneggiare un campione nemico con un'abilità da almeno <#ff86c2ff>60 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<> lo marchia per <#e8a800ff>6 secondi<>. Infliggi il <#e8a800ff>10% di danni bonus<> ai campioni marchiati."
+        },
+        "radiant_horizon_focus": {
+            "name": "Fuoco dell'orizzonte Radioso",
+            "option": "\n<#ff7a3eff>Ipercolpo<>: Danneggiare un campione nemico con un'abilità da almeno <#ff86c2ff>60 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<> lo marchia per <#e8a800ff>6 secondi<>. Infliggi il <#e8a800ff>10% di danni bonus<> ai campioni marchiati."
+        },
+        "knights_vow": {
+            "name": "Giuramento del cavaliere",
+            "option": "\n<#ff7a3eff>Promessa<>: Il campione alleato entro <#ff86c2ff>125 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<> con <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>attacco<> o <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>potere magico<> più alto diventa <#92dc7bff>Degno<>.\n\n<#ff7a3eff>Sacrificio<>: Finché sei <#d94c49ff>sopra il 30% di salute<>, il <#e8a800ff>14%<> dei danni subiti dall'alleato <#92dc7bff>Degno<> viene reindirizzato a te. Ti <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>curi<> del <#60e84dff>12%<> dei danni che infligge ai campioni."
+        },
+        "radiant_knights_vow": {
+            "name": "Giuramento del cavaliere Radioso",
+            "option": "\n<#ff7a3eff>Promessa<>: Il campione alleato entro <#ff86c2ff>125 di <i#asset/base/ui/banpick/champion_stat_icon:range_0> gittata<> con <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>attacco<> o <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>potere magico<> più alto diventa <#92dc7bff>Degno<>.\n\n<#ff7a3eff>Sacrificio<>: Finché sei <#d94c49ff>sopra il 30% di salute<>, il <#e8a800ff>14%<> dei danni subiti dall'alleato <#92dc7bff>Degno<> viene reindirizzato a te. Ti <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>curi<> del <#60e84dff>12%<> dei danni che infligge ai campioni."
+        },
+        "mercurial_scimitar": {
+            "name": "Scimitarra di mercurio",
+            "option": "\n<#ff7a3eff>Argento vivo<>: Quando subisci un <#d94c49ff>effetto di controllo<>, ti purifichi da tutti gli effetti di controllo e ottieni il <#ffffffff>30%<> di <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocità di movimento bonus<> per <#e8a800ff>2 secondi<> (ricarica di <#e8a800ff>90 secondi<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Scimitarra di mercurio Radiosa",
+            "option": "\n<#ff7a3eff>Argento vivo<>: Quando subisci un <#d94c49ff>effetto di controllo<>, ti purifichi da tutti gli effetti di controllo e ottieni il <#ffffffff>30%<> di <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocità di movimento bonus<> per <#e8a800ff>2 secondi<> (ricarica di <#e8a800ff>90 secondi<>)."
+        },
+        "zzrot_portal": {
+            "name": "Portale Zz'Rot",
+            "option": "\n<#ff7a3eff>Portale del Vuoto<>: Danneggiare un campione nemico apre un <#92dc7bff>Portale del Vuoto<> nella tua posizione per <#e8a800ff>120 secondi<> (<#e8a800ff>120 secondi<> di ricarica). Ogni <#e8a800ff>4 secondi<>, il portale evoca un <#92dc7bff>essere del Vuoto<>. Gli attacchi del primo e di ogni quarto <#92dc7bff>essere del Vuoto<> infliggono il <#60e84dff>15%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<>.\n\n<#ff7a3eff>Corridore<>: Vicino a una torre o al tuo <#92dc7bff>Portale del Vuoto<>, ottieni fino al <#ffffffff>20%<> di <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocità di movimento bonus<>, che aumenta nell'arco di <#e8a800ff>2 secondi<>."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Portale Zz'Rot Radioso",
+            "option": "\n<#ff7a3eff>Portale del Vuoto<>: Danneggiare un campione nemico apre un <#92dc7bff>Portale del Vuoto<> nella tua posizione per <#e8a800ff>120 secondi<> (<#e8a800ff>120 secondi<> di ricarica). Ogni <#e8a800ff>4 secondi<>, il portale evoca un <#92dc7bff>essere del Vuoto<>. Gli attacchi del primo e di ogni quarto <#92dc7bff>essere del Vuoto<> infliggono il <#60e84dff>15%<> della tua <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>salute massima<>.\n\n<#ff7a3eff>Corridore<>: Vicino a una torre o al tuo <#92dc7bff>Portale del Vuoto<>, ottieni fino al <#ffffffff>20%<> di <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>velocità di movimento bonus<>, che aumenta nell'arco di <#e8a800ff>2 secondi<>."
         }
     },
     "zh-hant": {
@@ -16151,6 +16623,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "聖光蘇瑞亞的戰歌",
             "option": "\n<#ff7a3eff>鼓舞談話<>：對<#d94c49ff>生命值不高於50%<>的敵方英雄造成傷害時，你與<#ff86c2ff>100<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內的友軍獲得<#ffffffff>30%<><i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>額外移動速度<>，持續<#e8a800ff>4秒<>（冷卻時間<#e8a800ff>55秒<>）。"
+        },
+        "cryptbloom": {
+            "name": "墓穴之花",
+            "option": "\n<#ff7a3eff>向死而生<>：參與<#e8a800ff>擊殺<>敵方英雄時，為你與<#ff86c2ff>100<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內的友方英雄<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回復<><#60e84dff>100<> + 你<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法攻擊<><#a974ffff>20%<>的生命值（冷卻時間<#e8a800ff>60秒<>）。"
+        },
+        "radiant_cryptbloom": {
+            "name": "聖光墓穴之花",
+            "option": "\n<#ff7a3eff>向死而生<>：參與<#e8a800ff>擊殺<>敵方英雄時，為你與<#ff86c2ff>100<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內的友方英雄<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回復<><#60e84dff>100<> + 你<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法攻擊<><#a974ffff>20%<>的生命值（冷卻時間<#e8a800ff>60秒<>）。"
+        },
+        "horizon_focus": {
+            "name": "視界專注",
+            "option": "\n<#ff7a3eff>超距射擊<>：從至少<#ff86c2ff>60<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>外以技能對敵方英雄造成傷害時，將其標記<#e8a800ff>6秒<>。你對被標記的英雄造成<#e8a800ff>10%額外傷害<>。"
+        },
+        "radiant_horizon_focus": {
+            "name": "聖光視界專注",
+            "option": "\n<#ff7a3eff>超距射擊<>：從至少<#ff86c2ff>60<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>外以技能對敵方英雄造成傷害時，將其標記<#e8a800ff>6秒<>。你對被標記的英雄造成<#e8a800ff>10%額外傷害<>。"
+        },
+        "knights_vow": {
+            "name": "騎士誓約",
+            "option": "\n<#ff7a3eff>誓約<>：<#ff86c2ff>125<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>物理攻擊<>或<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法攻擊<>最高的友方英雄成為<#92dc7bff>守護對象<>。\n\n<#ff7a3eff>犧牲<>：當你的<#d94c49ff>生命值高於30%<>時，<#92dc7bff>守護對象<>受到傷害的<#e8a800ff>14%<>會轉移給你。你<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回復<>其對英雄造成傷害<#60e84dff>12%<>的生命值。"
+        },
+        "radiant_knights_vow": {
+            "name": "聖光騎士誓約",
+            "option": "\n<#ff7a3eff>誓約<>：<#ff86c2ff>125<i#asset/base/ui/banpick/champion_stat_icon:range_0> 距離<>內<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>物理攻擊<>或<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>魔法攻擊<>最高的友方英雄成為<#92dc7bff>守護對象<>。\n\n<#ff7a3eff>犧牲<>：當你的<#d94c49ff>生命值高於30%<>時，<#92dc7bff>守護對象<>受到傷害的<#e8a800ff>14%<>會轉移給你。你<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>回復<>其對英雄造成傷害<#60e84dff>12%<>的生命值。"
+        },
+        "mercurial_scimitar": {
+            "name": "水銀彎刀",
+            "option": "\n<#ff7a3eff>水銀<>：受到<#d94c49ff>控場效果<>時，解除自身所有控場效果，並獲得<#ffffffff>30%<><i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>額外移動速度<>，持續<#e8a800ff>2秒<>（冷卻時間<#e8a800ff>90秒<>）。"
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "聖光水銀彎刀",
+            "option": "\n<#ff7a3eff>水銀<>：受到<#d94c49ff>控場效果<>時，解除自身所有控場效果，並獲得<#ffffffff>30%<><i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>額外移動速度<>，持續<#e8a800ff>2秒<>（冷卻時間<#e8a800ff>90秒<>）。"
+        },
+        "zzrot_portal": {
+            "name": "虛空之門",
+            "option": "\n<#ff7a3eff>虛空之門<>：對敵方英雄造成傷害時，在你的位置開啟一座<#92dc7bff>虛空之門<>，持續<#e8a800ff>120秒<>（冷卻時間<#e8a800ff>120秒<>）。傳送門每<#e8a800ff>4秒<>召喚一隻<#92dc7bff>虛空蟲<>。第一隻與每第四隻<#92dc7bff>虛空蟲<>的攻擊造成你<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>15%<>的傷害。\n\n<#ff7a3eff>要塞衝鋒<>：在防禦塔或你的<#92dc7bff>虛空之門<>附近時，獲得最多<#ffffffff>20%<><i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>額外移動速度<>，於<#e8a800ff>2秒<>內逐漸提升。"
+        },
+        "radiant_zzrot_portal": {
+            "name": "聖光虛空之門",
+            "option": "\n<#ff7a3eff>虛空之門<>：對敵方英雄造成傷害時，在你的位置開啟一座<#92dc7bff>虛空之門<>，持續<#e8a800ff>120秒<>（冷卻時間<#e8a800ff>120秒<>）。傳送門每<#e8a800ff>4秒<>召喚一隻<#92dc7bff>虛空蟲<>。第一隻與每第四隻<#92dc7bff>虛空蟲<>的攻擊造成你<i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>最大生命值<><#60e84dff>15%<>的傷害。\n\n<#ff7a3eff>要塞衝鋒<>：在防禦塔或你的<#92dc7bff>虛空之門<>附近時，獲得最多<#ffffffff>20%<><i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>額外移動速度<>，於<#e8a800ff>2秒<>內逐漸提升。"
         }
     },
     "pl": {
@@ -17393,6 +17905,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Świetlista Pieśń Bitewna Shurelyi",
             "option": "\n<#ff7a3eff>Inspirująca Przemowa<>: Zadanie obrażeń wrogiemu bohaterowi <#d94c49ff>mającemu 50% zdrowia lub mniej<> zapewnia tobie i sojusznikom w <#ff86c2ff>zasięgu 100 <i#asset/base/ui/banpick/champion_stat_icon:range_0><> <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>dodatkowej prędkości ruchu<> na <#e8a800ff>4 sek.<> (czas odnowienia: <#e8a800ff>55 sek.<>)."
+        },
+        "cryptbloom": {
+            "name": "Kryptokwiat",
+            "option": "\n<#ff7a3eff>Życie ze Śmierci<>: <#e8a800ff>Udział w zabójstwie<> wrogiego bohatera <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>leczy<> ciebie i sojuszniczych bohaterów w <#ff86c2ff>zasięgu 100 <i#asset/base/ui/banpick/champion_stat_icon:range_0><> o <#60e84dff>100<> + <#a974ffff>20%<> twojej <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mocy umiejętności<> (czas odnowienia: <#e8a800ff>60 sek.<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Świetlisty Kryptokwiat",
+            "option": "\n<#ff7a3eff>Życie ze Śmierci<>: <#e8a800ff>Udział w zabójstwie<> wrogiego bohatera <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>leczy<> ciebie i sojuszniczych bohaterów w <#ff86c2ff>zasięgu 100 <i#asset/base/ui/banpick/champion_stat_icon:range_0><> o <#60e84dff>100<> + <#a974ffff>20%<> twojej <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mocy umiejętności<> (czas odnowienia: <#e8a800ff>60 sek.<>)."
+        },
+        "horizon_focus": {
+            "name": "Horyzontalne Skupienie",
+            "option": "\n<#ff7a3eff>Hiperstrzał<>: Zadanie obrażeń umiejętnością wrogiemu bohaterowi z odległości co najmniej <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0><> oznacza go na <#e8a800ff>6 sek.<>. Zadajesz oznaczonym bohaterom <#e8a800ff>10% dodatkowych obrażeń<>."
+        },
+        "radiant_horizon_focus": {
+            "name": "Świetliste Horyzontalne Skupienie",
+            "option": "\n<#ff7a3eff>Hiperstrzał<>: Zadanie obrażeń umiejętnością wrogiemu bohaterowi z odległości co najmniej <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0><> oznacza go na <#e8a800ff>6 sek.<>. Zadajesz oznaczonym bohaterom <#e8a800ff>10% dodatkowych obrażeń<>."
+        },
+        "knights_vow": {
+            "name": "Przysięga Rycerska",
+            "option": "\n<#ff7a3eff>Ślubowanie<>: Sojuszniczy bohater w <#ff86c2ff>zasięgu 125 <i#asset/base/ui/banpick/champion_stat_icon:range_0><> z najwyższymi <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>obrażeniami od ataku<> lub najwyższą <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mocą umiejętności<> staje się <#92dc7bff>Godny<>.\n\n<#ff7a3eff>Poświęcenie<>: Gdy masz <#d94c49ff>ponad 30% zdrowia<>, <#e8a800ff>14%<> obrażeń otrzymywanych przez <#92dc7bff>Godnego<> sojusznika jest przekierowywane na ciebie. <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Leczysz się<> o <#60e84dff>12%<> obrażeń, które zadaje on bohaterom."
+        },
+        "radiant_knights_vow": {
+            "name": "Świetlista Przysięga Rycerska",
+            "option": "\n<#ff7a3eff>Ślubowanie<>: Sojuszniczy bohater w <#ff86c2ff>zasięgu 125 <i#asset/base/ui/banpick/champion_stat_icon:range_0><> z najwyższymi <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>obrażeniami od ataku<> lub najwyższą <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mocą umiejętności<> staje się <#92dc7bff>Godny<>.\n\n<#ff7a3eff>Poświęcenie<>: Gdy masz <#d94c49ff>ponad 30% zdrowia<>, <#e8a800ff>14%<> obrażeń otrzymywanych przez <#92dc7bff>Godnego<> sojusznika jest przekierowywane na ciebie. <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Leczysz się<> o <#60e84dff>12%<> obrażeń, które zadaje on bohaterom."
+        },
+        "mercurial_scimitar": {
+            "name": "Rtęciowy Bułat",
+            "option": "\n<#ff7a3eff>Rtęć<>: Gdy zostaniesz objęty <#d94c49ff>efektem kontroli tłumu<>, oczyszczasz się ze wszystkich efektów kontroli tłumu i zyskujesz <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>dodatkowej prędkości ruchu<> na <#e8a800ff>2 sek.<> (czas odnowienia: <#e8a800ff>90 sek.<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Świetlisty Rtęciowy Bułat",
+            "option": "\n<#ff7a3eff>Rtęć<>: Gdy zostaniesz objęty <#d94c49ff>efektem kontroli tłumu<>, oczyszczasz się ze wszystkich efektów kontroli tłumu i zyskujesz <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>dodatkowej prędkości ruchu<> na <#e8a800ff>2 sek.<> (czas odnowienia: <#e8a800ff>90 sek.<>)."
+        },
+        "zzrot_portal": {
+            "name": "Portal Zz'Rot",
+            "option": "\n<#ff7a3eff>Brama Pustki<>: Zadanie obrażeń wrogiemu bohaterowi otwiera w twoim miejscu <#92dc7bff>Bramę Pustki<> na <#e8a800ff>120 sek.<> (<#e8a800ff>120 sek.<> czasu odnowienia). Co <#e8a800ff>4 sek.<> brama przywołuje <#92dc7bff>pomiot Pustki<>. Ataki pierwszego i co czwartego <#92dc7bff>pomiotu Pustki<> zadają obrażenia równe <#60e84dff>15%<> twojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<>.\n\n<#ff7a3eff>Szybkonogi<>: W pobliżu wieży lub swojej <#92dc7bff>Bramy Pustki<> zyskujesz do <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>dodatkowej prędkości ruchu<>, narastającej przez <#e8a800ff>2 sek.<>"
+        },
+        "radiant_zzrot_portal": {
+            "name": "Świetlisty Portal Zz'Rot",
+            "option": "\n<#ff7a3eff>Brama Pustki<>: Zadanie obrażeń wrogiemu bohaterowi otwiera w twoim miejscu <#92dc7bff>Bramę Pustki<> na <#e8a800ff>120 sek.<> (<#e8a800ff>120 sek.<> czasu odnowienia). Co <#e8a800ff>4 sek.<> brama przywołuje <#92dc7bff>pomiot Pustki<>. Ataki pierwszego i co czwartego <#92dc7bff>pomiotu Pustki<> zadają obrażenia równe <#60e84dff>15%<> twojego <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maksymalnego zdrowia<>.\n\n<#ff7a3eff>Szybkonogi<>: W pobliżu wieży lub swojej <#92dc7bff>Bramy Pustki<> zyskujesz do <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>dodatkowej prędkości ruchu<>, narastającej przez <#e8a800ff>2 sek.<>"
         }
     },
     "th": {
@@ -18635,6 +19187,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Radiant Shurelya's Battlesong",
             "option": "\n<#ff7a3eff>Inspiring Speech<>: การสร้างดาเมจใส่แชมเปี้ยนศัตรูที่<#d94c49ff>มีพลังชีวิตไม่เกิน 50%<> จะมอบ<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ความเร็วเคลื่อนที่เพิ่มเติม<> <#ffffffff>30%<> ให้คุณและพันธมิตรในระยะ <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> เป็นเวลา <#e8a800ff>4 วินาที<> (คูลดาวน์ <#e8a800ff>55 วินาที<>)"
+        },
+        "cryptbloom": {
+            "name": "Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: เมื่อ<#e8a800ff>สังหารหรือช่วยสังหาร<>แชมเปี้ยนศัตรู จะ<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>ฮีล<>คุณและแชมเปี้ยนฝ่ายเดียวกันในระยะ <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> <#60e84dff>100<> + <#a974ffff>20%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>พลังเวท<>ของคุณ (คูลดาวน์ <#e8a800ff>60 วินาที<>)"
+        },
+        "radiant_cryptbloom": {
+            "name": "Radiant Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: เมื่อ<#e8a800ff>สังหารหรือช่วยสังหาร<>แชมเปี้ยนศัตรู จะ<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>ฮีล<>คุณและแชมเปี้ยนฝ่ายเดียวกันในระยะ <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> <#60e84dff>100<> + <#a974ffff>20%<> ของ<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>พลังเวท<>ของคุณ (คูลดาวน์ <#e8a800ff>60 วินาที<>)"
+        },
+        "horizon_focus": {
+            "name": "Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: การสร้างดาเมจด้วยสกิลใส่แชมเปี้ยนศัตรูจากระยะอย่างน้อย <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> จะทำเครื่องหมายเป้าหมายเป็นเวลา <#e8a800ff>6 วินาที<> คุณสร้าง<#e8a800ff>ดาเมจเพิ่มเติม 10%<> ใส่แชมเปี้ยนที่ถูกทำเครื่องหมาย"
+        },
+        "radiant_horizon_focus": {
+            "name": "Radiant Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: การสร้างดาเมจด้วยสกิลใส่แชมเปี้ยนศัตรูจากระยะอย่างน้อย <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> จะทำเครื่องหมายเป้าหมายเป็นเวลา <#e8a800ff>6 วินาที<> คุณสร้าง<#e8a800ff>ดาเมจเพิ่มเติม 10%<> ใส่แชมเปี้ยนที่ถูกทำเครื่องหมาย"
+        },
+        "knights_vow": {
+            "name": "Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: แชมเปี้ยนฝ่ายเดียวกันในระยะ <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> ที่มี<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>พลังโจมตี<>หรือ<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>พลังเวท<>สูงที่สุดจะกลายเป็น <#92dc7bff>Worthy<>\n\n<#ff7a3eff>Sacrifice<>: ขณะที่คุณ<#d94c49ff>มีพลังชีวิตมากกว่า 30%<> ดาเมจ <#e8a800ff>14%<> ที่พันธมิตร <#92dc7bff>Worthy<> ได้รับจะถูกส่งมาที่คุณแทน และคุณจะ<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>ฮีล<> <#60e84dff>12%<> ของดาเมจที่พันธมิตรคนนั้นสร้างใส่แชมเปี้ยน"
+        },
+        "radiant_knights_vow": {
+            "name": "Radiant Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: แชมเปี้ยนฝ่ายเดียวกันในระยะ <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> ระยะ<> ที่มี<i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>พลังโจมตี<>หรือ<i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>พลังเวท<>สูงที่สุดจะกลายเป็น <#92dc7bff>Worthy<>\n\n<#ff7a3eff>Sacrifice<>: ขณะที่คุณ<#d94c49ff>มีพลังชีวิตมากกว่า 30%<> ดาเมจ <#e8a800ff>14%<> ที่พันธมิตร <#92dc7bff>Worthy<> ได้รับจะถูกส่งมาที่คุณแทน และคุณจะ<i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>ฮีล<> <#60e84dff>12%<> ของดาเมจที่พันธมิตรคนนั้นสร้างใส่แชมเปี้ยน"
+        },
+        "mercurial_scimitar": {
+            "name": "Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: เมื่อคุณติด<#d94c49ff>เอฟเฟกต์ควบคุม<> จะล้างเอฟเฟกต์ควบคุมทั้งหมดออกจากตัวคุณ และได้รับ<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ความเร็วเคลื่อนที่เพิ่มเติม<> <#ffffffff>30%<> เป็นเวลา <#e8a800ff>2 วินาที<> (คูลดาวน์ <#e8a800ff>90 วินาที<>)"
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Radiant Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: เมื่อคุณติด<#d94c49ff>เอฟเฟกต์ควบคุม<> จะล้างเอฟเฟกต์ควบคุมทั้งหมดออกจากตัวคุณ และได้รับ<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>ความเร็วเคลื่อนที่เพิ่มเติม<> <#ffffffff>30%<> เป็นเวลา <#e8a800ff>2 วินาที<> (คูลดาวน์ <#e8a800ff>90 วินาที<>)"
+        },
+        "zzrot_portal": {
+            "name": "Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: การสร้างดาเมจใส่แชมเปี้ยนศัตรูจะเปิด <#92dc7bff>Void Gate<> ที่ตำแหน่งของคุณเป็นเวลา <#e8a800ff>120 วินาที<> (คูลดาวน์ <#e8a800ff>120 วินาที<>) ทุก <#e8a800ff>4 วินาที<> ประตูจะอัญเชิญ <#92dc7bff>Voidspawn<> การโจมตีของ <#92dc7bff>Voidspawn<> ตัวแรกและทุกตัวที่สี่จะสร้างดาเมจเท่ากับ <#60e84dff>15%<> ของ <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณ\n\n<#ff7a3eff>Point Runner<>: เมื่ออยู่ใกล้ป้อมหรือ <#92dc7bff>Void Gate<> ของคุณ จะได้รับ<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>โบนัสความเร็วเคลื่อนที่<>สูงสุด <#ffffffff>20%<> โดยเพิ่มขึ้นเรื่อยๆ ภายใน <#e8a800ff>2 วินาที<>"
+        },
+        "radiant_zzrot_portal": {
+            "name": "Radiant Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: การสร้างดาเมจใส่แชมเปี้ยนศัตรูจะเปิด <#92dc7bff>Void Gate<> ที่ตำแหน่งของคุณเป็นเวลา <#e8a800ff>120 วินาที<> (คูลดาวน์ <#e8a800ff>120 วินาที<>) ทุก <#e8a800ff>4 วินาที<> ประตูจะอัญเชิญ <#92dc7bff>Voidspawn<> การโจมตีของ <#92dc7bff>Voidspawn<> ตัวแรกและทุกตัวที่สี่จะสร้างดาเมจเท่ากับ <#60e84dff>15%<> ของ <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>พลังชีวิตสูงสุด<>ของคุณ\n\n<#ff7a3eff>Point Runner<>: เมื่ออยู่ใกล้ป้อมหรือ <#92dc7bff>Void Gate<> ของคุณ จะได้รับ<i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>โบนัสความเร็วเคลื่อนที่<>สูงสุด <#ffffffff>20%<> โดยเพิ่มขึ้นเรื่อยๆ ภายใน <#e8a800ff>2 วินาที<>"
         }
     },
     "nl": {
@@ -19877,6 +20469,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Radiant Shurelya's Battlesong",
             "option": "\n<#ff7a3eff>Inspiring Speech<>: Schade toebrengen aan een vijandelijke kampioen <#d94c49ff>met 50% gezondheid of minder<> geeft jou en bondgenoten binnen <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> <#e8a800ff>4 seconden<> lang <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>extra bewegingssnelheid<> (<#e8a800ff>55 seconden<> afkoeltijd)."
+        },
+        "cryptbloom": {
+            "name": "Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: Een <#e8a800ff>kill of assist<> op een vijandelijke kampioen <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>geneest<> jou en bevriende kampioenen binnen <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> met <#60e84dff>100<> + <#a974ffff>20%<> van je <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>vaardigheidskracht<> (<#e8a800ff>60 seconden<> afkoeltijd)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Radiant Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: Een <#e8a800ff>kill of assist<> op een vijandelijke kampioen <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>geneest<> jou en bevriende kampioenen binnen <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> met <#60e84dff>100<> + <#a974ffff>20%<> van je <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>vaardigheidskracht<> (<#e8a800ff>60 seconden<> afkoeltijd)."
+        },
+        "horizon_focus": {
+            "name": "Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: Een vijandelijke kampioen met een vaardigheid schade toebrengen van minstens <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> afstand markeert hem <#e8a800ff>6 seconden<> lang. Je brengt <#e8a800ff>10% extra schade<> toe aan gemarkeerde kampioenen."
+        },
+        "radiant_horizon_focus": {
+            "name": "Radiant Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: Een vijandelijke kampioen met een vaardigheid schade toebrengen van minstens <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> afstand markeert hem <#e8a800ff>6 seconden<> lang. Je brengt <#e8a800ff>10% extra schade<> toe aan gemarkeerde kampioenen."
+        },
+        "knights_vow": {
+            "name": "Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: De bevriende kampioen binnen <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> met de hoogste <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>aanvalsschade<> of <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>vaardigheidskracht<> wordt <#92dc7bff>Worthy<>.\n\n<#ff7a3eff>Sacrifice<>: Zolang je <#d94c49ff>boven 30% gezondheid<> bent, wordt <#e8a800ff>14%<> van de schade die je <#92dc7bff>Worthy<> bondgenoot oploopt naar jou omgeleid. Je <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>geneest<> met <#60e84dff>12%<> van de schade die hij aan kampioenen toebrengt."
+        },
+        "radiant_knights_vow": {
+            "name": "Radiant Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: De bevriende kampioen binnen <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> bereik<> met de hoogste <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>aanvalsschade<> of <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>vaardigheidskracht<> wordt <#92dc7bff>Worthy<>.\n\n<#ff7a3eff>Sacrifice<>: Zolang je <#d94c49ff>boven 30% gezondheid<> bent, wordt <#e8a800ff>14%<> van de schade die je <#92dc7bff>Worthy<> bondgenoot oploopt naar jou omgeleid. Je <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>geneest<> met <#60e84dff>12%<> van de schade die hij aan kampioenen toebrengt."
+        },
+        "mercurial_scimitar": {
+            "name": "Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: Als je door <#d94c49ff>crowd control<> wordt getroffen, reinig je jezelf van alle crowd control-effecten en krijg je <#e8a800ff>2 seconden<> lang <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>extra bewegingssnelheid<> (<#e8a800ff>90 seconden<> afkoeltijd)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Radiant Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: Als je door <#d94c49ff>crowd control<> wordt getroffen, reinig je jezelf van alle crowd control-effecten en krijg je <#e8a800ff>2 seconden<> lang <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>extra bewegingssnelheid<> (<#e8a800ff>90 seconden<> afkoeltijd)."
+        },
+        "zzrot_portal": {
+            "name": "Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: Een vijandelijke kampioen schade toebrengen opent <#e8a800ff>120 seconden<> lang een <#92dc7bff>Void Gate<> op jouw positie (<#e8a800ff>120 seconden<> afkoeltijd). Elke <#e8a800ff>4 seconden<> roept de poort een <#92dc7bff>Voidspawn<> op. De aanvallen van de eerste en elke vierde <#92dc7bff>Voidspawn<> brengen schade toe gelijk aan <#60e84dff>15%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale HP<>.\n\n<#ff7a3eff>Point Runner<>: In de buurt van een toren of je <#92dc7bff>Void Gate<> krijg je tot <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>extra bewegingssnelheid<>, die in <#e8a800ff>2 seconden<> wordt opgebouwd."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Radiant Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: Een vijandelijke kampioen schade toebrengen opent <#e8a800ff>120 seconden<> lang een <#92dc7bff>Void Gate<> op jouw positie (<#e8a800ff>120 seconden<> afkoeltijd). Elke <#e8a800ff>4 seconden<> roept de poort een <#92dc7bff>Voidspawn<> op. De aanvallen van de eerste en elke vierde <#92dc7bff>Voidspawn<> brengen schade toe gelijk aan <#60e84dff>15%<> van je <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>maximale HP<>.\n\n<#ff7a3eff>Point Runner<>: In de buurt van een toren of je <#92dc7bff>Void Gate<> krijg je tot <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>extra bewegingssnelheid<>, die in <#e8a800ff>2 seconden<> wordt opgebouwd."
         }
     },
     "haw": {
@@ -21119,6 +21751,46 @@
         "radiant_shurelyas_battlesong": {
             "name": "Radiant Shurelya's Battlesong",
             "option": "\n<#ff7a3eff>Inspiring Speech<>: Ke hana ʻoe i ka pōʻino i kekahi koa ʻenemi <#d94c49ff>ma 50% o kona ola a i ʻole ma lalo<>, loaʻa iā ʻoe a me nā hoa hui ma loko o <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<> he <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>māmā neʻe keu<> no <#e8a800ff>4 kekona<> (manawa kali hou <#e8a800ff>55 kekona<>)."
+        },
+        "cryptbloom": {
+            "name": "Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: Ke <#e8a800ff>pepehi a kōkua paha<> ʻoe i kekahi koa ʻenemi, <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>hoʻōla ʻia ʻoe<> a me nā koa hoa hui ma loko o <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<> i <#60e84dff>100<> + <#a974ffff>20%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mana kilokilo<> (manawa kali hou <#e8a800ff>60 kekona<>)."
+        },
+        "radiant_cryptbloom": {
+            "name": "Radiant Cryptbloom",
+            "option": "\n<#ff7a3eff>Life From Death<>: Ke <#e8a800ff>pepehi a kōkua paha<> ʻoe i kekahi koa ʻenemi, <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>hoʻōla ʻia ʻoe<> a me nā koa hoa hui ma loko o <#ff86c2ff>100 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<> i <#60e84dff>100<> + <#a974ffff>20%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mana kilokilo<> (manawa kali hou <#e8a800ff>60 kekona<>)."
+        },
+        "horizon_focus": {
+            "name": "Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: Ke hana ʻoe i ka pōʻino me kekahi mākau i kekahi koa ʻenemi mai kahi mamao o <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<> a ʻoi, kaha ʻia ʻo ia no <#e8a800ff>6 kekona<>. Hana ʻoe i <#e8a800ff>10% pōʻino keu<> i nā koa i kaha ʻia."
+        },
+        "radiant_horizon_focus": {
+            "name": "Radiant Horizon Focus",
+            "option": "\n<#ff7a3eff>Hypershot<>: Ke hana ʻoe i ka pōʻino me kekahi mākau i kekahi koa ʻenemi mai kahi mamao o <#ff86c2ff>60 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<> a ʻoi, kaha ʻia ʻo ia no <#e8a800ff>6 kekona<>. Hana ʻoe i <#e8a800ff>10% pōʻino keu<> i nā koa i kaha ʻia."
+        },
+        "knights_vow": {
+            "name": "Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: ʻO ke koa hoa hui ma loko o <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<> nona ka <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>ikaika hoʻouka<> a i ʻole <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mana kilokilo<> kiʻekiʻe loa, lilo ʻo ia i <#92dc7bff>Worthy<>.\n\n<#ff7a3eff>Sacrifice<>: ʻOiai ʻoe <#d94c49ff>ma luna o 30% o kou ola<>, hoʻohuli ʻia iā ʻoe <#e8a800ff>14%<> o ka pōʻino i loaʻa i kou hoa <#92dc7bff>Worthy<>. <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Hoʻōla ʻia ʻoe<> i <#60e84dff>12%<> o ka pōʻino āna e hana ai i nā koa."
+        },
+        "radiant_knights_vow": {
+            "name": "Radiant Knight's Vow",
+            "option": "\n<#ff7a3eff>Pledge<>: ʻO ke koa hoa hui ma loko o <#ff86c2ff>125 <i#asset/base/ui/banpick/champion_stat_icon:range_0> laulā<> nona ka <i#asset/base/ui/banpick/champion_stat_icon:ad_0> <#ff9028ff>ikaika hoʻouka<> a i ʻole <i#asset/base/ui/banpick/champion_stat_icon:ap_0> <#a974ffff>mana kilokilo<> kiʻekiʻe loa, lilo ʻo ia i <#92dc7bff>Worthy<>.\n\n<#ff7a3eff>Sacrifice<>: ʻOiai ʻoe <#d94c49ff>ma luna o 30% o kou ola<>, hoʻohuli ʻia iā ʻoe <#e8a800ff>14%<> o ka pōʻino i loaʻa i kou hoa <#92dc7bff>Worthy<>. <i#asset/base/ui/banpick/champion_stat_icon:hp_regen_0> <#60e84dff>Hoʻōla ʻia ʻoe<> i <#60e84dff>12%<> o ka pōʻino āna e hana ai i nā koa."
+        },
+        "mercurial_scimitar": {
+            "name": "Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: Ke loaʻa ʻoe i ka <#d94c49ff>hoʻopaʻa ʻana<>, hoʻomaʻemaʻe iā ʻoe iho i nā hoʻopaʻa ʻana a pau a loaʻa iā ʻoe he <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>māmā neʻe keu<> no <#e8a800ff>2 kekona<> (manawa kali hou <#e8a800ff>90 kekona<>)."
+        },
+        "radiant_mercurial_scimitar": {
+            "name": "Radiant Mercurial Scimitar",
+            "option": "\n<#ff7a3eff>Quicksilver<>: Ke loaʻa ʻoe i ka <#d94c49ff>hoʻopaʻa ʻana<>, hoʻomaʻemaʻe iā ʻoe iho i nā hoʻopaʻa ʻana a pau a loaʻa iā ʻoe he <#ffffffff>30%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>māmā neʻe keu<> no <#e8a800ff>2 kekona<> (manawa kali hou <#e8a800ff>90 kekona<>)."
+        },
+        "zzrot_portal": {
+            "name": "Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: Ke hana ʻoe i ka pōʻino i kekahi koa ʻenemi, wehe ʻia kekahi <#92dc7bff>Void Gate<> ma kou wahi no <#e8a800ff>120 kekona<> (<#e8a800ff>120 kekona<> ka wā hoʻomaha). I kēlā me kēia <#e8a800ff>4 kekona<>, kāhea ka puka i kekahi <#92dc7bff>Voidspawn<>. ʻO nā hoʻouka a ka <#92dc7bff>Voidspawn<> mua a me kēlā me kēia hā, hana lākou i ka pōʻino e like me <#60e84dff>15%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<>.\n\n<#ff7a3eff>Point Runner<>: Ke kokoke ʻoe i kekahi hale kiaʻi a i ʻole kāu <#92dc7bff>Void Gate<>, loaʻa iā ʻoe a hiki i <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>māmā neʻe hou<>, e piʻi ana i loko o <#e8a800ff>2 kekona<>."
+        },
+        "radiant_zzrot_portal": {
+            "name": "Radiant Zz'Rot Portal",
+            "option": "\n<#ff7a3eff>Void Gate<>: Ke hana ʻoe i ka pōʻino i kekahi koa ʻenemi, wehe ʻia kekahi <#92dc7bff>Void Gate<> ma kou wahi no <#e8a800ff>120 kekona<> (<#e8a800ff>120 kekona<> ka wā hoʻomaha). I kēlā me kēia <#e8a800ff>4 kekona<>, kāhea ka puka i kekahi <#92dc7bff>Voidspawn<>. ʻO nā hoʻouka a ka <#92dc7bff>Voidspawn<> mua a me kēlā me kēia hā, hana lākou i ka pōʻino e like me <#60e84dff>15%<> o kou <i#asset/base/ui/banpick/champion_stat_icon:hp_0> <#60e84dff>ola kiʻekiʻe<>.\n\n<#ff7a3eff>Point Runner<>: Ke kokoke ʻoe i kekahi hale kiaʻi a i ʻole kāu <#92dc7bff>Void Gate<>, loaʻa iā ʻoe a hiki i <#ffffffff>20%<> <i#asset/base/ui/banpick/champion_stat_icon:speed_0> <#ffffffff>māmā neʻe hou<>, e piʻi ana i loko o <#e8a800ff>2 kekona<>."
         }
     }
 }

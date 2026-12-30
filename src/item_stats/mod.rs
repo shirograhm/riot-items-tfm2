@@ -696,14 +696,19 @@ const GAME_DAMAGE_FINALS: [&str; 3] = ["warlords_final_judgement", "storm_sovere
 // document cannot be read: half a second at 60 frames a second.
 const TRAITS_RETRY_FRAMES: u32 = 30;
 
+// And while it can be, but has no list of the mods' items yet: ten seconds. A
+// new save never gets one, and each try reads and parses the whole document.
+pub(crate) const MOD_ITEMS_RETRY_FRAMES: u32 = 600;
+
 // Hands the game's own item stats from the settings document to the Smart
 // Builds rules, retrying until it settles. Separate from [`prime_catalog`],
 // which also caches display names and must wait for the item text.
 pub(crate) fn prime_item_traits(ctx: &StableClient<'_>) {
     static PRIMED: AtomicBool = AtomicBool::new(false);
     static FRAME: AtomicU32 = AtomicU32::new(0);
+    static RETRY: AtomicU32 = AtomicU32::new(TRAITS_RETRY_FRAMES);
     if PRIMED.load(Ordering::Relaxed)
-        || FRAME.fetch_add(1, Ordering::Relaxed) % TRAITS_RETRY_FRAMES != 0
+        || FRAME.fetch_add(1, Ordering::Relaxed) % RETRY.load(Ordering::Relaxed) != 0
     {
         return;
     }
@@ -767,9 +772,13 @@ pub(crate) fn prime_item_traits(ctx: &StableClient<'_>) {
     // Settle only once the document has real numbers for the game's items:
     // until then it holds all thirty with zeroed stats, so key presence or a
     // time limit would record blanks. And only once it has the mods' items,
-    // which describe other mods' (a new save never does, so it keeps reading).
-    if games && has_mod_items(&root) {
-        PRIMED.store(true, Ordering::Relaxed);
+    // which describe other mods' (a new save never does, so it keeps
+    // reading, only seldom).
+    if games {
+        RETRY.store(MOD_ITEMS_RETRY_FRAMES, Ordering::Relaxed);
+        if has_mod_items(&root) {
+            PRIMED.store(true, Ordering::Relaxed);
+        }
     }
 }
 

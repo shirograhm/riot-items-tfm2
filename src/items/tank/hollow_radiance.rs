@@ -2,12 +2,13 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, enemies_near, immolate_burn, immolate_wins, mark_immolate, percent_of, ItemMeta,
-    TICKS_PER_SECOND,
+    apply_config, enemies_near, immolate_targets, immolate_wins, mark_immolate, percent_of,
+    sized_range, ItemMeta, UnitKills, TICKS_PER_SECOND,
 };
 
 // Immolate: Deal 10 + 1% of your maximum health as magic damage to all enemies
-// within 30 range. This effect deals 50% more damage to minions and monsters.
+// within 30 range. This effect deals 150% more damage to minions and
+// monsters.
 //
 // Desolate: Killing a unit causes an eruption around their death location,
 // dealing 30 + 2% of your maximum health as magic damage to all enemies nearby.
@@ -34,10 +35,12 @@ pub struct HollowRadiance {
     effect_minion_percent: f64,
     // Non-vital stats (internals)
     until_next_burn: usize,
-    // Death locations still to erupt. Noted in `on_kill` and erupted on the
-    // next `update`, so the damage never re-enters the kill hook and a chain of
-    // eruptions goes a tick at a time.
+    // Champions' death locations still to erupt. Noted in `on_kill` and erupted
+    // on the next `update`, so the damage never re-enters the kill hook and a
+    // chain of eruptions goes a tick at a time.
     eruptions: Vec<(u64, u64)>,
+    // Every other unit's.
+    unit_kills: UnitKills,
 }
 
 impl HollowRadiance {
@@ -63,6 +66,7 @@ impl HollowRadiance {
             // Non-vital stats (internals)
             until_next_burn: TICKS_PER_SECOND as usize,
             eruptions: Vec::new(),
+            unit_kills: UnitKills::default(),
         }
     }
 
@@ -169,6 +173,7 @@ impl StableItem for HollowRadiance {
     fn on_spawn(&mut self, ctx: &mut StableSim<'_>, player: usize) {
         self.until_next_burn = TICKS_PER_SECOND as usize;
         self.eruptions.clear();
+        self.unit_kills.clear();
         // Flames up from the first frame rather than the first burn.
         if let Some(champion) = ctx
             .get_player(player)
@@ -176,6 +181,21 @@ impl StableItem for HollowRadiance {
             .map(|c| c.id())
         {
             mark_immolate(ctx, champion);
+        }
+    }
+
+    fn on_attack(
+        &mut self,
+        ctx: &mut StableSim<'_>,
+        _caster: usize,
+        target: usize,
+        damage: &mut usize,
+        _damage_type: DamageTypeV1,
+        _attack_type: AttackTypeV1,
+        _is_crit: bool,
+    ) {
+        if *damage > 0 {
+            self.unit_kills.hit(ctx, target);
         }
     }
 
@@ -189,7 +209,9 @@ impl StableItem for HollowRadiance {
         };
 
         // Desolate
-        for at in std::mem::take(&mut self.eruptions) {
+        let mut eruptions = std::mem::take(&mut self.eruptions);
+        eruptions.extend(self.unit_kills.take(ctx));
+        for at in eruptions {
             let damage = self.effect_explosion_flat_damage
                 + percent_of(max_hp, self.effect_explosion_caster_hp_percent);
             let targets = enemies_near(ctx, team, at, self.effect_explosion_distance, |e| {
@@ -210,6 +232,7 @@ impl StableItem for HollowRadiance {
                     percent_of(damage, self.effect_minion_percent)
                 };
                 if amount > 0 {
+                    self.unit_kills.hit(ctx, target);
                     ctx.deal_damage(caster, target, 0, amount, AttackTypeV1::Item);
                 }
             }
@@ -229,18 +252,20 @@ impl StableItem for HollowRadiance {
         let damage = self.effect_bonus_flat_damage
             + percent_of(max_hp, self.effect_caster_hp_percent_damage);
         let minion_damage = damage + percent_of(damage, self.effect_minion_bonus_percent);
-        immolate_burn(
-            ctx,
-            caster,
-            team,
-            self.effect_max_distance,
-            damage,
-            minion_damage,
-        );
+        // `immolate_burn`, with each unit noted for Desolate first.
+        let reach = sized_range(ctx, caster, self.effect_max_distance);
+        for (target, is_champion) in immolate_targets(ctx, caster, team, 0, reach) {
+            let amount = if is_champion { damage } else { minion_damage };
+            if amount > 0 {
+                self.unit_kills.hit(ctx, target);
+                ctx.deal_damage(caster, target, 0, amount, AttackTypeV1::Item);
+            }
+        }
     }
 
-    // Desolate: any unit but a turret. The victim is already dead here, so its
-    // position is taken now and the eruption itself waits for `update`.
+    // Desolate on a champion; every other unit is `unit_kills`'. The victim is
+    // already dead here, so its position is taken now and the eruption itself
+    // waits for `update`.
     fn on_kill(
         &mut self,
         ctx: &mut StableSim<'_>,
@@ -249,10 +274,10 @@ impl StableItem for HollowRadiance {
         _entity: usize,
         victim: usize,
     ) {
-        let Some((is_tower, at)) = ctx.get_entity(victim).map(|v| (v.is_tower(), v.pos())) else {
+        let Some((is_champion, at)) = ctx.get_entity(victim).map(|v| (v.is_champion(), v.pos())) else {
             return;
         };
-        if is_tower || at == (0, 0) {
+        if !is_champion || at == (0, 0) {
             return;
         }
         self.eruptions.push(at);

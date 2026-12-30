@@ -160,6 +160,9 @@ pub struct ItemConfig {
     pub effect_remaining_cooldown_percent: Option<f64>,
     pub effect_burn_duration_seconds: Option<f64>,
     pub effect_burn_damage_cap: Option<usize>,
+    pub effect_summon_interval_seconds: Option<f64>,
+    pub effect_summon_duration_seconds: Option<f64>,
+    pub effect_summon_stat_percent: Option<f64>,
 }
 
 // Overwrites the listed fields of an item with the config file's values,

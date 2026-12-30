@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, item_counts, percent_of, ticks, ItemMeta};
+use crate::{apply_config, item_counts, percent_of, ticks, BuffMarks, ItemMeta};
 
 const BURN_PROCS_PER_SECOND: f64 = 5.0;
 
@@ -20,6 +20,7 @@ pub struct DeathsDance {
     accumulated_damage: i32,
     self_inflicted_credit: i32,
     last_damaged_by: usize,
+    burn: BuffMarks,
 }
 
 impl DeathsDance {
@@ -43,6 +44,7 @@ impl DeathsDance {
             accumulated_damage: 0,
             self_inflicted_credit: 0,
             last_damaged_by: 0,
+            burn: BuffMarks::default(),
         }
     }
 
@@ -102,9 +104,9 @@ impl DeathsDance {
         self.accumulated_damage = 0;
 
         let (hp_current, hp_max) = entity_ref.hp();
-        let missing_hp = hp_max - hp_current;
+        let missing_hp = hp_max.saturating_sub(hp_current);
 
-        let heal = self.effect_bonus_flat_heal as usize
+        let heal = self.effect_bonus_flat_heal.max(0) as usize
             + percent_of(missing_hp, self.effect_kill_heal_missing_percent);
         if heal == 0 {
             return;
@@ -181,12 +183,13 @@ impl StableItem for DeathsDance {
             return;
         };
 
-        let is_burn_applied = has_buff(&champion_ref, self.burn_buff);
-        if is_burn_applied {
+        // One bleed every [`BURN_PROCS_PER_SECOND`]th of a second, or the cap
+        // below, which is per second, would not hold.
+        let entity = champion_ref.id();
+        if self.burn.holds(ctx, entity, self.burn_buff) {
             return;
         }
 
-        let entity = champion_ref.id();
         let per_proc_cap = percent_of(
             champion_ref.hp().1,
             self.effect_burn_hp_percent_cap / BURN_PROCS_PER_SECOND,
@@ -196,7 +199,8 @@ impl StableItem for DeathsDance {
         if tick_damage <= 0 {
             return;
         }
-        ctx.add_buff(
+        self.burn.add(
+            ctx,
             entity,
             &BuffV1::timed(self.burn_buff, ticks(1.0 / BURN_PROCS_PER_SECOND)),
         );

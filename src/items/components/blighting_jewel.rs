@@ -57,7 +57,7 @@ impl StableItem for BlightingJewel {
     }
 
     fn next_tier(&self) -> Vec<String> {
-        vec!["void_staff".to_string()]
+        vec!["cryptbloom".to_string(), "void_staff".to_string()]
     }
 
     fn stat(&self) -> BuffV1 {

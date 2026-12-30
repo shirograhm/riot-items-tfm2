@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use mod_api_stable::{StableItemBuildContext, StableItemBuildHook};
 
 use crate::item_stats::win_rates;
@@ -42,7 +44,9 @@ impl StableItemBuildHook for ConfiguredBuilds {
             reserved: Vec::new(),
         });
         let mut build = merged.items;
-        repick_build(ctx, &mut build, &merged.pinned);
+        let mut pinned = merged.pinned;
+        let picker = Picker::new(ctx);
+        repick_build(ctx, &picker, &mut build, &mut pinned);
         // The player's athlete's build when `own_team_only` makes it differ
         // from `build`.
         let mut own = None;
@@ -55,9 +59,9 @@ impl StableItemBuildHook for ConfiguredBuilds {
                 ctx.champion_key(),
                 champion_role(ctx),
             ));
-        enforce_smart_build(ctx, &mut build, &merged.pinned, &merged.reserved, later_open);
+        enforce_smart_build(ctx, &picker, &mut build, &pinned, &merged.reserved, later_open);
         if own_team_only {
-            own = remember_pinned_build(ctx, &build);
+            own = remember_pinned_build(ctx, &picker, &build);
         }
         note_for_match_panel(ctx, &build, own.as_deref());
 
@@ -107,26 +111,33 @@ fn is_selectable_final(ctx: &StableItemBuildContext<'_>, index: usize) -> bool {
 // Game 0.8.0 never calls `score_item` (measured 12-09: 400 builds, 0 calls),
 // so the engine's builds are its own narrow picks, the six classic
 // radiants over and over and often one twice. The mod picks instead: every
-// slot that is not the player's pin is chosen by [`ranked_pick`], in order, and
+// slot that is not the player's pin is chosen by [`Picker::pick`], in order, and
 // the engine's item only stands when nothing can be picked. The Smart Builds
 // pass after this still applies every rule.
-fn repick_build(ctx: &StableItemBuildContext<'_>, build: &mut Vec<usize>, pinned: &[bool]) {
-    let is_pinned = |slot: usize| pinned.get(slot).copied().unwrap_or(false);
+//
+// `pinned` leaves as long as `build` and lined up with it.
+fn repick_build(
+    ctx: &StableItemBuildContext<'_>,
+    picker: &Picker<'_>,
+    build: &mut Vec<usize>,
+    pinned: &mut Vec<bool>,
+) {
     let engine = build.clone();
     while build.len() < build_config::game_slots() {
         build.push(usize::MAX);
     }
+    pinned.resize(build.len(), false);
     // Cleared first, so no pick is ruled out by the engine item it replaces.
     for slot in 0..build.len() {
-        if !is_pinned(slot) {
+        if !pinned[slot] {
             build[slot] = usize::MAX;
         }
     }
     for slot in 0..build.len() {
-        if is_pinned(slot) {
+        if pinned[slot] {
             continue;
         }
-        build[slot] = ranked_pick(ctx, &build[..])
+        build[slot] = picker.pick(ctx, &build[..])
             .or_else(|| {
                 engine
                     .get(slot)
@@ -137,13 +148,15 @@ fn repick_build(ctx: &StableItemBuildContext<'_>, build: &mut Vec<usize>, pinned
     }
     // A slot nothing could fill goes, rather than leave one the engine stalls
     // on (it buys strictly in order); pins keep their places only if nothing
-    // ahead of them goes.
-    let mut slot = 0;
-    build.retain(|&index| {
-        let keep = index != usize::MAX || is_pinned(slot);
-        slot += 1;
-        keep
-    });
+    // ahead of them goes, and their marks move up with them.
+    let (kept, marks) = build
+        .iter()
+        .copied()
+        .zip(pinned.iter().copied())
+        .filter(|&(index, pin)| index != usize::MAX || pin)
+        .unzip();
+    *build = kept;
+    *pinned = marks;
     crate::match_builds::log("build.repick", || {
         let keys = |build: &[usize]| {
             build
@@ -161,7 +174,7 @@ fn repick_build(ctx: &StableItemBuildContext<'_>, build: &mut Vec<usize>, pinned
 }
 
 // The engine's item at catalog `index` in a form an athlete can buy, for a
-// slot [`ranked_pick`] could not fill: a removed data item becomes the mod's
+// slot [`Picker::pick`] could not fill: a removed data item becomes the mod's
 // stand-in (`driver::removed_item_stand_in`), and a classic item at the game's
 // own catalog entry the mod's copy under the same key.
 fn buyable_engine_item(ctx: &StableItemBuildContext<'_>, index: usize) -> Option<usize> {
@@ -188,61 +201,80 @@ fn mod_copy_index(ctx: &StableItemBuildContext<'_>, key: &str) -> Option<usize> 
 // and support preferences open.
 const PICK_SPREAD: f32 = 0.45;
 
-// The best final for the next open slot of `build` by [`slot_score`], with the
-// spread fixed by the match's lineup ([`lineup_seed`]). Only finals the champion's Smart Builds fit
-// accepts beside what `build` already holds; never boots (rule 7 places
-// those), never an item no athlete can buy.
-fn ranked_pick(ctx: &StableItemBuildContext<'_>, build: &[usize]) -> Option<usize> {
-    let count = ctx.item_count();
-    if count == 0 {
-        return None;
-    }
-    let fit = champion_fit(ctx);
-    let mut budget = smart_builds::Budget::empty(fit);
-    for &index in build {
-        if let Some(key) = ctx.item_key(index) {
-            budget.take(key);
-        }
-    }
-    let table = lineup_table(ctx);
-    let seed = lineup_seed(ctx);
-    let keys = ctx.item_keys();
-    let replaced = crate::tactics::driver::game_items_replaced();
-    let mut best: Option<(usize, f32)> = None;
-    for index in 0..count {
-        if build.contains(&index) || !is_selectable_final(ctx, index) {
-            continue;
-        }
-        let Some(key) = ctx.item_key(index) else {
-            continue;
-        };
-        if !crate::strategy_ui::is_mod_final_item(key)
-            || smart_builds::is_boots(key)
-            || crate::tactics::driver::is_removed_game_item(key)
-            || !budget.suits_champion(key)
-            || budget.rejects(key).is_some()
-        {
-            continue;
-        }
+// What the picks of one player's build are made from: the same for every slot,
+// so it is worked out once per build rather than once per slot.
+struct Picker<'a> {
+    fit: smart_builds::Fit,
+    table: Option<std::sync::Arc<win_rates::Table>>,
+    // Every final the champion could be given, as (catalog index, key, score),
+    // with the spread fixed by the match's lineup ([`lineup_seed`]). Never
+    // boots (rule 7 places those), never an item no athlete can buy.
+    finals: Vec<(usize, &'a str, f32)>,
+}
+
+impl<'a> Picker<'a> {
+    fn new(ctx: &StableItemBuildContext<'a>) -> Self {
+        let fit = champion_fit(ctx);
+        let table = lineup_table(ctx);
+        let seed = lineup_seed(ctx);
+        let keys = ctx.item_keys();
+        let replaced = crate::tactics::driver::game_items_replaced();
         // A classic key listed twice is bought through the mod's entry, the
         // last of the two, only.
-        if replaced && keys.get(index + 1..).is_some_and(|rest| rest.contains(&key)) {
-            continue;
+        let last: HashMap<&str, usize> = keys
+            .iter()
+            .enumerate()
+            .map(|(index, &key)| (key, index))
+            .collect();
+        let budget = smart_builds::Budget::empty(fit);
+        let finals = keys
+            .iter()
+            .enumerate()
+            .filter(|&(index, key)| {
+                is_selectable_final(ctx, index)
+                    && (!replaced || last.get(key) == Some(&index))
+                    && crate::strategy_ui::is_mod_final_item(key)
+                    && !smart_builds::is_boots(key)
+                    && !crate::tactics::driver::is_removed_game_item(key)
+                    && budget.suits_champion(key)
+            })
+            .map(|(index, &key)| {
+                let score = slot_score(fit, ctx.champion_key(), key, table.as_deref(), seed);
+                (index, key, score)
+            })
+            .filter(|&(_, _, score)| score.is_finite())
+            .collect();
+        Self { fit, table, finals }
+    }
+
+    // The best final for the next open slot of `build` by [`slot_score`], the
+    // first of equals: one the champion's Smart Builds fit accepts beside what
+    // `build` already holds.
+    fn pick(&self, ctx: &StableItemBuildContext<'_>, build: &[usize]) -> Option<usize> {
+        let mut budget = smart_builds::Budget::empty(self.fit);
+        for &index in build {
+            if let Some(key) = ctx.item_key(index) {
+                budget.take(key);
+            }
         }
-        let score = slot_score(fit, ctx.champion_key(), key, table.as_deref(), seed);
-        if !score.is_finite() {
-            continue;
-        }
-        if !matches!(best, Some((_, top)) if top >= score) {
+        let mut best: Option<(usize, f32)> = None;
+        for &(index, key, score) in &self.finals {
+            // The score first, being the cheapest to rule an item out by.
+            if matches!(best, Some((_, top)) if top >= score)
+                || build.contains(&index)
+                || budget.rejects(key).is_some()
+            {
+                continue;
+            }
             best = Some((index, score));
         }
+        best.map(|(index, _)| index)
     }
-    best.map(|(index, _)| index)
 }
 
 // How much a final is wanted in one build slot, the same for all six: the aid
 // and support preferences, then the patch and win-rate leans, plus the spread
-// `seed` fixes. The first four slots are scored here by [`ranked_pick`], the
+// `seed` fixes. The first four slots are scored here by [`Picker::pick`], the
 // 5th and 6th by the buy detour (`tactics::ranked_extra_pick`).
 pub(crate) fn slot_score(
     fit: smart_builds::Fit,
@@ -319,6 +351,7 @@ fn lineup_table(ctx: &StableItemBuildContext<'_>) -> Option<std::sync::Arc<win_r
 // Returns it for the tactics panel, or `None` when no pin applies.
 fn remember_pinned_build(
     ctx: &StableItemBuildContext<'_>,
+    picker: &Picker<'_>,
     unpinned: &[usize],
 ) -> Option<Vec<usize>> {
     // Publishes the pin snapshot `pin_row` reads.
@@ -331,8 +364,9 @@ fn remember_pinned_build(
     }
     let later_open = build_config::later_slot_open(&row);
     let mut pinned = merged.items;
-    repick_build(ctx, &mut pinned, &merged.pinned);
-    enforce_smart_build(ctx, &mut pinned, &merged.pinned, &merged.reserved, later_open);
+    let mut marks = merged.pinned;
+    repick_build(ctx, picker, &mut pinned, &mut marks);
+    enforce_smart_build(ctx, picker, &mut pinned, &marks, &merged.reserved, later_open);
     let keys = |build: &[usize]| {
         build
             .iter()
@@ -384,6 +418,7 @@ fn note_for_match_panel(ctx: &StableItemBuildContext<'_>, build: &[usize], own: 
 // boots (rule 7) while the toggle is on "without boots".
 fn enforce_smart_build(
     ctx: &StableItemBuildContext<'_>,
+    picker: &Picker<'_>,
     build: &mut [usize],
     pinned: &[bool],
     reserved: &[usize],
@@ -396,18 +431,17 @@ fn enforce_smart_build(
         build_config::remember_rule_boots(ctx.champion_key(), boots);
         boots
     });
-    let table = lineup_table(ctx);
     smart_builds::enforce(
         ctx.item_count(),
         build,
         pinned,
         reserved,
         later_open,
-        champion_fit(ctx),
+        picker.fit,
         boots.and_then(|boots| ctx.item_index(boots)),
         |index| {
             ctx.item_key(index)
-                .map_or(0.0, |key| win_rates::lean(table.as_deref(), ctx.champion_key(), key))
+                .map_or(0.0, |key| win_rates::lean(picker.table.as_deref(), ctx.champion_key(), key))
         },
         |index| ctx.item_key(index).map(str::to_string),
         |index| ctx.item_category(index),

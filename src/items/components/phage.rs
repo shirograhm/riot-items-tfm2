@@ -1,5 +1,5 @@
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, ticks};
+use crate::{apply_config, refresh_buff, ticks};
 use mod_api_stable::*;
 
 const RAGE_BUFF: &str = "phage_rage";
@@ -42,15 +42,11 @@ impl Phage {
         item
     }
 
-    fn grant_rage(&mut self, ctx: &mut StableSim<'_>, caster: usize, _target: usize) {
-        let Some(caster_ref) = ctx.get_entity(caster) else {
-            return;
-        };
-        if has_buff(&caster_ref, RAGE_BUFF) {
-            ctx.entity_remove_buff(caster, RAGE_BUFF);
-        }
-        ctx.add_buff(
+    fn grant_rage(&mut self, ctx: &mut StableSim<'_>, caster: usize) {
+        refresh_buff(
+            ctx,
             caster,
+            RAGE_BUFF,
             &BuffV1 {
                 move_speed_mult: self.effect_move_speed_mult,
                 ..BuffV1::timed(RAGE_BUFF, ticks(self.effect_duration_seconds))
@@ -114,14 +110,14 @@ impl StableItem for Phage {
         &mut self,
         ctx: &mut StableSim<'_>,
         caster: usize,
-        target: usize,
+        _target: usize,
         _damage: &mut usize,
         _damage_type: DamageTypeV1,
         attack_type: AttackTypeV1,
         _is_crit: bool,
     ) {
         if attack_type == AttackTypeV1::BaseAttack {
-            self.grant_rage(ctx, caster, target);
+            self.grant_rage(ctx, caster);
         }
     }
 

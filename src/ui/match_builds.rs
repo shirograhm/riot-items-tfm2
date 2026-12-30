@@ -382,8 +382,9 @@ const CARDS_RETRY_FRAMES: u32 = 30;
 // registered keeps the card it was noted with.
 fn prime_engine_cards(ctx: &StableClient<'_>) {
     static FRAME: AtomicU32 = AtomicU32::new(0);
+    static RETRY: AtomicU32 = AtomicU32::new(CARDS_RETRY_FRAMES);
     if ENGINE_CARDS.load(Ordering::Relaxed)
-        || FRAME.fetch_add(1, Ordering::Relaxed) % CARDS_RETRY_FRAMES != 0
+        || FRAME.fetch_add(1, Ordering::Relaxed) % RETRY.load(Ordering::Relaxed) != 0
     {
         return;
     }
@@ -418,11 +419,10 @@ fn prime_engine_cards(ctx: &StableClient<'_>) {
     );
     // Read for good once the document has one of the game's items and the
     // mods' list, which is where another mod's items are described (see
-    // `item_stats::prime_item_traits`).
-    let games = crate::item_stats::has_mod_items(&root)
-        && found
-            .iter()
-            .any(|(key, _)| key == crate::item_stats::A_GAME_ITEM);
+    // `item_stats::prime_item_traits`); with the first alone, seldom.
+    let games = found
+        .iter()
+        .any(|(key, _)| key == crate::item_stats::A_GAME_ITEM);
     if let Ok(mut cards) = CARDS.lock() {
         let cards = cards.get_or_insert_with(HashMap::new);
         for (key, card) in found {
@@ -430,7 +430,10 @@ fn prime_engine_cards(ctx: &StableClient<'_>) {
         }
     }
     if games {
-        ENGINE_CARDS.store(true, Ordering::Relaxed);
+        RETRY.store(crate::item_stats::MOD_ITEMS_RETRY_FRAMES, Ordering::Relaxed);
+        if crate::item_stats::has_mod_items(&root) {
+            ENGINE_CARDS.store(true, Ordering::Relaxed);
+        }
     }
 }
 

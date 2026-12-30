@@ -19,6 +19,7 @@ mod vfx;
 
 use items::*;
 
+pub(crate) use utils::buff_marks::BuffMarks;
 pub(crate) use utils::constants::*;
 pub(crate) use utils::elapsed::Elapsed;
 pub(crate) use utils::heal_watch::{HealWatch, SelfCastWatch};
@@ -27,6 +28,7 @@ pub(crate) use utils::item_meta::ItemMeta;
 pub(crate) use utils::jungle_kills::{champion_of, JungleKills};
 pub(crate) use utils::proc_queue::ProcQueue;
 pub(crate) use utils::shared_riches::SharedRiches;
+pub(crate) use utils::unit_kills::UnitKills;
 // Re-exported under their old names, so paths like `crate::config::ItemConfig`
 // and `crate::strategy_ui::ICON_SHEET` keep working from every module.
 pub(crate) use hooks::{hook, item_build_hook};
@@ -35,7 +37,7 @@ pub(crate) use utils::{
     config, extra_stats, game_text, heal_shield_power, own_team_log, perf, upgrade_carry,
 };
 pub(crate) use vfx::{
-    add_stack, immolate_burn, immolate_wins, mark_immolate, note_immolate, refresh_buff, size_percent, sized_range, Annul,
+    add_stack, immolate_burn, immolate_targets, immolate_wins, mark_immolate, note_immolate, refresh_buff, size_percent, sized_range, Annul,
     Energized, Eternity, Lifeline, Spellblade, SpellbladeBonus, Transmutation,
     TransmutationNumbers,
 };
@@ -52,8 +54,17 @@ fn ticks(seconds: f64) -> usize {
     (seconds * TICKS_PER_SECOND).round() as usize
 }
 
+// A jungle camp or epic monster. Summoned units (Voidspawns, ghouls, bears and
+// the like) and the nexus are none of the three either, so they are told apart
+// by kind; a host too old to say calls them monsters.
 fn is_monster(entity: &StableEntity<'_, '_>) -> bool {
-    !entity.is_champion() && !entity.is_tower() && !entity.is_minion()
+    !entity.is_champion()
+        && !entity.is_tower()
+        && !entity.is_minion()
+        && !matches!(
+            entity.kind(),
+            Some(EntityKindV1::Summon | EntityKindV1::Nexus)
+        )
 }
 
 const LETHALITY_BY_KEY: &[(&str, usize)] = &[
@@ -147,6 +158,7 @@ fn lethality_multiplier(armor: i32, lethality: i32) -> f64 {
 
 #[derive(Clone, Copy)]
 struct Penetration {
+    game: usize,
     tick: usize,
     caster: usize,
     target: usize,
@@ -169,11 +181,13 @@ fn apply_lethality(
         .get_entity(target)
         .map(|t| t.stat().defence as i32)
         .unwrap_or(0);
+    let game = heal_shield_power::game_of(ctx);
     let tick = ctx.tick();
 
     let already = PENETRATION.with(|cell| match cell.get() {
         Some(prev)
-            if prev.tick == tick
+            if prev.game == game
+                && prev.tick == tick
                 && prev.caster == caster
                 && prev.target == target
                 && prev.damage == *damage =>
@@ -188,6 +202,7 @@ fn apply_lethality(
 
     PENETRATION.with(|cell| {
         cell.set(Some(Penetration {
+            game,
             tick,
             caster,
             target,
@@ -206,21 +221,34 @@ fn is_enemy_champion(ctx: &mut StableSim<'_>, caster: usize, target: usize) -> b
         .unwrap_or(false)
 }
 
-fn apply_adaptive_force(ctx: &mut StableSim<'_>, player: usize, adaptive_force: i32, name: &str) {
-    let Some((champion_id, favors_ap, already_applied)) = ctx.get_player(player).and_then(|p| {
+// Permanent adaptive force from an item, once a life: called on every `update`,
+// so `marks` stands in for the buff until it shows. Where the lesser tier gives
+// some too (`upgrades_from`, its buff), that goes: this tier's is the whole of
+// it, whatever the lesser one's was set to.
+fn apply_tiered_adaptive_force(
+    ctx: &mut StableSim<'_>,
+    player: usize,
+    adaptive_force: i32,
+    name: &str,
+    upgrades_from: Option<&str>,
+    marks: &mut BuffMarks,
+) {
+    let Some((champion_id, favors_ap)) = ctx.get_player(player).and_then(|p| {
         let champion_ref = p.champion()?;
         let stat = champion_ref.stat();
         Some((
             champion_ref.id(),
             stat.magic_power > stat.attack,
-            has_buff(&champion_ref, name),
         ))
     }) else {
         return;
     };
 
-    if already_applied {
+    if marks.holds(ctx, champion_id, name) {
         return;
+    }
+    if let Some(lesser) = upgrades_from {
+        ctx.entity_remove_buff(champion_id, lesser);
     }
 
     let buff = if favors_ap {
@@ -234,31 +262,7 @@ fn apply_adaptive_force(ctx: &mut StableSim<'_>, player: usize, adaptive_force: 
             ..BuffV1::named(name)
         }
     };
-    ctx.add_buff(champion_id, &buff);
-}
-
-// Adaptive force from a tier whose lesser tier gives some too: while the lesser
-// tier's buff is still on the champion, only the difference.
-fn apply_tiered_adaptive_force(
-    ctx: &mut StableSim<'_>,
-    player: usize,
-    adaptive_force: i32,
-    name: &str,
-    upgrades_from: Option<(&str, i32)>,
-) {
-    let mut force = adaptive_force;
-    if let Some((prior_buff, prior_force)) = upgrades_from {
-        let Some(player_ref) = ctx.get_player(player) else {
-            return;
-        };
-        let Some(champion_ref) = player_ref.champion() else {
-            return;
-        };
-        if has_buff(&champion_ref, prior_buff) {
-            force = adaptive_force - prior_force;
-        }
-    }
-    apply_adaptive_force(ctx, player, force, name);
+    marks.add(ctx, champion_id, &buff);
 }
 
 // Enemy units (not turrets) within `range` of a spot, each as `with` makes
@@ -369,11 +373,12 @@ impl StableServerExtension for NativeTapExtension {
         item_tiers::server_started();
 
         match hook::install_hook() {
-            Ok(address) => {
+            // Tried once a run of the game, at its first server.
+            None => {}
+            Some(Ok(address)) => {
                 eprintln!("riot_items_tfm2: hook_installed address=0x{address:x}");
             }
-            Err(error) if error == "hook already installed" => {}
-            Err(error) => {
+            Some(Err(error)) => {
                 eprintln!("riot_items_tfm2: hook_refused error={error}");
                 // Resolution failed diagnostics
                 match hook::candidate_report() {
@@ -651,6 +656,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("collector" => Collector));
     reg.add_item(configured!("conquerors_greatsword" => Bloodthirster));
     reg.add_item(configured!("cosmic_drive" => CosmicDrive));
+    reg.add_item(configured!("cryptbloom" => Cryptbloom));
     reg.add_item(configured!("dawncore" => Dawncore));
     reg.add_item(configured!("dead_mans_plate" => DeadMansPlate));
     reg.add_item(configured!("deathblade" => DeathBlade));
@@ -678,6 +684,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("hexoptics_c44" => HexopticsC44));
     reg.add_item(configured!("hextech_gunblade" => HextechGunblade));
     reg.add_item(configured!("hollow_radiance" => HollowRadiance, immolate));
+    reg.add_item(configured!("horizon_focus" => HorizonFocus));
     reg.add_item(configured!("hourglass_of_eternity" => SunfireCape, immolate));
     reg.add_item(configured!("hubris" => Hubris));
     reg.add_item(configured!("hullbreaker" => Hullbreaker));
@@ -687,6 +694,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("infinity_edge" => InfinityEdge));
     reg.add_item(configured!("jaksho_the_protean" => JakshoTheProtean));
     reg.add_item(configured!("kaenic_rookern" => KaenicRookern));
+    reg.add_item(configured!("knights_vow" => KnightsVow));
     reg.add_item(configured!("kraken_slayer" => KrakenSlayer));
     reg.add_item(configured!("liandrys_torment" => LiandrysTorment));
     reg.add_item(configured!("lich_bane" => LichBane, spellblade));
@@ -694,6 +702,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured!("lord_dominiks_regards" => LordDominiksRegards));
     reg.add_item(configured!("malignance" => Malignance));
     reg.add_item(configured!("maw_of_malmortius" => MawOfMalmortius));
+    reg.add_item(configured!("mercurial_scimitar" => MercurialScimitar));
     reg.add_item(configured!("mikaels_blessing" => MikaelsBlessing));
     reg.add_item(configured!("mirage_blade" => MirageBlade));
     reg.add_item(configured!("moonstone_renewer" => MoonstoneRenewer));
@@ -774,6 +783,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured_radiant!("radiant_cloak_of_starry_night" => CloakOfStarryNight));
     reg.add_item(configured_radiant!("radiant_collector" => Collector));
     reg.add_item(configured_radiant!("radiant_cosmic_drive" => CosmicDrive));
+    reg.add_item(configured_radiant!("radiant_cryptbloom" => Cryptbloom));
     reg.add_item(configured_radiant!("radiant_dawncore" => Dawncore));
     reg.add_item(configured_radiant!("radiant_dead_mans_plate" => DeadMansPlate));
     reg.add_item(configured_radiant!("radiant_deathblade" => DeathBlade));
@@ -800,6 +810,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured_radiant!("radiant_hexoptics_c44" => HexopticsC44));
     reg.add_item(configured_radiant!("radiant_hextech_gunblade" => HextechGunblade));
     reg.add_item(configured_radiant!("radiant_hollow_radiance" => HollowRadiance, immolate));
+    reg.add_item(configured_radiant!("radiant_horizon_focus" => HorizonFocus));
     reg.add_item(configured_radiant!("radiant_hubris" => Hubris));
     reg.add_item(configured_radiant!("radiant_hullbreaker" => Hullbreaker));
     reg.add_item(configured_radiant!("radiant_iceborn_gauntlet" => IcebornGauntlet, spellblade));
@@ -808,6 +819,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured_radiant!("radiant_infinity_edge" => InfinityEdge));
     reg.add_item(configured_radiant!("radiant_jaksho_the_protean" => JakshoTheProtean));
     reg.add_item(configured_radiant!("radiant_kaenic_rookern" => KaenicRookern));
+    reg.add_item(configured_radiant!("radiant_knights_vow" => KnightsVow));
     reg.add_item(configured_radiant!("radiant_kraken_slayer" => KrakenSlayer));
     reg.add_item(configured_radiant!("radiant_liandrys_torment" => LiandrysTorment));
     reg.add_item(configured_radiant!("radiant_lich_bane" => LichBane, spellblade));
@@ -815,6 +827,7 @@ fn init(host: &StableHost) -> StableMod {
     reg.add_item(configured_radiant!("radiant_lord_dominiks_regards" => LordDominiksRegards));
     reg.add_item(configured_radiant!("radiant_malignance" => Malignance));
     reg.add_item(configured_radiant!("radiant_maw_of_malmortius" => MawOfMalmortius));
+    reg.add_item(configured_radiant!("radiant_mercurial_scimitar" => MercurialScimitar));
     reg.add_item(configured_radiant!("radiant_mikaels_blessing" => MikaelsBlessing));
     reg.add_item(configured_radiant!("radiant_mirage_blade" => MirageBlade));
     reg.add_item(configured_radiant!("radiant_moonstone_renewer" => MoonstoneRenewer));

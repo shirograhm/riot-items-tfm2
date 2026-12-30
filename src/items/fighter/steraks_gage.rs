@@ -1,7 +1,7 @@
 use mod_api_stable::*;
 
 use crate::config::ItemConfig;
-use crate::{apply_config, has_buff, heal_shield_power, percent_of, ticks, ItemMeta, Lifeline};
+use crate::{apply_config, heal_shield_power, percent_of, ticks, BuffMarks, ItemMeta, Lifeline};
 
 // Lifeline: If you would take damage below 30% of your maximum health, you
 // first gain a shield that absorbs damage equal to 45% of your maximum health
@@ -22,6 +22,7 @@ pub struct SteraksGage {
     effect_shield_seconds: f64,
     effect_cooldown_seconds: f64,
     // Non-vital stats (internals)
+    cooldown: BuffMarks,
     lifeline: Lifeline,
 }
 
@@ -39,6 +40,7 @@ impl SteraksGage {
             effect_shield_seconds: 4.0,
             effect_cooldown_seconds: 90.0,
             // Non-vital stats (internals)
+            cooldown: BuffMarks::default(),
             lifeline: Lifeline::default(),
         }
     }
@@ -156,7 +158,9 @@ impl StableItem for SteraksGage {
         let Some(entity_ref) = ctx.get_entity(entity) else {
             return;
         };
-        if has_buff(&entity_ref, self.cooldown_buff) {
+        // Not on the hit that kills: the shield and its cooldown would be spent
+        // on a body.
+        if !entity_ref.is_alive() || self.cooldown.holds(ctx, entity, self.cooldown_buff) {
             return;
         }
 
@@ -176,7 +180,8 @@ impl StableItem for SteraksGage {
         let shield = heal_shield_power::raised(shield, heal_shield_power::of(ctx, entity));
         ctx.entity_add_shield(entity, shield, duration);
         self.lifeline.raise(ctx, entity, duration);
-        ctx.add_buff(
+        self.cooldown.add(
+            ctx,
             entity,
             &BuffV1::timed(self.cooldown_buff, ticks(self.effect_cooldown_seconds)),
         );

@@ -356,8 +356,14 @@ static MY_ATH_PREV: AtomicPtr<std::collections::HashSet<u64>> =
 static MY_ATH_N: AtomicU64 = AtomicU64::new(0); // published starter count (0 = not obtained)
 static ROSTER_TICK: AtomicU64 = AtomicU64::new(0);
 // Publishes my team's starting roster. The previous set is freed one swap
-// later, since a sim thread may still be reading it.
+// later, since a sim thread may still be reading it; the same roster again is
+// not a swap, so that a set stays up for as long as it holds. Client thread
+// only.
 fn publish_my_athletes(set: std::collections::HashSet<u64>) {
+    let current = MY_ATHLETES.load(Ordering::Acquire);
+    if !current.is_null() && unsafe { &*current } == &set {
+        return;
+    }
     MY_ATH_N.store(set.len() as u64, Ordering::Relaxed);
     let boxed = Box::into_raw(Box::new(set));
     let old = MY_ATHLETES.swap(boxed, Ordering::AcqRel);
@@ -1903,7 +1909,7 @@ struct Buyer {
 }
 
 // The automatic 5th and 6th item, scored as the first four are
-// (`item_build_hook::slot_score`, which is how `ranked_pick` fills them): the
+// (`item_build_hook::slot_score`, which is how `Picker::pick` fills them): the
 // best final the Smart Builds rules allow beside the whole build, including
 // rule 6 (these slots are past the first two, where an early item goes). Never
 // one in `taken` or the later pins `reserved`, and no starter item when
@@ -1920,7 +1926,7 @@ unsafe fn auto_extra_pick(
 ) -> Option<u64> {
     // Everything works from the whole build, pins still to come included.
     let spoken = [taken, reserved].concat();
-    // What the champion may hold at all, as in `item_build_hook::ranked_pick`.
+    // What the champion may hold at all, as in `item_build_hook::Picker::pick`.
     let fit = crate::smart_builds::fit(champ, crate::build_config::role_for_champion(champ));
     let suits = crate::smart_builds::Budget::empty(fit);
     // The build-wide rules too; a pinned first slot rules out the jungle and

@@ -2,7 +2,7 @@ use mod_api_stable::*;
 
 use crate::config::ItemConfig;
 use crate::{
-    apply_config, item_counts, refresh_buff, BUFF_REFRESH_DURATION_TICKS,
+    apply_config, item_counts, refresh_buff, UnitKills, BUFF_REFRESH_DURATION_TICKS,
     BUFF_REFRESH_PERIOD_TICKS,
 };
 
@@ -22,6 +22,7 @@ pub struct SeekersArmguard {
     // Non-vital stats (internals)
     stacks: usize,
     refresh_cooldown: usize,
+    unit_kills: UnitKills,
 }
 
 impl Default for SeekersArmguard {
@@ -36,6 +37,7 @@ impl Default for SeekersArmguard {
             // Non-vital stats (internals)
             stacks: 0,
             refresh_cooldown: 0,
+            unit_kills: UnitKills::default(),
         }
     }
 }
@@ -60,6 +62,15 @@ impl SeekersArmguard {
     // Armor is whole points, so half-point steps land on every second kill.
     fn bonus_defence(&self) -> i32 {
         (self.stacks as f64 * self.effect_stack_defence).floor() as i32
+    }
+
+    // Counts `kills` more, up to the cap, and shows any armor they bring at once.
+    fn add_kills(&mut self, ctx: &mut StableSim<'_>, player: usize, kills: usize) {
+        let before = self.bonus_defence();
+        self.stacks = (self.stacks + kills).min(self.effect_max_stacks.max(self.stacks));
+        if self.bonus_defence() != before {
+            self.apply_witchs_path(ctx, player);
+        }
     }
 
     // Replaces rather than adds, so a new kill shows at once instead of
@@ -132,10 +143,30 @@ impl StableItem for SeekersArmguard {
 
     fn on_spawn(&mut self, ctx: &mut StableSim<'_>, player: usize) {
         self.refresh_cooldown = 0;
+        self.unit_kills.clear();
         self.apply_witchs_path(ctx, player);
     }
 
+    fn on_attack(
+        &mut self,
+        ctx: &mut StableSim<'_>,
+        _caster: usize,
+        target: usize,
+        damage: &mut usize,
+        _damage_type: DamageTypeV1,
+        _attack_type: AttackTypeV1,
+        _is_crit: bool,
+    ) {
+        if *damage > 0 && self.stacks < self.effect_max_stacks {
+            self.unit_kills.hit(ctx, target);
+        }
+    }
+
+    // Minions, monsters and summons killed are counted here, champions in
+    // `on_kill`: the two between them are every unit but a turret.
     fn update(&mut self, ctx: &mut StableSim<'_>, _rng_seed: u64, player: usize) {
+        let kills = self.unit_kills.take(ctx).len();
+        self.add_kills(ctx, player, kills);
         // The Witch's Path stacks, for the number on the item's icon.
         item_counts::note(ctx, player, "seekers_armguard", self.stacks as u64);
         if self.refresh_cooldown > 0 {
@@ -145,7 +176,6 @@ impl StableItem for SeekersArmguard {
         self.apply_witchs_path(ctx, player);
     }
 
-    // Any unit but a turret: minions, monsters and champions all count.
     fn on_kill(
         &mut self,
         ctx: &mut StableSim<'_>,
@@ -154,19 +184,8 @@ impl StableItem for SeekersArmguard {
         _entity: usize,
         victim: usize,
     ) {
-        if self.stacks >= self.effect_max_stacks {
-            return;
-        }
-        let Some(is_tower) = ctx.get_entity(victim).map(|v| v.is_tower()) else {
-            return;
-        };
-        if is_tower {
-            return;
-        }
-        let before = self.bonus_defence();
-        self.stacks += 1;
-        if self.bonus_defence() != before {
-            self.apply_witchs_path(ctx, player);
+        if ctx.get_entity(victim).is_some_and(|v| v.is_champion()) {
+            self.add_kills(ctx, player, 1);
         }
     }
 
