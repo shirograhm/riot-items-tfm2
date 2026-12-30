@@ -7,7 +7,7 @@
 //! Left out: cooldowns kept per enemy (Eclipse, Sundered Sky, Night Harvester,
 //! Stormsurge, Heartsteel), which are no one number, and Spellblade's 1.5 s.
 //!
-//! Not seen in game yet. [`ENABLED`] turns all of it off.
+//! [`ENABLED`] turns all of it off.
 
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::Mutex;
@@ -96,7 +96,7 @@ const SHADE_SOURCE: &str = r##"riot_cooldown:color {
   width: 36px;
   height: 36px;
 
-  color: #000000a0;
+  color: #00000060;
   ignore_event: true;
 
   #value:label {
@@ -105,7 +105,7 @@ const SHADE_SOURCE: &str = r##"riot_cooldown:color {
 
     width: 100%;
     height: 100%;
-    size: 16;
+    size: 13;
 
     color: #e8e8e8ff;
     outline: 1;
