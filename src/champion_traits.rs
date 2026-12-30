@@ -208,9 +208,9 @@ fn flags_of<'a>(tags: impl IntoIterator<Item = &'a str>) -> u8 {
     })
 }
 
-// The base game's champions from `setting/champion_info`, including the eight
-// under `mod_champions`: flags, class and basic attack reach in range units.
-// Only a fallback, kept true to the game's tags; corrections go in
+// The base game's champions from `setting/champion_info`, including the
+// twenty under `mod_champions`: flags, class and basic attack reach in range
+// units. Only a fallback, kept true to the game's tags; corrections go in
 // [`SCALING_OVERRIDES`].
 const VANILLA: &[(&str, u8, Class, usize)] = &[
     ("alchemist", AP | CC, Class::Magician, 60),
@@ -220,11 +220,13 @@ const VANILLA: &[(&str, u8, Class, usize)] = &[
     ("bard", AP, Class::Util, 80),
     ("barrier_magician", AP | SHIELD, Class::Util, 60),
     ("berserker", AD, Class::Melee, 25),
+    ("bombardier", AD, Class::Range, 65),
     ("bomber", AD, Class::Range, 60),
     ("boomerang_hunter", AD, Class::Range, 60),
     ("cavalry_knight", AD | CC, Class::Melee, 27),
     ("chef", AP | TANK | HEAL, Class::Util, 25),
     ("circus_blade", AD, Class::Assassin, 23),
+    ("clockmaker", TANK | HEAL | CC, Class::Tank, 25),
     ("clown", AD, Class::Assassin, 40),
     ("crossbowman", AD, Class::Range, 60),
     ("dancer", AD, Class::Range, 60),
@@ -236,15 +238,20 @@ const VANILLA: &[(&str, u8, Class, usize)] = &[
     ("enchanter", AP, Class::Util, 60),
     ("executioner", AD | CC, Class::Melee, 25),
     ("exorcist", AD | TANK, Class::Util, 25),
+    ("ferryman", AP | HEAL | CC, Class::Util, 60),
     ("fighter", AD | TANK | CC, Class::Melee, 23),
     ("gambler", AD, Class::Range, 70),
     ("ghost", AD, Class::Assassin, 23),
+    ("gladiator", AD | TANK | CC, Class::Melee, 30),
+    ("goblin", AD, Class::Range, 60),
+    ("gorgon", AD | CC, Class::Range, 60),
     ("guardian_spirit", AP | HEAL | SHIELD, Class::Util, 60),
     ("gunner", AD, Class::Range, 50),
     ("hammerer", AD | TANK | CC, Class::Melee, 25),
     ("harpooner", AD | CC, Class::Range, 60),
     ("hitman", AD | CC, Class::Assassin, 40),
     ("hunter", AD, Class::Assassin, 23),
+    ("hypnotist", AP | CC, Class::Magician, 60),
     ("ice_mage", AP | CC, Class::Magician, 60),
     ("illusionist", AP | CC, Class::Magician, 60),
     ("inquisitor", AD, Class::Assassin, 25),
@@ -253,10 +260,12 @@ const VANILLA: &[(&str, u8, Class, usize)] = &[
     ("lancer", AD, Class::Melee, 30),
     ("lightning_mage", AP | CC, Class::Magician, 60),
     ("magic_knight", AD | AP | CC, Class::Melee, 26),
+    ("mimic", AD | CC, Class::Assassin, 26),
     ("monk", AP | TANK | HEAL | SHIELD | CC, Class::Util, 23),
     ("necromancer", AP, Class::Magician, 60),
     ("nightmare", AD, Class::Assassin, 23),
     ("ninja", AD, Class::Assassin, 23),
+    ("octopus_general", AD | TANK | CC, Class::Tank, 28),
     ("ogre", AD | TANK | CC, Class::Melee, 28),
     ("plague_doctor", AD | TANK, Class::Util, 25),
     ("poison_dart_hunter", AD, Class::Range, 50),
@@ -266,9 +275,11 @@ const VANILLA: &[(&str, u8, Class, usize)] = &[
     ("pyromancer", AP, Class::Magician, 60),
     ("pythoness", AP | HEAL, Class::Util, 60),
     ("sand_mage", AP | CC, Class::Magician, 60),
+    ("scarecrow", TANK | SHIELD | CC, Class::Tank, 25),
     ("shadowmancer", AP | CC, Class::Magician, 60),
     ("shield_bearer", AD | TANK | SHIELD | CC, Class::Melee, 25),
     ("siege_breaker", AD | TANK, Class::Melee, 25),
+    ("skeleton", AD, Class::Range, 60),
     ("soldier", AD, Class::Range, 60),
     ("spellbreaker", AD | AP | CC, Class::Melee, 28),
     ("spirit_caller", AP | HEAL, Class::Util, 60),
@@ -281,14 +292,25 @@ const VANILLA: &[(&str, u8, Class, usize)] = &[
     ("whip_master", AD, Class::Range, 40),
     ("white_mage", AP, Class::Magician, 60),
     ("wind_mage", AP | CC, Class::Magician, 60),
+    ("witch", AP | CC, Class::Magician, 60),
 ];
 
 // Base game champions whose abilities taunt. Sorted, for the binary search.
-const VANILLA_TAUNTERS: &[&str] = &["illusionist", "knight", "prisoner", "shield_bearer"];
+const VANILLA_TAUNTERS: &[&str] = &[
+    "gladiator",
+    "illusionist",
+    "knight",
+    "prisoner",
+    "shield_bearer",
+];
 
 // Base game champions whose abilities immobilize some other way, read off their
-// kits (0.6.2) rather than the `CC` tag, which misses many and includes
-// slow-only kits. Sorted, for the binary search.
+// kits (0.6.2, and 0.8.1 for its twelve new champions) rather than the `CC` tag,
+// which misses many and includes slow-only kits. Hypnotist's sleep, Mimic's
+// swallow and Octopus General's coil are in on their skill text; the SDK names
+// no sleep, so whether the host reports them as an immobilize is untested.
+// Witch's polymorph is out, as its target can still walk. Sorted, for the
+// binary search.
 const VANILLA_IMMOBILIZERS: &[&str] = &[
     "android",
     "archer",
@@ -297,6 +319,7 @@ const VANILLA_IMMOBILIZERS: &[&str] = &[
     "bomber",
     "cavalry_knight",
     "circus_blade",
+    "clockmaker",
     "dark_mage",
     "demon",
     "dokkaebi",
@@ -305,9 +328,12 @@ const VANILLA_IMMOBILIZERS: &[&str] = &[
     "executioner",
     "fighter",
     "gambler",
+    "gladiator",
+    "gorgon",
     "hammerer",
     "harpooner",
     "hitman",
+    "hypnotist",
     "ice_mage",
     "illusionist",
     "inquisitor",
@@ -315,11 +341,14 @@ const VANILLA_IMMOBILIZERS: &[&str] = &[
     "lancer",
     "lightning_mage",
     "magic_knight",
+    "mimic",
     "monk",
+    "octopus_general",
     "ogre",
     "pole_warrior",
     "prisoner",
     "sand_mage",
+    "scarecrow",
     "shadowmancer",
     "spellbreaker",
     "spirit_caller",
@@ -331,8 +360,8 @@ const VANILLA_IMMOBILIZERS: &[&str] = &[
 ];
 
 // Each base game champion's total immobilize time in ticks, from its abilities'
-// data (0.6.3); unlisted means none with a figure. Sorted, for the binary
-// search.
+// data (0.6.3 and 0.8.1); unlisted means none with a figure. Sorted, for the
+// binary search.
 const VANILLA_IMMOBILIZE_TICKS: &[(&str, usize)] = &[
     ("android", 60),          // skill2 60
     ("barrier_magician", 60), // ult 60
@@ -340,6 +369,7 @@ const VANILLA_IMMOBILIZE_TICKS: &[(&str, usize)] = &[
     ("bomber", 90),           // skill2 90
     ("cavalry_knight", 60),   // skill 60
     ("circus_blade", 12),     // ult 12
+    ("clockmaker", 147),      // skill2 60 + ult 87
     ("dark_mage", 60),        // skill 60
     ("demon", 60),            // ult 60
     ("dokkaebi", 60),         // ult 60
@@ -347,8 +377,11 @@ const VANILLA_IMMOBILIZE_TICKS: &[(&str, usize)] = &[
     ("dual_blader", 120),     // skill 60 + skill2 60
     ("fighter", 120),         // skill 60 + ult 60
     ("gambler", 36),          // ult 36
+    ("gladiator", 300),       // skill 60 + ult 240
+    ("gorgon", 36),           // ult 36, for each of up to 3 stacks
     ("hammerer", 150),        // skill 60 + ult 90
     ("hitman", 45),           // skill 45
+    ("hypnotist", 270),       // skill2 120 + ult 150, until damaged
     ("ice_mage", 105),        // skill 30 + skill2 60 + ult 15
     ("illusionist", 120),     // skill 60 + skill2 60
     ("inquisitor", 60),       // ult 60
@@ -357,11 +390,14 @@ const VANILLA_IMMOBILIZE_TICKS: &[(&str, usize)] = &[
     ("lancer", 70),           // skill 30 + ult 40
     ("lightning_mage", 30),   // skill2 30
     ("magic_knight", 10),     // skill2 10
+    ("mimic", 120),           // skill2 45 + ult 75
     ("monk", 60),             // skill2 60
+    ("octopus_general", 60),  // ult 60; 45 for others it hits
     ("ogre", 60),             // skill2 60
     ("pole_warrior", 60),     // ult 60
     ("prisoner", 90),         // skill2 30 + ult 60
     ("sand_mage", 12),        // ult 12
+    ("scarecrow", 150),       // skill 75 + ult 75
     ("shadowmancer", 42),     // skill 42
     ("shield_bearer", 120),   // ult 120
     ("spellbreaker", 60),     // ult 60
@@ -374,19 +410,21 @@ const VANILLA_IMMOBILIZE_TICKS: &[(&str, usize)] = &[
 ];
 
 // Base game champions with a basic ability that heals, shields or buffs an
-// ally, read off their skill text (0.6.2) rather than the tags; an ultimate
-// alone does not count. Sorted, for the binary search.
+// ally, read off their skill text (0.6.2 and 0.8.1) rather than the tags; an
+// ultimate alone does not count. Sorted, for the binary search.
 const VANILLA_ALLY_AIDS: &[&str] = &[
     "bard",
     "barrier_magician",
     "chef",
     "enchanter",
     "exorcist",
+    "ferryman",
     "guardian_spirit",
     "monk",
     "plague_doctor",
     "priest",
     "pythoness",
+    "scarecrow",
     "shield_bearer",
     "spirit_caller",
 ];
