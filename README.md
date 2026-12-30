@@ -76,7 +76,7 @@ Smart Builds fixes bad AI item picks, and is always on. A toggle in the Build Ed
   - **Zaz'Zak's Realmspike**: mages and other AP supports
   - **Bloodsong**: everyone else
 - After that, supports build only Tank and Support items, and favor support items.
-- Mage supports are the exception: they get one AP support item (Imperial Mandate, Mikael's Blessing or Chemtech Putrifier), then build AP items like any other mage.
+- Mage supports are the exception: they get one AP support item (Imperial Mandate, Mikael's Blessing, Chemtech Putrifier, Dawncore or Shurelya's Battlesong), then build AP items like any other mage.
 - Supports that immobilize (stun, root, knock-up, knockback, pull, taunt, fear, charm) build Imperial Mandate as their support item if they deal AP damage. Supports that don't immobilize never keep Mandate.
 - Supports that heal, shield or buff allies get Ardent Censer, Echoes of Helia, Moonstone Renewer or Staff of Flowing Water as their support item. Supports that don't, and mages, never keep these four.
 - Pinning anything in a support's slot 1 skips the World Atlas item.
@@ -104,7 +104,7 @@ Boots also have their own **Boots** group in the Build Editor.
 
 **Components.** Many items can be built from different components (Jak'Sho starts from Cloth Armor or Null-Magic Mantle), and the game picks them at random. Smart Builds picks the ones that fit: armor or magic resist based on the enemy team's damage, the damage stats the champion uses (attack speed and crit first for marksmen), and more health and resists for tankier champions. This applies to pinned items too.
 
-**Win rates.** Smart Builds learns from the matches played in your save, in every league. When it chooses between items, it leans toward the ones that champion has won more with. A champion needs 10 games with an item before that item counts, and small samples are pulled toward the champion's usual win rate. This only nudges choices between items that already fit the champion. It never overrides the other rules or your pins. It is off in multiplayer.
+**Win rates.** Smart Builds learns from the matches played in your save, in every league. When it chooses between items, it leans toward the ones that champion has won more with. A champion needs 10 games with an item before that item counts, and small samples are pulled toward the champion's usual win rate. This only nudges choices between items that already fit the champion. It never overrides the other rules or your pins. In multiplayer, the host's save decides.
 
 **Offense / Defense.** Each row in the Build Editor has **Offense** and **Defense** cells. Pick one to make that champion take the offensive (damage, attack speed, crit, penetration) or defensive (health, armor, magic resist, tenacity) components wherever an item can be built more than one way. Click the lit cell again to go back to neither. It follows Apply To Your Players Only like pins do.
 
@@ -117,7 +117,10 @@ Boots also have their own **Boots** group in the Build Editor.
 It can't be changed during a draft or a match. Each save has its own setting, so save the game after changing it.
 
 ##### Builds in Check Tactics
-During a match, **Check Tactics** shows both teams' builds as item icons instead of the four "Let Player Decide" columns: one row per lane, Blue Team on the left, Red Team on the right. Pinned items have a teal border and AI picks a grey one. Items are shown in buy order. The builds appear shortly after the match starts. Hover an icon to see the item's price, stats and effect. The builds show only in matches where your build settings applied: every match with **Apply To All Players**, your own team's matches with **Own Players Only**. Replays show the builds from the original match (matches played on 1.1.3 or later). Elsewhere, the Personal Tactics section is hidden.
+During a match, **Check Tactics** shows both teams' builds as item icons instead of the four "Let Player Decide" columns: one row per lane, Blue Team on the left, Red Team on the right. Pinned items have a teal border and AI picks a grey one. Items are shown in buy order. The builds appear shortly after the match starts. Hover an icon to see the item's price, stats and effect. The builds show only in matches where your build settings applied: every match with **Apply To All Players**, your own team's matches with **Apply To Your Players Only**. Replays show the builds from the original match (matches played on 1.1.3 or later). Elsewhere, the Personal Tactics section is hidden.
+
+##### Item Cooldowns
+During a match, an item on cooldown goes dark and shows the seconds left over its icon, such as Zhonya's Hourglass, Guardian Angel or Edge of Night. Items with a separate cooldown for each enemy (Eclipse, Sundered Sky, Night Harvester, Stormsurge and Heartsteel) and Spellblade items don't show one.
 
 ##### In-Game Chat Fix
 The champion info tooltip now draws above the in-match chat instead of below it. This is the [Ingame Chat Foreground Fix](https://steamcommunity.com/sharedfiles/filedetails/?id=3743712915) mod, built in. If you have that mod, disable it. Otherwise it can reset the scoreboard to its normal width, which is too narrow for six item slots.
@@ -423,7 +426,7 @@ Ability Haste works like in League: cooldown = base × 100 / (100 + Ability Hast
 
 ### Base Items
 
-The game's 30 classic items are replaced with this mod's own versions, under their League names, with the same stats and build paths. The 12 items added in game version 0.8.0 are left out.
+The game's 30 classic items are replaced with this mod's own versions, under their League names. They build into each other the same way, but have this mod's own prices and stats. The 12 items added in game version 0.8.0 are left out.
 
 | Game Name | Mod Name |
 | --- | --- |
