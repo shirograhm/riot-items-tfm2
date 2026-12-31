@@ -340,9 +340,13 @@ fn champion_fit(ctx: &StableItemBuildContext<'_>) -> smart_builds::Fit {
 }
 
 // The win-rate table this match's builds are decided with (see
-// `win_rates::for_lineup`).
+// `win_rates::for_lineup`), which has to know the champion itself.
 fn lineup_table(ctx: &StableItemBuildContext<'_>) -> Option<std::sync::Arc<win_rates::Table>> {
-    win_rates::for_lineup(&ctx.ally_champions(), &ctx.enemy_champions())
+    let mut allies = ctx.ally_champions();
+    if !allies.contains(&ctx.champion_key()) {
+        allies.push(ctx.champion_key());
+    }
+    win_rates::for_lineup(&allies, &ctx.enemy_champions())
 }
 
 // Under `own_team_only`, records the pin-aware build (pins merged into the
