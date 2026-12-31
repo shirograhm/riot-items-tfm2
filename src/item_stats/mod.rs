@@ -861,8 +861,7 @@ fn apply_game_item_config(root: &mut serde_json::Map<String, Value>) -> bool {
 // The mod's copy of the game's thirty items
 // (`setting/item_setting.item_setting`, merged by `mod.override_info`) with the
 // player's config applied, read once. Written back when the config changed it,
-// so the game's copy matches from its next read; until then
-// [`sync_server_items`] gives the server these numbers.
+// so the game's copy matches from its next read.
 pub(crate) fn game_item_file() -> &'static serde_json::Map<String, Value> {
     static FILE: OnceLock<serde_json::Map<String, Value>> = OnceLock::new();
     FILE.get_or_init(|| {
@@ -908,6 +907,13 @@ fn game_item_overrides() -> &'static HashMap<String, serde_json::Map<String, Val
 // server-played matches without mod items. So writes happen only with the mod
 // items lifted out and put back after ([`lift_mod_items`]), and `next_tier` is
 // left as the server has it.
+//
+// Every write also has a lasting price since game 0.8.1: one that changes an
+// item setting adds a copy of the game, champion and item settings (about 3 MB)
+// to every balance patch entry in the save, and nothing takes them out again.
+// The game's items are written one by one, so a save with 17 patches grew by
+// over 1 GB, unpacked, each time it was loaded and saved. Never write here at
+// each load without a need.
 const SYNC_SERVER_ITEMS: bool = true;
 
 // Whether the server of the save now loaded has been through
@@ -994,6 +1000,10 @@ fn current_next_tier(key: &str, next_tier: &Value) -> Value {
 // item's `next_tier` stays the server's own, which has this mod's items in it,
 // but for links an old save kept from a recipe since changed
 // ([`current_next_tier`]).
+//
+// Nothing is written while the mod's own copies replace the game's items
+// (`driver::game_items_replaced`): no catalog has the game's, so their numbers
+// reach no match, and each write swells the save ([`SYNC_SERVER_ITEMS`]).
 pub(crate) fn sync_server_items(ctx: &mut StableServerCtx<'_>) {
     if SERVER_ITEMS_SYNCED.load(Ordering::Relaxed) {
         return;
@@ -1045,7 +1055,9 @@ pub(crate) fn sync_server_items(ctx: &mut StableServerCtx<'_>) {
     SERVER_ITEMS_SYNCED.store(true, Ordering::Relaxed);
     let differed = writes.len();
     let mut mod_items = "untouched";
-    if SYNC_SERVER_ITEMS && !writes.is_empty() {
+    if crate::tactics::driver::game_items_replaced() {
+        mod_items = "untouched, as the mod's copies replace the game's items";
+    } else if SYNC_SERVER_ITEMS && !writes.is_empty() {
         match lift_mod_items(ctx) {
             Ok(lift) => {
                 mod_items = if lift.is_some() {
