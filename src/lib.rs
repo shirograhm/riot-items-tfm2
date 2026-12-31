@@ -361,7 +361,8 @@ impl StableServerExtension for NativeTapExtension {
         // one's.
         multiplayer::server_started();
         // The mod's numbers for the game's own thirty items, into this
-        // server's item settings, before it creates a match.
+        // server's item settings, before it creates a match; nothing while
+        // the mod's own copies replace those items.
         item_stats::server_started();
         item_stats::sync_server_items(ctx);
         // The mod's match rules, starting gold first of them, into this

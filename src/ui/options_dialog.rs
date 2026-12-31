@@ -17,7 +17,7 @@ use mod_api_stable::StableClient;
 const KNOWN_DIALOG: &str = "pause_ui.option.option";
 
 // The pause menu's layout root, up only while that menu is.
-const PAUSE_ROOT: &str = "pause_ui";
+pub(crate) const PAUSE_ROOT: &str = "pause_ui";
 
 // The rows `option.ui` authors under `#contents`, every one of them on a tab
 // other than Competition.

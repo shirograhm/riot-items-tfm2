@@ -89,6 +89,9 @@ struct Aggregate {
     results: BTreeMap<String, BTreeMap<(Option<usize>, String), BTreeMap<String, Totals>>>,
     // Patch -> captured matches.
     matches: BTreeMap<String, u32>,
+    // Patch -> its part of the save's text ([`patch_text`]), dropped when a
+    // match of that patch is folded: a finished patch is spelled out once.
+    texts: BTreeMap<String, String>,
 }
 
 static AGG: Mutex<Option<Aggregate>> = Mutex::new(None);
@@ -281,6 +284,7 @@ fn fold(patch: &str, players: &[crate::item_stats::sim::CapturedPlayer]) {
     FOLDS.fetch_add(1, Ordering::Relaxed);
     let _ = with_agg(|agg| {
         *agg.matches.entry(patch.to_string()).or_default() += 1;
+        agg.texts.remove(patch);
 
         let per_item = agg.counts.entry(patch.to_string()).or_default();
         for player in players {
@@ -326,22 +330,21 @@ fn fold(patch: &str, players: &[crate::item_stats::sim::CapturedPlayer]) {
             }
         }
     });
-    PUBLISH_DUE.store(true, Ordering::Relaxed);
-}
-
-// A fold since the last [`publish`]. A backfill folds many matches in one
-// sync, and the table is rebuilt once after them.
-static PUBLISH_DUE: AtomicBool = AtomicBool::new(false);
-
-// [`publish`] after the folds of a [`pump`] or a whole sync.
-pub(crate) fn publish_if_due() {
-    if PUBLISH_DUE.swap(false, Ordering::Relaxed) {
-        let _ = with_agg(|agg| publish(agg));
-    }
+    win_rates::add_match(
+        players
+            .iter()
+            .filter(|player| !player.champion.is_empty())
+            .flat_map(|player| {
+                player
+                    .items
+                    .iter()
+                    .map(|item| (player.champion.as_str(), item.as_str(), player.won))
+            }),
+    );
 }
 
 // Hands Smart Builds the champion-and-item results over every patch and lane
-// ([`win_rates`]).
+// ([`win_rates`]), once the save's are read; each [`fold`] adds its own.
 fn publish(agg: &Aggregate) {
     let mut table = win_rates::Table::new();
     for per_item in agg.results.values() {
@@ -861,8 +864,7 @@ fn apply_game_item_config(root: &mut serde_json::Map<String, Value>) -> bool {
 // The mod's copy of the game's thirty items
 // (`setting/item_setting.item_setting`, merged by `mod.override_info`) with the
 // player's config applied, read once. Written back when the config changed it,
-// so the game's copy matches from its next read; until then
-// [`sync_server_items`] gives the server these numbers.
+// so the game's copy matches from its next read.
 pub(crate) fn game_item_file() -> &'static serde_json::Map<String, Value> {
     static FILE: OnceLock<serde_json::Map<String, Value>> = OnceLock::new();
     FILE.get_or_init(|| {
@@ -908,6 +910,13 @@ fn game_item_overrides() -> &'static HashMap<String, serde_json::Map<String, Val
 // server-played matches without mod items. So writes happen only with the mod
 // items lifted out and put back after ([`lift_mod_items`]), and `next_tier` is
 // left as the server has it.
+//
+// Every write also has a lasting price since game 0.8.1: one that changes an
+// item setting adds a copy of the game, champion and item settings (about 3 MB)
+// to every balance patch entry in the save, and nothing takes them out again.
+// The game's items are written one by one, so a save with 17 patches grew by
+// over 1 GB, unpacked, each time it was loaded and saved. Never write here at
+// each load without a need.
 const SYNC_SERVER_ITEMS: bool = true;
 
 // Whether the server of the save now loaded has been through
@@ -994,6 +1003,10 @@ fn current_next_tier(key: &str, next_tier: &Value) -> Value {
 // item's `next_tier` stays the server's own, which has this mod's items in it,
 // but for links an old save kept from a recipe since changed
 // ([`current_next_tier`]).
+//
+// Nothing is written while the mod's own copies replace the game's items
+// (`driver::game_items_replaced`): no catalog has the game's, so their numbers
+// reach no match, and each write swells the save ([`SYNC_SERVER_ITEMS`]).
 pub(crate) fn sync_server_items(ctx: &mut StableServerCtx<'_>) {
     if SERVER_ITEMS_SYNCED.load(Ordering::Relaxed) {
         return;
@@ -1045,7 +1058,9 @@ pub(crate) fn sync_server_items(ctx: &mut StableServerCtx<'_>) {
     SERVER_ITEMS_SYNCED.store(true, Ordering::Relaxed);
     let differed = writes.len();
     let mut mod_items = "untouched";
-    if SYNC_SERVER_ITEMS && !writes.is_empty() {
+    if crate::tactics::driver::game_items_replaced() {
+        mod_items = "untouched, as the mod's copies replace the game's items";
+    } else if SYNC_SERVER_ITEMS && !writes.is_empty() {
         match lift_mod_items(ctx) {
             Ok(lift) => {
                 mod_items = if lift.is_some() {
@@ -1314,7 +1329,6 @@ pub(crate) fn sync(ctx: &mut StableClient<'_>) {
     }
     // Continue any pass in flight; with none this reads nothing.
     while pump(ctx) {}
-    publish_if_due();
 
     flush(ctx);
 }
@@ -1332,6 +1346,9 @@ fn forget_save() {
     }
     LOADED_GENERATION.store(0, Ordering::Relaxed);
     DIRTY.store(false, Ordering::Relaxed);
+    if let Ok(mut flushed) = FLUSHED.lock() {
+        *flushed = None;
+    }
 }
 
 // Reads the save's table into the aggregate, or decides it has none; returns
@@ -1358,6 +1375,9 @@ fn load_from_save(ctx: &StableClient<'_>, status: SaveNamespaceStatus) -> bool {
                 agg.loaded = true;
                 load_into(agg, &text);
                 publish(agg);
+                // Spelled out now, while the save is loading, and not in the
+                // frame of the first match folded.
+                let _ = serialise(agg);
             });
             return true;
         }
@@ -1392,12 +1412,29 @@ fn load_from_save(ctx: &StableClient<'_>, status: SaveNamespaceStatus) -> bool {
     true
 }
 
-// Writes the counters out if they changed. Their size is bounded by items,
-// patches and lanes, so this costs the same however long the save.
+// Least time between two writes of the table. Results come in several times a
+// second while a game day is played, and each write hands the host the whole
+// table, which grows with every patch.
+const FLUSH_EVERY: Duration = Duration::from_secs(2);
+
+// When the table was last written; `None` before the save's first write.
+static FLUSHED: Mutex<Option<Instant>> = Mutex::new(None);
+
+// Writes the counters out if they changed: at once after a quiet spell, else
+// when [`FLUSH_EVERY`] is up. A save made in between would miss the matches
+// still waiting, so nothing waits while the pause menu, where the player
+// saves, is up.
 pub(crate) fn flush(ctx: &mut StableClient<'_>) {
-    if !DIRTY.swap(false, Ordering::Relaxed) {
+    if !DIRTY.load(Ordering::Relaxed) {
         return;
     }
+    let recent = FLUSHED
+        .lock()
+        .is_ok_and(|flushed| flushed.is_some_and(|at| at.elapsed() < FLUSH_EVERY));
+    if recent && !ctx.ui_exists(crate::ui::PAUSE_ROOT) {
+        return;
+    }
+    DIRTY.store(false, Ordering::Relaxed);
     // Never before the save's table is read, or this would write an empty one
     // over it, nor into a snapshot the host has not finished.
     if !save_ready(ctx) {
@@ -1409,6 +1446,9 @@ pub(crate) fn flush(ctx: &mut StableClient<'_>) {
     };
     ctx.save_set_version(FORMAT as usize);
     ctx.save_set_string(KEY, &text);
+    if let Ok(mut flushed) = FLUSHED.lock() {
+        *flushed = Some(Instant::now());
+    }
 }
 
 // `{"v": 1, "t": {"<patch>": {"m": matches, "i": [entry, ...]}}}`, an entry
@@ -1416,67 +1456,92 @@ pub(crate) fn flush(ctx: &mut StableClient<'_>) {
 // {champion: count}, "r": {champion: [games, wins]}}`. `n` is omitted when
 // the lane is unknown, and `c` and `r` when no champion was named.
 fn serialise(agg: &mut Aggregate) -> String {
-    let mut out = format!("{{\"v\":{FORMAT},\"t\":{{");
-    for (slot, (patch, per_item)) in agg.counts.iter().enumerate() {
+    let stale: Vec<String> = agg
+        .counts
+        .keys()
+        .filter(|patch| !agg.texts.contains_key(*patch))
+        .cloned()
+        .collect();
+    for patch in stale {
+        let text = patch_text(agg, &patch);
+        agg.texts.insert(patch, text);
+    }
+    let bodies: Vec<&str> = agg.texts.values().map(String::as_str).collect();
+    format!("{{\"v\":{FORMAT},\"t\":{{{}}}}}", bodies.join(","))
+}
+
+// One patch's `"<patch>": {...}` of [`serialise`]. Written straight into one
+// string: the current patch is spelled out again at every write, and it holds
+// thousands of champions' numbers.
+fn patch_text(agg: &Aggregate, patch: &str) -> String {
+    use std::fmt::Write;
+
+    let matches = agg.matches.get(patch).copied().unwrap_or(0);
+    let mut out = String::new();
+    push_quoted(&mut out, patch);
+    let _ = write!(out, ":{{\"m\":{matches},\"i\":[");
+    let per_champion = agg.champions.get(patch);
+    let per_result = agg.results.get(patch);
+    for (slot, (key, totals)) in agg.counts.get(patch).into_iter().flatten().enumerate() {
         if slot > 0 {
             out.push(',');
         }
-        let matches = agg.matches.get(patch).copied().unwrap_or(0);
-        out.push_str(&format!("{}:{{\"m\":{matches},\"i\":[", quote(patch)));
-        let per_champion = agg.champions.get(patch);
-        let per_result = agg.results.get(patch);
-        for (slot, ((lane, item), totals)) in per_item.iter().enumerate() {
-            if slot > 0 {
-                out.push(',');
-            }
-            out.push('{');
-            if let Some(lane) = lane {
-                out.push_str(&format!("\"n\":{lane},"));
-            }
-            out.push_str(&format!(
-                "\"k\":{},\"g\":{},\"w\":{},\"f\":{}",
-                quote(item),
-                totals.games,
-                totals.wins,
-                totals.firsts
-            ));
-            let tally = per_champion.and_then(|per| per.get(&(*lane, item.clone())));
-            if let Some(tally) = tally.filter(|tally| !tally.is_empty()) {
-                out.push_str(",\"c\":{");
-                for (slot, (champion, count)) in tally.iter().enumerate() {
-                    if slot > 0 {
-                        out.push(',');
-                    }
-                    out.push_str(&format!("{}:{count}", quote(champion)));
+        out.push('{');
+        let (lane, item) = key;
+        if let Some(lane) = lane {
+            let _ = write!(out, "\"n\":{lane},");
+        }
+        out.push_str("\"k\":");
+        push_quoted(&mut out, item);
+        let _ = write!(
+            out,
+            ",\"g\":{},\"w\":{},\"f\":{}",
+            totals.games, totals.wins, totals.firsts
+        );
+        let tally = per_champion.and_then(|per| per.get(key));
+        if let Some(tally) = tally.filter(|tally| !tally.is_empty()) {
+            out.push_str(",\"c\":{");
+            for (slot, (champion, count)) in tally.iter().enumerate() {
+                if slot > 0 {
+                    out.push(',');
                 }
-                out.push('}');
-            }
-            let results = per_result.and_then(|per| per.get(&(*lane, item.clone())));
-            if let Some(results) = results.filter(|results| !results.is_empty()) {
-                out.push_str(",\"r\":{");
-                for (slot, (champion, totals)) in results.iter().enumerate() {
-                    if slot > 0 {
-                        out.push(',');
-                    }
-                    out.push_str(&format!(
-                        "{}:[{},{}]",
-                        quote(champion),
-                        totals.games,
-                        totals.wins
-                    ));
-                }
-                out.push('}');
+                push_quoted(&mut out, champion);
+                let _ = write!(out, ":{count}");
             }
             out.push('}');
         }
-        out.push_str("]}");
+        let results = per_result.and_then(|per| per.get(key));
+        if let Some(results) = results.filter(|results| !results.is_empty()) {
+            out.push_str(",\"r\":{");
+            for (slot, (champion, totals)) in results.iter().enumerate() {
+                if slot > 0 {
+                    out.push(',');
+                }
+                push_quoted(&mut out, champion);
+                let _ = write!(out, ":[{},{}]", totals.games, totals.wins);
+            }
+            out.push('}');
+        }
+        out.push('}');
     }
-    out.push_str("}}");
+    out.push_str("]}");
     out
 }
 
-fn quote(text: &str) -> String {
-    format!("\"{}\"", text.replace('\\', "\\\\").replace('"', "\\\""))
+// `text` as a JSON string, onto the end of `out`.
+fn push_quoted(out: &mut String, text: &str) {
+    out.push('"');
+    for part in text.split_inclusive(['"', '\\']) {
+        match part.strip_suffix(['"', '\\']) {
+            Some(plain) => {
+                out.push_str(plain);
+                out.push('\\');
+                out.push_str(&part[plain.len()..]);
+            }
+            None => out.push_str(part),
+        }
+    }
+    out.push('"');
 }
 
 fn load_into(agg: &mut Aggregate, text: &str) {

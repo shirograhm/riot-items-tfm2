@@ -11,7 +11,8 @@
 //!
 //! Every match is simulated twice (the server's run and the watched one), and
 //! a fold between the two must not change the build. So a lineup keeps the
-//! table it was first asked with ([`for_lineup`]) until the save changes.
+//! numbers it was first asked with ([`for_lineup`]) until the save changes: its
+//! own champions' only, since the whole table is a few hundred KB.
 //!
 //! In multiplayer the host's numbers decide. Builds are made where a server
 //! runs, which is the host's game, so they come from the host's table already.
@@ -49,7 +50,7 @@ const FROZEN_MAX: usize = 4096;
 
 // One champion's results: per item key, games and wins with it held, and the
 // sums over all its items.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct ChampionResults {
     items: HashMap<String, (u32, u32)>,
     games: u32,
@@ -72,7 +73,8 @@ pub(crate) type Table = HashMap<String, ChampionResults>;
 // The table as of the last fold or load.
 static PUBLISHED: Mutex<Option<Arc<Table>>> = Mutex::new(None);
 
-// Canonical lineup -> the table it was first asked with.
+// Canonical lineup -> its champions' part of the table it was first asked with
+// ([`part_of`]).
 static FROZEN: Mutex<Option<HashMap<String, Arc<Table>>>> = Mutex::new(None);
 
 // On a guest's game in a multiplayer session, from the first word of the host:
@@ -95,10 +97,26 @@ pub(crate) struct WireChampion {
 
 pub(crate) type Wire = Vec<WireChampion>;
 
-// Replaces the table; from the folds and the save's load.
+// Replaces the table; from the save's load.
 pub(crate) fn publish(table: Table) {
     let mut guard = PUBLISHED.lock().unwrap_or_else(|e| e.into_inner());
     *guard = Some(Arc::new(table));
+}
+
+// Adds one folded match to the table: (champion, item, won) for every item a
+// named champion held. In place, unless a reader has the table in hand just
+// then, who keeps the one it has.
+pub(crate) fn add_match<'a>(held: impl Iterator<Item = (&'a str, &'a str, bool)>) {
+    let mut guard = PUBLISHED.lock().unwrap_or_else(|e| e.into_inner());
+    let table = Arc::make_mut(guard.get_or_insert_with(Default::default));
+    for (champion, item, won) in held {
+        if !table.contains_key(champion) {
+            table.insert(champion.to_string(), ChampionResults::default());
+        }
+        if let Some(results) = table.get_mut(champion) {
+            results.add(item, 1, u32::from(won));
+        }
+    }
 }
 
 // Drops the table and every frozen lineup: another save's numbers, and its
@@ -198,9 +216,28 @@ pub(crate) fn drop_host() {
     }
 }
 
-// The table for the match `side` and `other` play, frozen at its first ask.
-// The two sides are sorted into the key, so either team's ask finds the same
-// table.
+// What [`lean`] can say about `champions` from `table`: their results, less the
+// items with too few games to say anything.
+fn part_of<'a>(table: &Table, champions: impl Iterator<Item = &'a &'a str>) -> Table {
+    champions
+        .filter_map(|&champion| {
+            let results = table.get(champion)?;
+            let items = results
+                .items
+                .iter()
+                .filter(|(_, counts)| counts.0 >= MIN_GAMES)
+                .map(|(item, &counts)| (item.clone(), counts))
+                .collect();
+            let results = ChampionResults { items, ..*results };
+            Some((champion.to_string(), results))
+        })
+        .collect()
+}
+
+// The table for the match `side` and `other` play, frozen at its first ask. It
+// holds the champions of the two sides and no others, so whoever is asked about
+// must be in one. The two sides are sorted into the key, so either team's ask
+// finds the same table.
 pub(crate) fn for_lineup(side: &[&str], other: &[&str]) -> Option<Arc<Table>> {
     if !active() {
         return None;
@@ -216,7 +253,7 @@ pub(crate) fn for_lineup(side: &[&str], other: &[&str]) -> Option<Arc<Table>> {
     if let Some(table) = frozen.get(&key) {
         return Some(table.clone());
     }
-    let table = published()?;
+    let table = Arc::new(part_of(&*published()?, side.iter().chain(other)));
     if frozen.len() >= FROZEN_MAX {
         frozen.clear();
     }

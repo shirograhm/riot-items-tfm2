@@ -24,6 +24,8 @@ use std::sync::Mutex;
 
 use mod_api_stable::StableClient;
 
+pub(crate) use options_dialog::PAUSE_ROOT;
+
 // The paths a screen has registered its UI handler on. A handler is keyed by
 // the path string and lives until process exit, so registering a path twice
 // fires one click twice; each screen registers through its set and forgets it
